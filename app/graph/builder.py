@@ -1,6 +1,10 @@
-from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import MemorySaver
+from psycopg_pool import ConnectionPool
+from psycopg.rows import dict_row
 
+from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.postgres import PostgresSaver
+
+from app.config import DATABASE_URL
 from app.graph.state import NexusState
 from app.graph.nodes import (
     retrieve_context_node,
@@ -37,9 +41,18 @@ def build_nexus_graph():
 
     graph.add_edge("generate_report", END)
 
-    # In-memory checkpointing keyed by thread_id -- swap for a persistent
-    # checkpointer (e.g. SqliteSaver / PostgresSaver) before production use.
-    checkpointer = MemorySaver()
+    # Connection pool, not a single connection: managed Postgres providers
+    # (Render, Railway, Supabase) close idle connections after a while --
+    # a pool reconnects automatically instead of requiring an app restart.
+    # min_size=1 keeps this cheap for a 5-10 user deployment.
+    pool = ConnectionPool(
+        conninfo=DATABASE_URL,
+        min_size=1,
+        max_size=5,
+        kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
+    )
+    checkpointer = PostgresSaver(pool)
+    checkpointer.setup()  # idempotent -- creates checkpoint tables if missing
 
     return graph.compile(checkpointer=checkpointer)
 

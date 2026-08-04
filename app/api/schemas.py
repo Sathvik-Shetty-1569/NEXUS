@@ -31,3 +31,11 @@ class ReportResponse(BaseModel):
     thread_id: str
     is_complete: bool
     report: str | None = None
+
+
+class InterviewSummary(BaseModel):
+    thread_id: str
+    topic: str
+    difficulty: str
+    is_complete: bool
+    created_at: str

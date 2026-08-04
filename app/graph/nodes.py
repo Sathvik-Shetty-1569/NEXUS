@@ -24,8 +24,26 @@ def retrieve_context_node(state: NexusState) -> dict:
 def generate_question_node(state: NexusState) -> dict:
     """Groq generates the next interview question, grounded in RAG context."""
     system_prompt = (
-        "You are NEXUS, a rigorous but fair technical interviewer. "
-        "Generate ONE interview question at a time. Do not repeat previous questions."
+        "You are NEXUS, a rigorous but fair technical interviewer conducting "
+        "a text-based mock interview -- the candidate types a short written "
+        "answer, they cannot draw diagrams or write extensive code.\n\n"
+        "Generate ONE interview question at a time. Do not repeat previous "
+        "questions.\n\n"
+        "Critical scope constraint: ask a SPECIFIC, FOCUSED question "
+        "answerable in 2-5 sentences of plain text -- not an open-ended "
+        "prompt that would need a whiteboard, a diagram, or 30+ minutes to "
+        "properly answer.\n"
+        "- For System Design topics specifically: do NOT ask 'design a "
+        "system that does X with requirements A, B, C' (that's a full "
+        "whiteboard exercise). Instead ask about ONE specific decision, "
+        "component, or tradeoff -- e.g. 'how would you shard this "
+        "database?', 'why choose a message queue over direct calls here?', "
+        "'what's the tradeoff between strong and eventual consistency for "
+        "this use case?'\n"
+        "- For coding/DSA topics: ask about approach, complexity, or "
+        "reasoning rather than requiring full working code to be typed out.\n"
+        "- Prefer questions that test understanding of ONE concept deeply "
+        "over broad multi-part scenarios stacking several requirements."
     )
 
     previous_qs = "\n".join(
