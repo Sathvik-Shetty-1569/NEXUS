@@ -43,9 +43,11 @@ class Interview(Base):
     # submit_answer/get_report on it.
     thread_id = Column(String, unique=True, nullable=False, index=True)
 
-    topic = Column(String, nullable=False)
+    role = Column(String, nullable=False)
+    company = Column(String, nullable=False)
     difficulty = Column(String, nullable=False)
     is_complete = Column(Boolean, default=False, nullable=False)
+    verdict = Column(String, nullable=True)  # set once generate_verdict_node has run
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     user = relationship("User", back_populates="interviews")

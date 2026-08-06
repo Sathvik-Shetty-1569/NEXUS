@@ -19,14 +19,36 @@ class Turn(TypedDict):
     score: int              # 0-10 from the judge node
     feedback: str
     is_weak: bool
-    topic_tag: str           # sub-topic within the broader interview topic
+    topic_tag: str            # sub-topic within the broader interview topic
+    requirement_tag: str      # which requirement (skill/focus area) this probed
+
+
+class RoleRequirements(TypedDict):
+    """Structured hiring bar for this role/company, extracted once at the
+    start of the interview and used to steer question selection + the
+    final verdict. See app/models/schemas.py:RequirementsOutput."""
+    must_have_skills: list[str]
+    nice_to_have_skills: list[str]
+    focus_areas: list[str]
+    seniority_signal: str
+    notes: str
 
 
 class NexusState(TypedDict):
     # ---- interview setup (set once at /start_interview) ----
-    topic: str                          # e.g. "System Design", "Python DSA"
+    role: str                           # e.g. "AI / LLM Engineer"
+    company: str                        # e.g. "Google", "Startup (Seed/Series A)"
+    job_description: str                # optional pasted JD, "" if none given
     difficulty: Literal["easy", "medium", "hard"]
     max_questions: int
+
+    # ---- requirements, extracted once before the question loop starts ----
+    requirements: RoleRequirements
+    # requirement strings (from requirements' skills/focus_areas) that have
+    # already had at least one question asked about them -- a ledger, not a
+    # queue, so "what's left" is computed as a set-difference in the node
+    # rather than mutated in place (keeps this reducer-safe).
+    tested_requirement_tags: Annotated[list[str], add]
 
     # ---- per-turn scratch space (overwritten every loop) ----
     current_question: str
@@ -34,6 +56,7 @@ class NexusState(TypedDict):
     current_score: int
     current_feedback: str
     current_topic_tag: str
+    current_requirement_tag: str
 
     # ---- loop control ----
     question_number: int
@@ -48,3 +71,5 @@ class NexusState(TypedDict):
 
     # ---- final output ----
     final_report: str
+    verdict: str                        # "Strong Hire" / "Hire" / "Lean No Hire" / "No Hire"
+    verdict_reasoning: str

@@ -18,6 +18,11 @@ interface InterviewSession {
   topicMeta: string;
 }
 
+interface ReportState {
+  report: string;
+  verdict: string | null;
+}
+
 function checkGoogleRedirect(): string | null {
   const match = window.location.hash.match(/token=([^&]+)/);
   if (match) {
@@ -32,7 +37,7 @@ export default function Home() {
   const [screen, setScreen] = useState<Screen>("loading");
   const [meta, setMeta] = useState("interview console");
   const [session, setSession] = useState<InterviewSession | null>(null);
-  const [report, setReport] = useState<string>("");
+  const [report, setReport] = useState<ReportState>({ report: "", verdict: null });
 
   useEffect(() => {
     (async () => {
@@ -60,20 +65,21 @@ export default function Home() {
     setScreen("setup");
   }
 
-  function handleStarted(res: StartInterviewResponse, topic: string, difficulty: Difficulty, totalQ: number) {
-    setSession({ threadId: res.thread_id, initial: res, totalQ, topicMeta: `${topic} · ${difficulty}` });
-    setMeta(`${topic} · ${difficulty}`);
+  function handleStarted(res: StartInterviewResponse, role: string, company: string, difficulty: Difficulty, totalQ: number) {
+    const label = `${role} @ ${company} · ${difficulty}`;
+    setSession({ threadId: res.thread_id, initial: res, totalQ, topicMeta: label });
+    setMeta(label);
     setScreen("interview");
   }
 
   function handleComplete(res: ReportResponse) {
-    setReport(res.report || "");
+    setReport({ report: res.report || "", verdict: res.verdict });
     setScreen("report");
   }
 
   function handleRestart() {
     setSession(null);
-    setReport("");
+    setReport({ report: "", verdict: null });
     setMeta("interview console");
     setScreen("setup");
   }
@@ -96,7 +102,9 @@ export default function Home() {
           onComplete={handleComplete}
         />
       )}
-      {screen === "report" && <ReportScreen report={report} onRestart={handleRestart} />}
+      {screen === "report" && (
+        <ReportScreen report={report.report} verdict={report.verdict} onRestart={handleRestart} />
+      )}
     </div>
   );
 }

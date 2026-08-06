@@ -18,14 +18,22 @@ export interface ReportResponse {
   thread_id: string;
   is_complete: boolean;
   report: string | null;
+  verdict: string | null;
 }
 
 export interface InterviewSummary {
   thread_id: string;
-  topic: string;
+  role: string;
+  company: string;
   difficulty: Difficulty;
   is_complete: boolean;
+  verdict: string | null;
   created_at: string;
+}
+
+export interface InterviewOptions {
+  roles: string[];
+  companies: string[];
 }
 
 export interface Me {

@@ -1,5 +1,6 @@
 import type {
   Difficulty,
+  InterviewOptions,
   InterviewSummary,
   Me,
   ReportResponse,
@@ -75,15 +76,39 @@ export async function getMe(): Promise<Me> {
   return res.json();
 }
 
+export async function getInterviewOptions(): Promise<InterviewOptions> {
+  const res = await fetch(API + "/interview_options");
+  if (!res.ok) throw new ApiError(await parseErrorDetail(res));
+  return res.json();
+}
+
+export async function extractJobUrl(url: string): Promise<{ success: boolean; job_description: string; message: string }> {
+  const res = await fetch(API + "/extract_job_url", {
+    method: "POST",
+    headers: authHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify({ url }),
+  });
+  if (!res.ok) throw new ApiError(await parseErrorDetail(res));
+  return res.json();
+}
+
 export async function startInterview(
-  topic: string,
+  role: string,
+  company: string,
+  jobDescription: string,
   difficulty: Difficulty,
   max_questions: number
 ): Promise<StartInterviewResponse> {
   const res = await fetch(API + "/start_interview", {
     method: "POST",
     headers: authHeaders({ "Content-Type": "application/json" }),
-    body: JSON.stringify({ topic, difficulty, max_questions }),
+    body: JSON.stringify({
+      role,
+      company,
+      job_description: jobDescription,
+      difficulty,
+      max_questions,
+    }),
   });
   if (!res.ok) throw new ApiError(await parseErrorDetail(res));
   return res.json();

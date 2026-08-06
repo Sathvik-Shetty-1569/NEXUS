@@ -1,59 +1,147 @@
 """
 NEXUS graph nodes.
 
-Flow per loop:
-    retrieve_context -> generate_question -> await_answer (interrupt)
-        -> judge_answer -> route: loop back OR generate_report
+Flow:
+    extract_requirements (once)
+      -> [ retrieve_context -> generate_question -> await_answer (interrupt)
+            -> judge_answer -> route: loop back OR generate_report ]
+      -> generate_report -> generate_verdict
 """
 
 from langgraph.types import interrupt
 
-from app.graph.state import NexusState, Turn
+from app.graph.state import NexusState, Turn, RoleRequirements
 from app.models.groq_client import call_groq_structured
-from app.models.schemas import QuestionOutput, JudgeOutput, ReportOutput
+from app.models.schemas import (
+    RequirementsOutput,
+    QuestionOutput,
+    JudgeOutput,
+    ReportOutput,
+    VerdictOutput,
+)
 from app.rag.retriever import retrieve_context
+from app.interview.role_requirements import grounding_for
+
+
+def extract_requirements_node(state: NexusState) -> dict:
+    """
+    Runs once, before any questions are asked. Turns (role, company,
+    optional pasted JD) into a structured hiring bar that every later node
+    steers off of: what must be tested, in what priority.
+
+    A pasted job_description is the strongest signal and is told to the
+    model as authoritative when present; the static company/role notes in
+    role_requirements.py are secondary grounding, not a source of truth.
+    """
+    grounding = grounding_for(state["role"], state["company"])
+    jd = state.get("job_description", "").strip()
+
+    system_prompt = (
+        "You are a hiring manager translating a role + company into a "
+        "concrete interview bar: what must a candidate demonstrate to get "
+        "an offer. Be specific and realistic, not generic ('good "
+        "communication skills' is not a must-have skill; 'can explain a "
+        "tradeoff between two caching strategies' is). If a job "
+        "description is provided, treat it as the authoritative source of "
+        "truth over any general notes about the company -- extract "
+        "requirements directly from it. If no job description is given, "
+        "use your own knowledge of the role and company plus the general "
+        "notes provided, and say so plainly in `notes` rather than "
+        "inventing specifics you're not confident about."
+    )
+
+    user_prompt = f"""
+Role: {state['role']}
+Company: {state['company']}
+Difficulty requested: {state['difficulty']}
+
+Job description (authoritative if present):
+{jd or '(none provided -- infer from role/company/general knowledge)'}
+
+General notes (secondary grounding, may be empty or generic):
+{grounding or '(none available for this role/company combination)'}
+
+Produce the structured hiring bar for this interview.
+"""
+
+    result: RequirementsOutput = call_groq_structured(system_prompt, user_prompt, RequirementsOutput)
+
+    requirements: RoleRequirements = {
+        "must_have_skills": result.must_have_skills,
+        "nice_to_have_skills": result.nice_to_have_skills,
+        "focus_areas": result.focus_areas,
+        "seniority_signal": result.seniority_signal,
+        "notes": result.notes,
+    }
+
+    return {"requirements": requirements, "tested_requirement_tags": []}
+
+
+def _all_requirement_tags(requirements: RoleRequirements) -> list[str]:
+    """Must-haves first -- these get priority for question coverage."""
+    return (
+        list(requirements.get("must_have_skills", []))
+        + list(requirements.get("focus_areas", []))
+        + list(requirements.get("nice_to_have_skills", []))
+    )
 
 
 def retrieve_context_node(state: NexusState) -> dict:
-    """Pulls relevant prep material from Pinecone for this topic."""
-    query = f"{state['topic']} {state['difficulty']} interview question"
-    context = retrieve_context(topic=state["topic"], query=query, top_k=3)
+    """Pulls relevant prep material from Pinecone, scoped to this role."""
+    query = f"{state['role']} {state['company']} {state['difficulty']} interview question"
+    context = retrieve_context(topic=state["role"], query=query, top_k=3)
     return {"retrieved_context": context}
 
 
 def generate_question_node(state: NexusState) -> dict:
-    """Groq generates the next interview question, grounded in RAG context."""
+    """Groq generates the next interview question, grounded in RAG context
+    and steered toward whichever required skill/focus area hasn't been
+    tested yet -- must-haves are prioritized so a short interview still
+    covers the highest-signal ground first."""
     system_prompt = (
-        "You are NEXUS, a rigorous but fair technical interviewer conducting "
-        "a text-based mock interview -- the candidate types a short written "
-        "answer, they cannot draw diagrams or write extensive code.\n\n"
-        "Generate ONE interview question at a time. Do not repeat previous "
-        "questions.\n\n"
+        "You are NEXUS, a rigorous but fair technical interviewer "
+        "conducting a text-based mock interview for a specific role at a "
+        "specific company -- the candidate types a short written answer, "
+        "they cannot draw diagrams or write extensive code.\n\n"
+        "Generate ONE interview question at a time, targeting ONE specific "
+        "requirement from the 'still need to test' list below. Do not "
+        "repeat previous questions.\n\n"
         "Critical scope constraint: ask a SPECIFIC, FOCUSED question "
         "answerable in 2-5 sentences of plain text -- not an open-ended "
         "prompt that would need a whiteboard, a diagram, or 30+ minutes to "
         "properly answer.\n"
-        "- For System Design topics specifically: do NOT ask 'design a "
+        "- For system-design-flavored requirements: do NOT ask 'design a "
         "system that does X with requirements A, B, C' (that's a full "
         "whiteboard exercise). Instead ask about ONE specific decision, "
-        "component, or tradeoff -- e.g. 'how would you shard this "
-        "database?', 'why choose a message queue over direct calls here?', "
-        "'what's the tradeoff between strong and eventual consistency for "
-        "this use case?'\n"
-        "- For coding/DSA topics: ask about approach, complexity, or "
-        "reasoning rather than requiring full working code to be typed out.\n"
-        "- Prefer questions that test understanding of ONE concept deeply "
-        "over broad multi-part scenarios stacking several requirements."
+        "component, or tradeoff.\n"
+        "- For coding/DSA-flavored requirements: ask about approach, "
+        "complexity, or reasoning rather than requiring full working code "
+        "to be typed out.\n"
+        "- Set requirement_tag to the EXACT string you targeted, copied "
+        "verbatim from the 'still need to test' list."
     )
+
+    requirements = state["requirements"]
+    tested = set(state.get("tested_requirement_tags", []))
+    remaining = [tag for tag in _all_requirement_tags(requirements) if tag not in tested]
+    # Once every requirement has had at least one question, loop back to
+    # must-haves so a longer interview probes them at increasing depth
+    # instead of stalling.
+    if not remaining:
+        remaining = list(requirements.get("must_have_skills", [])) or ["general role fit"]
 
     previous_qs = "\n".join(
         f"- {t['question']}" for t in state.get("conversation_history", [])
     )
 
     user_prompt = f"""
-Topic: {state['topic']}
+Role: {state['role']}
+Company: {state['company']}
 Difficulty: {state['difficulty']}
 Question number: {state['question_number'] + 1} of {state['max_questions']}
+
+Still need to test (pick ONE, prefer earlier items):
+{chr(10).join(f"- {r}" for r in remaining)}
 
 Relevant prep material (optional grounding, use only if helpful):
 {state.get('retrieved_context', '(none)')}
@@ -69,6 +157,7 @@ Generate the next interview question.
     return {
         "current_question": result.question,
         "current_topic_tag": result.topic_tag,
+        "current_requirement_tag": result.requirement_tag,
     }
 
 
@@ -90,13 +179,17 @@ def await_answer_node(state: NexusState) -> dict:
 def judge_answer_node(state: NexusState) -> dict:
     """Groq scores the answer and produces feedback."""
     system_prompt = (
-        "You are a strict but constructive technical interview judge. "
-        "Score fairly out of 10. Be specific in feedback -- reference what "
-        "was missing or done well."
+        "You are a strict but constructive technical interview judge "
+        "evaluating whether this answer demonstrates the targeted "
+        "requirement at a level that would satisfy this company's bar. "
+        "Score fairly out of 10. Be specific in feedback -- reference "
+        "what was missing or done well."
     )
 
     user_prompt = f"""
-Topic: {state['topic']}
+Role: {state['role']}
+Company: {state['company']}
+Requirement being tested: {state.get('current_requirement_tag', '(unspecified)')}
 Question: {state['current_question']}
 Candidate's answer: {state['current_answer']}
 
@@ -108,6 +201,8 @@ Evaluate the answer.
 
     result: JudgeOutput = call_groq_structured(system_prompt, user_prompt, JudgeOutput)
 
+    requirement_tag = state.get("current_requirement_tag", "general")
+
     new_turn: Turn = {
         "question_number": state["question_number"] + 1,
         "question": state["current_question"],
@@ -116,6 +211,7 @@ Evaluate the answer.
         "feedback": result.feedback,
         "is_weak": result.is_weak,
         "topic_tag": state["current_topic_tag"],
+        "requirement_tag": requirement_tag,
     }
 
     update = {
@@ -123,6 +219,7 @@ Evaluate the answer.
         "current_score": result.score,
         "current_feedback": result.feedback,
         "question_number": state["question_number"] + 1,
+        "tested_requirement_tags": [requirement_tag],
     }
 
     if result.is_weak:
@@ -139,19 +236,23 @@ def route_after_judge(state: NexusState) -> str:
 
 
 def generate_report_node(state: NexusState) -> dict:
-    """Groq synthesizes the full interview into a final report."""
+    """Groq synthesizes the full interview into a clear, encouraging but
+    honest performance report."""
     system_prompt = (
         "You are NEXUS, summarizing a completed mock interview into a "
         "clear, encouraging but honest performance report."
     )
 
     transcript = "\n\n".join(
-        f"Q{t['question_number']} ({t['topic_tag']}, score {t['score']}/10): "
+        f"Q{t['question_number']} ({t['requirement_tag']}, score {t['score']}/10): "
         f"{t['question']}\nAnswer: {t['answer']}\nFeedback: {t['feedback']}"
         for t in state["conversation_history"]
     )
 
     user_prompt = f"""
+Role: {state['role']}
+Company: {state['company']}
+
 Full interview transcript:
 {transcript}
 
@@ -163,7 +264,7 @@ Generate the final report.
     result: ReportOutput = call_groq_structured(system_prompt, user_prompt, ReportOutput)
 
     report_text = (
-        f"## Interview Report: {state['topic']} ({state['difficulty']})\n\n"
+        f"## Interview Report: {state['role']} @ {state['company']} ({state['difficulty']})\n\n"
         f"{result.summary}\n\n"
         f"**Strengths:**\n" + "\n".join(f"- {s}" for s in result.strengths) + "\n\n"
         f"**Weak Areas:**\n" + "\n".join(f"- {w}" for w in result.weak_areas) + "\n\n"
@@ -171,3 +272,76 @@ Generate the final report.
     )
 
     return {"final_report": report_text, "is_complete": True}
+
+
+def generate_verdict_node(state: NexusState) -> dict:
+    """
+    The 'can this candidate get the job' assessment: maps performance
+    directly onto the extracted must-have skills and produces a
+    hiring-style verdict + gap list, rather than just a generic summary.
+    """
+    requirements = state["requirements"]
+    history = state["conversation_history"]
+
+    coverage_lines = "\n".join(
+        f"- [{t['requirement_tag']}] score {t['score']}/10 -- {t['feedback']}"
+        for t in history
+    )
+    tested_tags = {t["requirement_tag"] for t in history}
+    never_tested = [
+        s for s in requirements.get("must_have_skills", []) if s not in tested_tags
+    ]
+
+    system_prompt = (
+        "You are a hiring committee member writing the final verdict for "
+        "this candidate's mock interview. Judge strictly against the "
+        "must-have skills for this specific role and company -- a "
+        "candidate who did well only on topics outside the must-have list "
+        "should NOT get a 'Hire'. Requirements that were never tested "
+        "count as unverified, not as passed -- reflect that honestly in "
+        "confidence and in missed_must_haves. Be direct; this is meant to "
+        "give the candidate an accurate read on where they stand, not to "
+        "flatter them."
+    )
+
+    user_prompt = f"""
+Role: {state['role']}
+Company: {state['company']}
+Seniority target: {requirements.get('seniority_signal', 'unspecified')}
+
+Must-have skills for this bar:
+{chr(10).join(f"- {s}" for s in requirements.get('must_have_skills', []))}
+
+Nice-to-have skills:
+{chr(10).join(f"- {s}" for s in requirements.get('nice_to_have_skills', [])) or '(none)'}
+
+Per-question coverage (requirement tested -> score -> feedback):
+{coverage_lines or '(no questions were asked)'}
+
+Must-have skills that were NEVER asked about in this interview (treat as
+unverified, not as demonstrated):
+{chr(10).join(f"- {s}" for s in never_tested) or '(none -- full coverage)'}
+
+Produce the final verdict.
+"""
+
+    result: VerdictOutput = call_groq_structured(system_prompt, user_prompt, VerdictOutput)
+
+    verdict_text = (
+        f"\n\n---\n\n## Hiring Verdict: {result.verdict}  _(confidence: {result.confidence})_\n\n"
+        f"{result.reasoning}\n\n"
+        f"**Must-haves demonstrated:**\n"
+        + ("\n".join(f"- {s}" for s in result.covered_must_haves) or "- (none)")
+        + "\n\n"
+        f"**Must-haves missing or unverified:**\n"
+        + ("\n".join(f"- {s}" for s in result.missed_must_haves) or "- (none)")
+        + "\n\n"
+        f"**Next steps to close the gap:**\n"
+        + "\n".join(f"- {s}" for s in result.next_steps)
+    )
+
+    return {
+        "final_report": state["final_report"] + verdict_text,
+        "verdict": result.verdict,
+        "verdict_reasoning": result.reasoning,
+    }

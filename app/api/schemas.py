@@ -1,9 +1,13 @@
 from typing import Literal
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class StartInterviewRequest(BaseModel):
-    topic: str
+    role: str = Field(..., description="e.g. 'AI / LLM Engineer' -- see /interview_options for the dropdown list")
+    company: str = Field(..., description="e.g. 'Google', 'Startup (Seed/Series A)' -- see /interview_options")
+    job_description: str = Field(
+        default="", description="Optional pasted JD -- overrides company/role defaults when present"
+    )
     difficulty: Literal["easy", "medium", "hard"] = "medium"
     max_questions: int = 5
 
@@ -31,11 +35,29 @@ class ReportResponse(BaseModel):
     thread_id: str
     is_complete: bool
     report: str | None = None
+    verdict: str | None = None
 
 
 class InterviewSummary(BaseModel):
     thread_id: str
-    topic: str
+    role: str
+    company: str
     difficulty: str
     is_complete: bool
+    verdict: str | None = None
     created_at: str
+
+
+class ExtractJobUrlRequest(BaseModel):
+    url: str
+
+
+class ExtractJobUrlResponse(BaseModel):
+    success: bool
+    job_description: str = ""
+    message: str = ""
+
+
+class InterviewOptions(BaseModel):
+    roles: list[str]
+    companies: list[str]

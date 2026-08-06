@@ -25,7 +25,12 @@ from app.api.schemas import (
     SubmitAnswerResponse,
     ReportResponse,
     InterviewSummary,
+    InterviewOptions,
+    ExtractJobUrlRequest,
+    ExtractJobUrlResponse,
 )
+from app.interview.role_requirements import ROLE_OPTIONS, COMPANY_OPTIONS
+from app.services.job_fetcher import fetch_job_posting
 
 logging.basicConfig(
     level=logging.INFO,
@@ -112,6 +117,33 @@ def _get_owned_interview(thread_id: str, current_user: User, db: Session) -> Int
     return interview
 
 
+@app.get("/interview_options", response_model=InterviewOptions)
+def interview_options():
+    """Backs the role/company dropdowns on the setup screen."""
+    return InterviewOptions(roles=ROLE_OPTIONS, companies=COMPANY_OPTIONS)
+
+
+@app.post("/extract_job_url", response_model=ExtractJobUrlResponse)
+@limiter.limit("10/minute")
+def extract_job_url(
+    request: Request,
+    req: ExtractJobUrlRequest,
+    current_user: User = Depends(get_current_user),
+):
+    """
+    Fetches a candidate-supplied job posting URL and returns clean extracted
+    text for them to review/edit before it's used as the authoritative
+    job_description in /start_interview. Requires auth + rate-limited since
+    this makes an outbound server-side fetch on the caller's behalf.
+    """
+    result = fetch_job_posting(req.url)
+    return ExtractJobUrlResponse(
+        success=result.success,
+        job_description=result.text,
+        message=result.message,
+    )
+
+
 @app.post("/start_interview", response_model=StartInterviewResponse)
 @limiter.limit("10/minute")
 def start_interview(
@@ -124,16 +156,21 @@ def start_interview(
     config = {"configurable": {"thread_id": thread_id}}
 
     initial_state = {
-        "topic": req.topic,
+        "role": req.role,
+        "company": req.company,
+        "job_description": req.job_description,
         "difficulty": req.difficulty,
         "max_questions": req.max_questions,
         "question_number": 0,
         "is_complete": False,
         "conversation_history": [],
         "weak_areas": [],
+        "tested_requirement_tags": [],
     }
 
-    # Runs until it hits the interrupt() inside await_answer_node
+    # Runs until it hits the interrupt() inside await_answer_node -- this
+    # single invoke() also executes extract_requirements_node first, so the
+    # first question is already targeted at a specific must-have skill.
     nexus_graph.invoke(initial_state, config=config)
 
     interrupt_payload = _get_interrupt_payload(config)
@@ -144,13 +181,17 @@ def start_interview(
         Interview(
             user_id=current_user.id,
             thread_id=thread_id,
-            topic=req.topic,
+            role=req.role,
+            company=req.company,
             difficulty=req.difficulty,
             is_complete=False,
         )
     )
     db.commit()
-    logger.info(f"Interview started: user={current_user.email} topic={req.topic} thread={thread_id}")
+    logger.info(
+        f"Interview started: user={current_user.email} role={req.role} "
+        f"company={req.company} thread={thread_id}"
+    )
 
     return StartInterviewResponse(
         thread_id=thread_id,
@@ -177,8 +218,12 @@ def submit_answer(
 
     if state.get("is_complete"):
         interview.is_complete = True
+        interview.verdict = state.get("verdict")
         db.commit()
-        logger.info(f"Interview completed: user={current_user.email} thread={req.thread_id}")
+        logger.info(
+            f"Interview completed: user={current_user.email} thread={req.thread_id} "
+            f"verdict={state.get('verdict')}"
+        )
         return SubmitAnswerResponse(is_complete=True)
 
     interrupt_payload = _get_interrupt_payload(config)
@@ -215,6 +260,7 @@ def get_report(
         thread_id=thread_id,
         is_complete=state.get("is_complete", False),
         report=state.get("final_report") if state.get("is_complete") else None,
+        verdict=state.get("verdict") if state.get("is_complete") else None,
     )
 
 
@@ -233,9 +279,11 @@ def list_interviews(
     return [
         InterviewSummary(
             thread_id=i.thread_id,
-            topic=i.topic,
+            role=i.role,
+            company=i.company,
             difficulty=i.difficulty,
             is_complete=i.is_complete,
+            verdict=i.verdict,
             created_at=i.created_at.isoformat(),
         )
         for i in interviews
