@@ -4,7 +4,8 @@ NEXUS graph nodes.
 Flow:
     extract_requirements (once)
       -> [ retrieve_context -> generate_question -> await_answer (interrupt)
-            -> judge_answer -> route: loop back OR generate_report ]
+            -> judge_answer -> evaluate_completeness
+            -> route: loop back OR generate_report ]
       -> generate_report -> generate_verdict
 """
 
@@ -16,11 +17,23 @@ from app.models.schemas import (
     RequirementsOutput,
     QuestionOutput,
     JudgeOutput,
+    CompletenessOutput,
     ReportOutput,
     VerdictOutput,
 )
 from app.rag.retriever import retrieve_context
 from app.interview.role_requirements import grounding_for
+
+# Interview length is adaptive -- the LLM decides when it has enough
+# signal on every must-have skill to give a confident verdict. These are
+# safety rails around that decision, not the decision itself:
+#   MIN_QUESTIONS   -- never end early even if the LLM is confident after
+#                      1-2 answers; that's not enough to trust.
+#   MAX_QUESTIONS_HARD_CAP -- never run forever; caps latency/cost and
+#                      candidate fatigue if the LLM keeps asking for "just
+#                      one more" question.
+MIN_QUESTIONS = 4
+MAX_QUESTIONS_HARD_CAP = 12
 
 
 def extract_requirements_node(state: NexusState) -> dict:
@@ -138,7 +151,7 @@ def generate_question_node(state: NexusState) -> dict:
 Role: {state['role']}
 Company: {state['company']}
 Difficulty: {state['difficulty']}
-Question number: {state['question_number'] + 1} of {state['max_questions']}
+Question number: {state['question_number'] + 1} (this interview's length is adaptive -- keep going until every must-have has clear signal, not a fixed count)
 
 Still need to test (pick ONE, prefer earlier items):
 {chr(10).join(f"- {r}" for r in remaining)}
@@ -228,11 +241,74 @@ Evaluate the answer.
     return update
 
 
-def route_after_judge(state: NexusState) -> str:
-    """Supervisor-style router: keep looping or wrap up."""
-    if state["question_number"] >= state["max_questions"]:
+def evaluate_completeness_node(state: NexusState) -> dict:
+    """
+    Runs after every judged answer. Decides whether the interview has
+    gathered enough signal on the required skills to trust a verdict, or
+    needs to keep probing -- this is what replaces a fixed question count.
+    """
+    requirements = state["requirements"]
+    history = state["conversation_history"]
+    tested_tags = {t["requirement_tag"] for t in history}
+    must_haves = requirements.get("must_have_skills", [])
+    untested_must_haves = [s for s in must_haves if s not in tested_tags]
+
+    coverage_lines = "\n".join(
+        f"- [{t['requirement_tag']}] score {t['score']}/10" for t in history
+    )
+
+    system_prompt = (
+        "You are deciding whether a mock interview has gathered enough "
+        "signal to confidently evaluate this candidate against the role's "
+        "hiring bar, or whether it should continue. Keep going if: any "
+        "must-have skill hasn't been tested yet, or an answer so far was "
+        "too shallow/ambiguous to actually judge, or scores have been "
+        "inconsistent enough that another data point would change the "
+        "read. Stop once every must-have has a clear answer behind it and "
+        "another question would just be padding -- don't drag the "
+        "interview out once you already have a confident read."
+    )
+
+    user_prompt = f"""
+Role: {state['role']}
+Company: {state['company']}
+Questions asked so far: {state['question_number']}
+
+Must-have skills for this bar:
+{chr(10).join(f"- {s}" for s in must_haves)}
+
+Must-have skills NOT YET tested:
+{chr(10).join(f"- {s}" for s in untested_must_haves) or '(none -- all tested at least once)'}
+
+Coverage so far (requirement tested -> score):
+{coverage_lines or '(none yet)'}
+
+Decide: is this enough to give a confident verdict, or should the interview continue?
+"""
+
+    result: CompletenessOutput = call_groq_structured(system_prompt, user_prompt, CompletenessOutput)
+
+    return {
+        "continue_interview": not result.is_sufficient,
+        "completeness_reasoning": result.reasoning,
+    }
+
+
+def route_after_evaluate(state: NexusState) -> str:
+    """
+    Supervisor-style router: combines the LLM's completeness judgment with
+    hard MIN/MAX bounds so the interview can't end absurdly short or run
+    away indefinitely, while the actual stop/continue call stays with the
+    LLM inside that range.
+    """
+    qn = state["question_number"]
+    if qn < MIN_QUESTIONS:
+        return "retrieve_context"
+    if qn >= MAX_QUESTIONS_HARD_CAP:
         return "generate_report"
-    return "retrieve_context"
+    if state.get("continue_interview", True):
+        return "retrieve_context"
+    return "generate_report"
 
 
 def generate_report_node(state: NexusState) -> dict:

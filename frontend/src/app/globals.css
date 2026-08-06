@@ -151,7 +151,9 @@ body {
 
 .field input[type="text"],
 .field input[type="email"],
-.field input[type="password"] {
+.field input[type="password"],
+.field input[type="url"],
+.field select {
   width: 100%;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -163,7 +165,24 @@ body {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-.field input:focus {
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23cb9e4e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.field select option {
+  background: var(--panel);
+  color: var(--paper);
+}
+
+.field input:focus,
+.field select:focus {
   border-color: var(--brass);
   box-shadow: 0 0 0 3px rgba(203, 158, 78, 0.12);
 }
@@ -243,6 +262,100 @@ body {
 .btn-secondary:hover {
   border-color: var(--brass);
   color: var(--brass);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--brass);
+  font-size: 13px;
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.field-hint {
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.jd-box {
+  margin-top: 14px;
+  padding: 16px;
+  background: rgba(203, 158, 78, 0.04);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.jd-box .chip-row {
+  margin-bottom: 12px;
+}
+
+.jd-url-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jd-url-row input {
+  flex: 1;
+}
+
+.jd-url-row .btn-secondary {
+  width: auto;
+  white-space: nowrap;
+  margin-top: 0;
+  padding: 0 18px;
+}
+
+.jd-box textarea {
+  margin-top: 10px;
+}
+
+.verdict-banner {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  margin: 10px 0 16px;
+  border: 1px solid;
+}
+
+.verdict-strong-hire {
+  color: #6fcf97;
+  background: rgba(111, 207, 151, 0.1);
+  border-color: rgba(111, 207, 151, 0.4);
+}
+
+.verdict-hire {
+  color: var(--brass);
+  background: rgba(203, 158, 78, 0.1);
+  border-color: rgba(203, 158, 78, 0.4);
+}
+
+.verdict-lean-no-hire {
+  color: #e0a94c;
+  background: rgba(224, 169, 76, 0.1);
+  border-color: rgba(224, 169, 76, 0.4);
+}
+
+.verdict-no-hire {
+  color: var(--flag);
+  background: rgba(183, 92, 66, 0.1);
+  border-color: rgba(183, 92, 66, 0.4);
 }
 
 .divider-row {

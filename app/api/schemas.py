@@ -9,7 +9,6 @@ class StartInterviewRequest(BaseModel):
         default="", description="Optional pasted JD -- overrides company/role defaults when present"
     )
     difficulty: Literal["easy", "medium", "hard"] = "medium"
-    max_questions: int = 5
 
 
 class StartInterviewResponse(BaseModel):

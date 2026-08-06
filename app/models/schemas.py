@@ -40,6 +40,23 @@ class JudgeOutput(BaseModel):
     is_weak: bool = Field(..., description="True if score <= 5, indicating a weak area")
 
 
+class CompletenessOutput(BaseModel):
+    """Decision made after every answer: does the interview have enough
+    signal on the required skills to give a confident verdict, or does it
+    need to keep going. This is what makes interview length adaptive
+    instead of a fixed question count."""
+
+    is_sufficient: bool = Field(
+        ..., description="True if every must-have skill has been tested with a clear-enough "
+        "answer to judge it, and there's no remaining ambiguity worth probing further. "
+        "False if any must-have is untested, or an answer was too shallow/inconsistent to trust."
+    )
+    reasoning: str = Field(
+        ..., description="1-2 sentences on what's still missing (if continuing) or why coverage "
+        "is now sufficient (if stopping)"
+    )
+
+
 class ReportOutput(BaseModel):
     summary: str = Field(..., description="Overall 3-4 sentence performance summary")
     strengths: list[str] = Field(..., description="List of topics/skills the candidate did well on")

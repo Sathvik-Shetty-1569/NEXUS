@@ -160,7 +160,6 @@ def start_interview(
         "company": req.company,
         "job_description": req.job_description,
         "difficulty": req.difficulty,
-        "max_questions": req.max_questions,
         "question_number": 0,
         "is_complete": False,
         "conversation_history": [],

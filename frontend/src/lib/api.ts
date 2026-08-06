@@ -96,8 +96,7 @@ export async function startInterview(
   role: string,
   company: string,
   jobDescription: string,
-  difficulty: Difficulty,
-  max_questions: number
+  difficulty: Difficulty
 ): Promise<StartInterviewResponse> {
   const res = await fetch(API + "/start_interview", {
     method: "POST",
@@ -107,7 +106,6 @@ export async function startInterview(
       company,
       job_description: jobDescription,
       difficulty,
-      max_questions,
     }),
   });
   if (!res.ok) throw new ApiError(await parseErrorDetail(res));

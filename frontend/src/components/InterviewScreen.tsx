@@ -1,25 +1,24 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import * as api from "@/lib/api";
 import type { AvatarState, ReportResponse, StartInterviewResponse } from "@/lib/types";
 
-// Rive uses canvas + WASM, which needs `window` -- load it client-only so
-// the static export's build-time prerender doesn't choke on it.
-const RiveAvatar = dynamic(() => import("./RiveAvatar"), { ssr: false });
+// Rive avatar is disabled for now until the artboard/state machine is
+// ready -- re-add the dynamic import + <RiveAvatar /> render below when
+// it's built. avatarState is still tracked so wiring it back in later is
+// a one-line change.
 
 const PATTERN = [0.4, 0.7, 0.5, 0.9, 0.6, 0.8, 0.3, 0.6, 0.75, 0.5, 0.65, 0.45];
 
 interface InterviewScreenProps {
   threadId: string;
   initial: StartInterviewResponse;
-  totalQ: number;
   topicMeta: string;
   onComplete: (report: ReportResponse) => void;
 }
 
-export default function InterviewScreen({ threadId, initial, totalQ, onComplete }: InterviewScreenProps) {
+export default function InterviewScreen({ threadId, initial, onComplete }: InterviewScreenProps) {
   const [qNum, setQNum] = useState(initial.question_number);
   const [question, setQuestion] = useState(initial.question);
   const [answer, setAnswer] = useState("");
@@ -88,12 +87,8 @@ export default function InterviewScreen({ threadId, initial, totalQ, onComplete 
 
   return (
     <div className="screen" id="screen-interview">
-      <RiveAvatar state={avatarState} />
-
       <div className="q-card">
-        <div className="q-label">
-          Q{String(qNum).padStart(2, "0")} / {String(totalQ).padStart(2, "0")}
-        </div>
+        <div className="q-label">Q{String(qNum).padStart(2, "0")}</div>
         <div className={`waveform ${listening ? "listening" : ""}`}>
           {Array.from({ length: 12 }).map((_, i) => (
             <div

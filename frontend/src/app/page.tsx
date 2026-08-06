@@ -14,7 +14,6 @@ type Screen = "loading" | "auth" | "setup" | "interview" | "report";
 interface InterviewSession {
   threadId: string;
   initial: StartInterviewResponse;
-  totalQ: number;
   topicMeta: string;
 }
 
@@ -65,9 +64,9 @@ export default function Home() {
     setScreen("setup");
   }
 
-  function handleStarted(res: StartInterviewResponse, role: string, company: string, difficulty: Difficulty, totalQ: number) {
+  function handleStarted(res: StartInterviewResponse, role: string, company: string, difficulty: Difficulty) {
     const label = `${role} @ ${company} · ${difficulty}`;
-    setSession({ threadId: res.thread_id, initial: res, totalQ, topicMeta: label });
+    setSession({ threadId: res.thread_id, initial: res, topicMeta: label });
     setMeta(label);
     setScreen("interview");
   }
@@ -97,7 +96,6 @@ export default function Home() {
         <InterviewScreen
           threadId={session.threadId}
           initial={session.initial}
-          totalQ={session.totalQ}
           topicMeta={session.topicMeta}
           onComplete={handleComplete}
         />

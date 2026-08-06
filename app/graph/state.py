@@ -40,7 +40,6 @@ class NexusState(TypedDict):
     company: str                        # e.g. "Google", "Startup (Seed/Series A)"
     job_description: str                # optional pasted JD, "" if none given
     difficulty: Literal["easy", "medium", "hard"]
-    max_questions: int
 
     # ---- requirements, extracted once before the question loop starts ----
     requirements: RoleRequirements
@@ -61,6 +60,12 @@ class NexusState(TypedDict):
     # ---- loop control ----
     question_number: int
     is_complete: bool
+    # Set by evaluate_completeness_node after each answer -- whether the
+    # LLM judges it has enough signal on every must-have to give a
+    # confident verdict, or should keep probing. Overwritten each turn,
+    # combined with the hard MIN/MAX bounds in nodes.py by the router.
+    continue_interview: bool
+    completeness_reasoning: str
 
     # ---- ledgers (accumulate across the whole interview) ----
     conversation_history: Annotated[list[Turn], add]

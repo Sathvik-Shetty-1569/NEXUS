@@ -12,7 +12,8 @@ from app.graph.nodes import (
     generate_question_node,
     await_answer_node,
     judge_answer_node,
-    route_after_judge,
+    evaluate_completeness_node,
+    route_after_evaluate,
     generate_report_node,
     generate_verdict_node,
 )
@@ -26,6 +27,7 @@ def build_nexus_graph():
     graph.add_node("generate_question", generate_question_node)
     graph.add_node("await_answer", await_answer_node)
     graph.add_node("judge_answer", judge_answer_node)
+    graph.add_node("evaluate_completeness", evaluate_completeness_node)
     graph.add_node("generate_report", generate_report_node)
     graph.add_node("generate_verdict", generate_verdict_node)
 
@@ -34,10 +36,11 @@ def build_nexus_graph():
     graph.add_edge("retrieve_context", "generate_question")
     graph.add_edge("generate_question", "await_answer")
     graph.add_edge("await_answer", "judge_answer")
+    graph.add_edge("judge_answer", "evaluate_completeness")
 
     graph.add_conditional_edges(
-        "judge_answer",
-        route_after_judge,
+        "evaluate_completeness",
+        route_after_evaluate,
         {
             "retrieve_context": "retrieve_context",
             "generate_report": "generate_report",
