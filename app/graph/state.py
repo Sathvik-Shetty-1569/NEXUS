@@ -49,6 +49,14 @@ class NexusState(TypedDict):
     # rather than mutated in place (keeps this reducer-safe).
     tested_requirement_tags: Annotated[list[str], add]
 
+    # Adaptive question difficulty -- separate from the candidate-requested
+    # `difficulty` above, which only sets the starting point. judge_answer_node
+    # steps this down after a weak answer (probing for where the candidate
+    # actually stands, same as a real interviewer easing up) and back up after
+    # a strong one. route_after_evaluate uses "already at the floor and still
+    # struggling" as a stop signal -- see MIN_QUESTIONS/EARLY_EXIT_* in nodes.py.
+    question_difficulty: Literal["easy", "medium", "hard"]
+
     # ---- per-turn scratch space (overwritten every loop) ----
     current_question: str
     current_answer: str

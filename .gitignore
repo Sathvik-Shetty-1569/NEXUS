@@ -8,3 +8,6 @@ __pycache__/
 nexus/
 venv/
 .venv/
+/node_modules/
+/package.json
+/package-lock.json

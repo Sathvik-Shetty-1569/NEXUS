@@ -28,9 +28,13 @@ from app.api.schemas import (
     InterviewOptions,
     ExtractJobUrlRequest,
     ExtractJobUrlResponse,
+    VisemeEvent,
+    SynthesizeSpeechRequest,
+    SynthesizeSpeechResponse,
 )
 from app.interview.role_requirements import ROLE_OPTIONS, COMPANY_OPTIONS
 from app.services.job_fetcher import fetch_job_posting
+from app.services.tts import synthesize_question_audio
 
 logging.basicConfig(
     level=logging.INFO,
@@ -192,10 +196,14 @@ def start_interview(
         f"company={req.company} thread={thread_id}"
     )
 
+    audio_base64, visemes = _synthesize(interrupt_payload["question"])
+
     return StartInterviewResponse(
         thread_id=thread_id,
         question_number=interrupt_payload["question_number"],
         question=interrupt_payload["question"],
+        audio_base64=audio_base64,
+        visemes=visemes,
     )
 
 
@@ -230,6 +238,7 @@ def submit_answer(
         raise HTTPException(500, "Graph did not pause at await_answer as expected.")
 
     last_turn = state["conversation_history"][-1] if state.get("conversation_history") else None
+    audio_base64, visemes = _synthesize(interrupt_payload["question"])
 
     return SubmitAnswerResponse(
         is_complete=False,
@@ -237,6 +246,8 @@ def submit_answer(
         question=interrupt_payload["question"],
         last_score=last_turn["score"] if last_turn else None,
         last_feedback=last_turn["feedback"] if last_turn else None,
+        audio_base64=audio_base64,
+        visemes=visemes,
     )
 
 
@@ -263,6 +274,27 @@ def get_report(
     )
 
 
+@app.post("/synthesize_speech", response_model=SynthesizeSpeechResponse)
+@limiter.limit("30/minute")
+def synthesize_speech(
+    request: Request,
+    req: SynthesizeSpeechRequest,
+    current_user: User = Depends(get_current_user),
+):
+    """
+    Ad-hoc TTS for short interviewer remarks that don't come from the graph
+    itself -- the between-question acknowledgement lines and the closing
+    line InterviewScreen speaks before handing off to the report screen
+    (see frontend/src/components/InterviewScreen.tsx). Reuses the exact
+    same best-effort synthesis path as questions (_synthesize) so these
+    lines lip-sync identically; text is capped short (see
+    SynthesizeSpeechRequest) since this is only ever a small fixed phrase,
+    never free-form content.
+    """
+    audio_base64, visemes = _synthesize(req.text)
+    return SynthesizeSpeechResponse(audio_base64=audio_base64, visemes=visemes)
+
+
 @app.get("/interviews", response_model=list[InterviewSummary])
 def list_interviews(
     current_user: User = Depends(get_current_user),
@@ -286,6 +318,18 @@ def list_interviews(
             created_at=i.created_at.isoformat(),
         )
         for i in interviews
+    ]
+
+
+def _synthesize(text: str) -> tuple[str | None, list[VisemeEvent]]:
+    """Best-effort TTS for a question -- returns (None, []) if voice isn't
+    configured or synthesis fails, so callers stay text-only rather than
+    breaking the interview flow (see app/services/tts.py)."""
+    tts_result = synthesize_question_audio(text)
+    if tts_result is None:
+        return None, []
+    return tts_result.audio_base64, [
+        VisemeEvent(offset_ms=v.offset_ms, mouth_index=v.mouth_index) for v in tts_result.visemes
     ]
 
 

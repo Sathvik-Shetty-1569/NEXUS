@@ -19,3 +19,4 @@ bcrypt==4.0.1
 python-jose[cryptography]==3.3.0
 httpx==0.28.1
 trafilatura==1.12.2
+azure-cognitiveservices-speech==1.42.0

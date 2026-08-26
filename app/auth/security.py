@@ -1,3 +1,5 @@
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 
 from jose import jwt, JWTError
@@ -27,3 +29,13 @@ def decode_access_token(token: str) -> dict | None:
         return jwt.decode(token, JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])
     except JWTError:
         return None
+
+
+def hash_reset_token(raw_token: str) -> str:
+    return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
+
+
+def generate_reset_token() -> tuple[str, str]:
+    """Returns (raw_token_for_the_email_link, sha256_hash_to_store)."""
+    raw = secrets.token_urlsafe(32)
+    return raw, hash_reset_token(raw)

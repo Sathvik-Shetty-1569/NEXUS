@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+  "postbuild": "cmd /c \"robocopy out ..\\app\\static /MIR & exit 0\""
+
   },
   "dependencies": {
     "@rive-app/react-canvas": "^4.30.0",

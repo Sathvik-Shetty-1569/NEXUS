@@ -27,9 +27,34 @@ class User(Base):
     # change on Google's side.
     google_sub = Column(String, unique=True, nullable=True, index=True)
 
+    # Collected during the waiting-room signup flow, before HeroEntry plays.
+    # Nullable because rows created before this feature existed won't have
+    # them -- frontend should treat name/gender being null as "needs
+    # onboarding" for any pre-existing account that somehow lacks them.
+    name = Column(String, nullable=True)
+    gender = Column(String, nullable=True)  # "male" | "female"
+
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     interviews = relationship("Interview", back_populates="user")
+
+
+class PasswordResetToken(Base):
+    """
+    A single-use, time-limited token for the forgot-password flow. We store
+    a hash of the token (not the raw value) so a DB leak alone can't be used
+    to reset accounts -- same reasoning as hashed_password on User.
+    """
+    __tablename__ = "password_reset_tokens"
+
+    id = Column(UUID(as_uuid=False), primary_key=True, default=_uuid)
+    user_id = Column(UUID(as_uuid=False), ForeignKey("users.id"), nullable=False, index=True)
+    token_hash = Column(String, unique=True, nullable=False, index=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    used = Column(Boolean, default=False, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+
+    user = relationship("User")
 
 
 class Interview(Base):

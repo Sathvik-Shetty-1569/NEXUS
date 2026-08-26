@@ -592,8 +592,11 @@ textarea:focus {
   margin-bottom: 8px;
 }
 
+/* These are only ever rendered inside .story-card (ReportScreen's parchment
+   card, see below) -- colors are tuned for that light background, not the
+   navy ledger panel the rest of the app uses. */
 .report-summary {
-  color: var(--dim);
+  color: #6b5a45;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -603,11 +606,11 @@ textarea:focus {
   font-size: 11px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--dim);
+  color: #8a7a63;
   margin-bottom: 12px;
   margin-top: 28px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(43, 33, 24, 0.14);
 }
 
 .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -620,16 +623,16 @@ textarea:focus {
 }
 
 .tag.strength {
-  background: rgba(203, 158, 78, 0.09);
-  color: var(--brass);
-  border: 1px solid var(--brass-dim);
+  background: rgba(227, 150, 46, 0.14);
+  color: #8a5a1e;
+  border: 1px solid rgba(149, 101, 27, 0.35);
 }
 .tag.strength::before { content: "✓ "; }
 
 .tag.weak {
-  background: rgba(183, 92, 66, 0.1);
-  color: var(--flag);
-  border: 1px solid var(--flag-dim);
+  background: rgba(176, 64, 31, 0.08);
+  color: #b0401f;
+  border: 1px solid rgba(176, 64, 31, 0.3);
 }
 .tag.weak::before { content: "△ "; }
 
@@ -639,9 +642,10 @@ textarea:focus {
   display: flex;
   gap: 14px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(43, 33, 24, 0.12);
   font-size: 14px;
   line-height: 1.5;
+  color: #2b2118;
 }
 .plan-list li:last-child { border-bottom: none; }
 
@@ -649,7 +653,7 @@ textarea:focus {
   font-family: var(--font-display), serif;
   font-style: italic;
   font-weight: 600;
-  color: var(--brass);
+  color: #c4552a;
   font-size: 15px;
   flex-shrink: 0;
 }
@@ -943,10 +947,783 @@ textarea:focus-visible,
 .office-status.visible { display: block; }
 .office-status.error { color: #b0401f; }
 
+.office-forgot-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: none;
+  border: none;
+  padding: 10px 0 0;
+  color: #6b5a45;
+  font-size: 12.5px;
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.office-forgot-link:hover {
+  color: #c4552a;
+  text-decoration: underline;
+}
+
 @media (min-width: 620px) {
   .office-plaque { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .office-clock-hands { animation: none; }
+}
+.waitingroom-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.office-gender-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.office-gender-row .office-btn-secondary {
+  flex: 1;
+}
+
+.office-btn-secondary.office-selected {
+  border-color: var(--office-accent, #d97706);
+  color: var(--office-accent, #d97706);
+  font-weight: 600;
+}
+
+/* ---------- Setup screen : the case file on the desk ---------- */
+/* Continues the office story past auth -- same backdrop, but the candidate
+   is now standing at the interviewer's desk being handed a case file
+   instead of a small centered card. Scoped under .office-setup-wrap so it
+   never touches the ledger-themed interview/report screens. */
+.office-setup-wrap {
+  position: relative;
+  min-height: 100vh;
+  padding: 32px 20px 64px;
+  overflow-x: hidden;
+}
+
+.folder-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  margin: 36px auto 0;
+}
+
+.office-desk-surface {
+  position: absolute;
+  inset: 22px -18px -28px -18px;
+  background: linear-gradient(175deg, #8a5a30 0%, #6b4423 55%, #4a2f18 100%);
+  border-radius: 14px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  z-index: 0;
+}
+
+.office-desk-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    100deg,
+    rgba(0, 0, 0, 0.07) 0px,
+    rgba(0, 0, 0, 0.07) 1px,
+    transparent 1px,
+    transparent 30px
+  );
+}
+
+.case-folder {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, #f4ecd8 0%, #ecdfc0 100%);
+  border: 1px solid rgba(43, 33, 24, 0.15);
+  border-radius: 4px 12px 12px 12px;
+  padding: 38px 30px 30px;
+  box-shadow: 0 20px 40px rgba(43, 33, 24, 0.35), 0 2px 0 rgba(255, 255, 255, 0.4) inset;
+  color: #2b2118;
+}
+
+.folder-tab {
+  position: absolute;
+  top: -17px;
+  left: 30px;
+  background: #e3962e;
+  color: #2b2118;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 16px 6px;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+  transform: rotate(-1.5deg);
+}
+
+.office-chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.office-chip {
+  background: #fffaf0;
+  border: 1.5px solid rgba(43, 33, 24, 0.18);
+  border-radius: 6px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b5a45;
+  cursor: pointer;
+  transition: all 0.12s;
+  user-select: none;
+}
+
+.office-chip:hover {
+  border-color: #c4552a;
+  color: #2b2118;
+}
+
+.office-chip.selected {
+  border-color: #e3962e;
+  background: #e3962e;
+  color: #2b2118;
+  font-weight: 600;
+}
+
+.office-field-hint {
+  font-size: 12.5px;
+  color: #6b5a45;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+/* The two "how will you attach the posting" options -- deliberately bigger
+   than a chip so the choice (and what each one means) reads clearly, since
+   this is the input the whole screen exists to clarify. */
+.attach-mode-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.attach-mode-option {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1.5px solid rgba(43, 33, 24, 0.18);
+  background: #fffaf0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+
+.attach-mode-option:hover {
+  border-color: #c4552a;
+}
+
+.attach-mode-option.selected {
+  border-color: #e3962e;
+  background: rgba(227, 150, 46, 0.1);
+  box-shadow: 0 0 0 3px rgba(227, 150, 46, 0.15);
+}
+
+.attach-mode-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #c4552a;
+}
+
+.attach-mode-option.selected .attach-mode-icon {
+  color: #e3962e;
+}
+
+.attach-mode-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #2b2118;
+  margin-bottom: 3px;
+}
+
+.attach-mode-desc {
+  font-size: 12px;
+  color: #6b5a45;
+  line-height: 1.4;
+}
+
+.office-attach-box {
+  margin-top: 14px;
+  padding: 16px;
+  background: rgba(227, 150, 46, 0.06);
+  border: 1px solid rgba(43, 33, 24, 0.15);
+  border-radius: 8px;
+}
+
+.office-url-row {
+  display: flex;
+  gap: 8px;
+}
+
+.office-url-row input {
+  flex: 1;
+}
+
+.office-fetch-btn {
+  width: auto;
+  white-space: nowrap;
+  margin-top: 0;
+  padding: 0 18px;
+}
+
+.office-textarea {
+  width: 100%;
+  min-height: 140px;
+  margin-top: 12px;
+  background: repeating-linear-gradient(
+      180deg,
+      transparent,
+      transparent 27px,
+      rgba(43, 33, 24, 0.09) 28px
+    ),
+    #fffaf0;
+  border: 1.5px solid rgba(43, 33, 24, 0.18);
+  border-radius: 6px;
+  padding: 14px;
+  color: #2b2118;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 28px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.office-textarea::placeholder {
+  line-height: 1.5;
+}
+
+.office-textarea:focus {
+  border-color: #e3962e;
+  box-shadow: 0 0 0 3px rgba(227, 150, 46, 0.18);
+}
+
+.office-stamp-badge {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px 12px;
+  border: 2px solid #3f7d4a;
+  color: #3f7d4a;
+  border-radius: 4px;
+  margin-top: 10px;
+  transform: rotate(-4deg);
+  animation: stamp-down 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.office-stamp-badge.error {
+  border-color: #b0401f;
+  color: #b0401f;
+}
+
+@media (min-width: 620px) {
+  .office-setup-wrap .office-plaque {
+    display: block;
+  }
+}
+
+/* ---------- Interview stage: full-bleed office scene + subtitles ---------- */
+.interview-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.office-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.office-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.interview-hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+}
+
+.hud-qcounter {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px 13px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* Bottom scrim + subtitle, same idea as a film's burned-in captions --
+   text stays white regardless of what's behind it, gradient guarantees
+   contrast whether the office scene behind it is light or dark. */
+.subtitle-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 120px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 35%,
+    rgba(0, 0, 0, 0.72) 75%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  text-align: center;
+}
+
+.subtitle-card {
+  max-width: 680px;
+}
+
+.subtitle-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 8px;
+}
+
+.subtitle-card.mood-listening .subtitle-label { color: var(--brass); }
+.subtitle-card.mood-concerned .subtitle-label { color: #e08468; }
+.subtitle-card.mood-happy .subtitle-label { color: var(--brass); }
+
+.subtitle-text {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  animation: subtitle-in 0.3s ease;
+}
+
+@keyframes subtitle-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.voice-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 68px;
+}
+
+.mic-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--brass);
+  color: #241a08;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s, background 0.15s;
+}
+.mic-btn:hover { transform: scale(1.06); background: #dbae5e; }
+
+.mic-btn.recording {
+  background: var(--flag);
+  color: #fff;
+  animation: mic-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(183, 92, 66, 0.55); }
+  50% { box-shadow: 0 0 0 18px rgba(183, 92, 66, 0); }
+}
+
+.review-actions { display: flex; gap: 12px; }
+
+.pill-btn {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  padding: 13px 24px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.pill-btn.send,
+.pill-btn.continue {
+  background: var(--brass);
+  color: #241a08;
+  font-weight: 600;
+}
+.pill-btn.send:hover,
+.pill-btn.continue:hover { background: #dbae5e; transform: scale(1.03); }
+.pill-btn.send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pill-btn.redo {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.pill-btn.redo:hover { background: rgba(255, 255, 255, 0.2); }
+
+.fallback-answer-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.fallback-answer-row input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  padding: 12px 18px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.fallback-answer-row input:focus { border-color: var(--brass); }
+
+.interview-frame .status-toast {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: #e08468;
+  min-height: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.interview-frame .status-toast.visible { opacity: 1; }
+
+/* ---------- Report: storytelling verdict reveal ---------- */
+.story-wrap {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 60px;
+}
+
+/* Fades to the office's own warm dark brown (#2b2118, same as the ink
+   color used throughout the parchment cards), not the navy ledger --ink --
+   this screen sits on the amber OfficeBackdrop, so the whole page should
+   read as one continuous warm palette, not a blue panel bolted on top. */
+.story-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(43, 33, 24, 0.22) 0%, rgba(43, 33, 24, 0.82) 42%, #2b2118 80%);
+  z-index: 1;
+}
+
+.outcome-rejected .office-backdrop,
+.outcome-borderline .office-backdrop {
+  filter: grayscale(0.55) brightness(0.7);
+}
+
+.story-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 90px 24px 0;
+}
+
+.story-reveal {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.story-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9b48a;
+  margin-bottom: 14px;
+  animation: story-fade 0.5s ease both;
+}
+
+.story-headline {
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #f4ecd8;
+  animation: story-fade 0.6s 0.1s ease both;
+}
+
+.outcome-selected .story-headline {
+  color: #e3962e;
+  text-shadow: 0 0 40px rgba(227, 150, 46, 0.45);
+}
+
+.story-subheadline {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #c9b48a;
+  max-width: 480px;
+  margin: 0 auto;
+  animation: story-fade 0.6s 0.2s ease both;
+}
+.story-subheadline strong { color: #f4ecd8; font-weight: 600; }
+
+.story-verdict-badge {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 30px;
+  animation: story-fade 0.6s 0.3s ease both, stamp-down 0.5s 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+/* Unlike .history-verdict (which sits on HistoryScreen's light parchment
+   rows), this badge sits directly on the dark .story-scrim -- needs bright
+   text for contrast, not the dark-brown tones used on a light background. */
+.story-verdict-badge.outcome-selected {
+  background: rgba(227, 150, 46, 0.18);
+  color: #e3962e;
+  border: 1px solid rgba(227, 150, 46, 0.4);
+}
+.story-verdict-badge.outcome-borderline,
+.story-verdict-badge.outcome-rejected {
+  background: rgba(196, 85, 42, 0.2);
+  color: #e2825a;
+  border: 1px solid rgba(196, 85, 42, 0.4);
+}
+.story-verdict-badge.outcome-unknown {
+  background: rgba(244, 236, 216, 0.1);
+  color: #c9b48a;
+  border: 1px solid rgba(244, 236, 216, 0.22);
+}
+
+@keyframes story-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story-card {
+  position: relative;
+  background: #f4ecd8;
+  border: 1px solid rgba(43, 33, 24, 0.15);
+  border-radius: 10px;
+  padding: 28px 26px 32px;
+  box-shadow: 0 20px 40px rgba(43, 33, 24, 0.35), 0 2px 0 rgba(255, 255, 255, 0.4) inset;
+  animation: story-fade 0.6s 0.4s ease both;
+}
+
+.story-card .report-actions { margin-top: 32px; }
+.story-card .office-btn-primary { width: auto; padding: 13px 26px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.recording { animation: none; }
+}
+
+/* ---------- Report: "the panel is deliberating" suspense beat ---------- */
+.story-deliberating {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.story-deliberating-text {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 20px;
+  color: #f4ecd8;
+  margin-top: 14px;
+  animation: story-fade 0.6s ease both, deliberating-pulse 1.8s 0.6s ease-in-out infinite;
+}
+
+@keyframes deliberating-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-deliberating-text { animation: none; opacity: 1; }
+}
+
+/* ---------- Auth screens: visitor tag + stamp variants ---------- */
+.office-visitor-tag {
+  display: block;
+  text-align: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a7a63;
+  margin: -6px 0 14px;
+}
+
+/* Reuses .office-stamp-badge's shell/animation (defined earlier, in the
+   URL-fetched-successfully state on SetupScreen) -- these are just color +
+   label variants so login vs. signup read as visibly different moments. */
+.office-stamp-badge.returning {
+  border-color: #6b5a45;
+  color: #6b5a45;
+}
+
+.office-stamp-badge.new-badge {
+  border-color: #c4552a;
+  color: #c4552a;
+}
+
+/* Standalone centered placement (vs. the inline "Attached ✓" use on
+   SetupScreen, which stays left-aligned next to the fetched-URL text) --
+   keeps the stamped tilt, just centers the badge itself as a block. */
+.office-stamp-badge.centered {
+  display: block;
+  width: fit-content;
+  text-align: center;
+  margin: 0 auto 20px;
+}
+
+/* ---------- Lobby overlay: logout + history, over the waiting room ---------- */
+.lobby-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  /* Held back a beat so it doesn't compete with the hero pop-in for
+     attention the moment this screen mounts. */
+  animation: story-fade 0.5s 1.8s ease both;
+}
+
+.lobby-logout-btn,
+.lobby-stat-btn {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 9px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(43, 33, 24, 0.2);
+  background: rgba(244, 236, 216, 0.92);
+  color: #2b2118;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  transition: background 0.15s, transform 0.12s;
+}
+.lobby-logout-btn:hover,
+.lobby-stat-btn:hover { background: #fffaf0; transform: scale(1.02); }
+
+.lobby-stat-btn {
+  font-weight: 600;
+  border-color: rgba(227, 150, 46, 0.5);
+  color: #8a5a1e;
+}
+
+/* ---------- History screen: the case file list ---------- */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 250, 240, 0.6);
+  border: 1px solid rgba(43, 33, 24, 0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.history-role {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.history-company {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #8a7a63;
+  margin-top: 2px;
+  text-transform: capitalize;
+}
+
+.history-row-side {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.history-verdict {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+.history-verdict.outcome-selected { background: rgba(227, 150, 46, 0.16); color: #8a5a1e; }
+.history-verdict.outcome-borderline,
+.history-verdict.outcome-rejected { background: rgba(176, 64, 31, 0.1); color: #b0401f; }
+.history-verdict.outcome-unknown { background: rgba(43, 33, 24, 0.08); color: #6b5a45; }
+
+.history-date {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  color: #8a7a63;
+  margin-top: 5px;
 }

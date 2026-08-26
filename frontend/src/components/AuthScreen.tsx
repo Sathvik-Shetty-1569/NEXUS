@@ -6,16 +6,18 @@ import OfficeBackdrop from "./OfficeBackdrop";
 
 interface AuthScreenProps {
   onAuthenticated: (token: string) => void;
+  onBack: () => void;
+  onForgotPassword: () => void;
 }
 
-export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
+export default function AuthScreen({ onAuthenticated, onBack, onForgotPassword }: AuthScreenProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
   const [isError, setIsError] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  async function handleAuth(path: "login" | "register") {
+  async function handleLogin() {
     if (!email.trim() || !password) {
       setStatus("Enter both email and password.");
       setIsError(true);
@@ -25,8 +27,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
     setStatus("Working…");
     setIsError(false);
     try {
-      const fn = path === "login" ? api.login : api.register;
-      const data = await fn(email.trim(), password);
+      const data = await api.login(email.trim(), password);
       onAuthenticated(data.access_token);
     } catch (err) {
       setStatus(err instanceof Error ? err.message : "Something went wrong.");
@@ -44,13 +45,17 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         <div className="office-room-plate">Interview Room 1</div>
 
         <div className="office-card">
+          <div className="office-visitor-tag">Returning candidate</div>
           <div className="office-wordmark">
             NEXUS<span className="office-mark" />
           </div>
-          <div className="office-title">Sign in</div>
-          <div className="office-sub">Your interviews and history are tied to your account.</div>
+          <div className="office-title">Welcome back</div>
+          <div className="office-sub">Sign back in and we&apos;ll have Interview Room 1 ready for you.</div>
+          <div className="office-stamp-badge returning centered">Returning</div>
 
-          <button className="office-btn-primary" onClick={() => (window.location.href = api.googleLoginUrl())}>
+          {/* No name/gender query params here -- this is a returning user,
+              their gender is already stored from the original signup. */}
+          <button className="office-btn-primary" onClick={() => (window.location.href = api.googleLoginUrl("login"))}>
             Sign in with Google
           </button>
 
@@ -81,11 +86,14 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             />
           </div>
 
-          <button className="office-btn-primary" disabled={busy} onClick={() => handleAuth("login")}>
+          <button className="office-btn-primary" disabled={busy} onClick={handleLogin}>
             Log in
           </button>
-          <button className="office-btn-secondary" disabled={busy} onClick={() => handleAuth("register")}>
-            Create account
+          <button type="button" className="office-forgot-link" onClick={onForgotPassword}>
+            Forgot password?
+          </button>
+          <button className="office-btn-secondary" onClick={onBack}>
+            Back
           </button>
           <div className={`office-status ${status ? "visible" : ""} ${isError ? "error" : ""}`}>{status}</div>
         </div>

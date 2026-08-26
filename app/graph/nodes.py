@@ -35,6 +35,23 @@ from app.interview.role_requirements import grounding_for
 MIN_QUESTIONS = 4
 MAX_QUESTIONS_HARD_CAP = 12
 
+# Real interviewers ease up after a weak answer to find where a candidate
+# actually stands, and stop once they're already asking the easiest version
+# of the question and still not getting a solid answer -- there's nowhere
+# lower to probe. DIFFICULTY_LADDER is the ordered tiers judge_answer_node
+# steps `question_difficulty` through (see state.py); WEAK/STRONG thresholds
+# drive both that stepping and the early-exit guard below.
+DIFFICULTY_LADDER = ["easy", "medium", "hard"]
+WEAK_SCORE_THRESHOLD = 4    # <=4/10 -- step difficulty down, counts toward early exit
+STRONG_SCORE_THRESHOLD = 8  # >=8/10 -- step difficulty back up
+
+# Early-exit guard (route_after_evaluate): only allowed to end the interview
+# before MIN_QUESTIONS when the ladder has already bottomed out at "easy"
+# AND the candidate is still struggling there -- a single bad answer, or a
+# weak answer on a non-must-have question, never triggers this.
+EARLY_EXIT_MIN_QUESTIONS = 3  # don't even consider stopping before this many
+EARLY_EXIT_STREAK = 2         # consecutive weak must-have answers required, at the floor
+
 
 def extract_requirements_node(state: NexusState) -> dict:
     """
@@ -87,7 +104,13 @@ Produce the structured hiring bar for this interview.
         "notes": result.notes,
     }
 
-    return {"requirements": requirements, "tested_requirement_tags": []}
+    return {
+        "requirements": requirements,
+        "tested_requirement_tags": [],
+        # Starts at the candidate-requested difficulty; judge_answer_node
+        # steps it up/down from here based on how they actually perform.
+        "question_difficulty": state["difficulty"],
+    }
 
 
 def _all_requirement_tags(requirements: RoleRequirements) -> list[str]:
@@ -150,7 +173,7 @@ def generate_question_node(state: NexusState) -> dict:
     user_prompt = f"""
 Role: {state['role']}
 Company: {state['company']}
-Difficulty: {state['difficulty']}
+Difficulty for THIS question: {state.get('question_difficulty', state['difficulty'])} (requested interview difficulty: {state['difficulty']} -- you're calibrating within it based on how the candidate has performed so far; if they've been struggling, this will already be eased down from the requested level, so ask something genuinely easier, not just a rephrase)
 Question number: {state['question_number'] + 1} (this interview's length is adaptive -- keep going until every must-have has clear signal, not a fixed count)
 
 Still need to test (pick ONE, prefer earlier items):
@@ -233,12 +256,25 @@ Evaluate the answer.
         "current_feedback": result.feedback,
         "question_number": state["question_number"] + 1,
         "tested_requirement_tags": [requirement_tag],
+        "question_difficulty": _step_difficulty(state.get("question_difficulty", state["difficulty"]), result.score),
     }
 
     if result.is_weak:
         update["weak_areas"] = [state["current_topic_tag"]]
 
     return update
+
+
+def _step_difficulty(current: str, score: int) -> str:
+    """Deterministic ladder step -- no LLM call, just where this score lands
+    relative to the WEAK/STRONG thresholds. Floors at "easy", ceilings at
+    "hard"; a score in between leaves the tier unchanged."""
+    idx = DIFFICULTY_LADDER.index(current) if current in DIFFICULTY_LADDER else 1
+    if score <= WEAK_SCORE_THRESHOLD:
+        idx = max(0, idx - 1)
+    elif score >= STRONG_SCORE_THRESHOLD:
+        idx = min(len(DIFFICULTY_LADDER) - 1, idx + 1)
+    return DIFFICULTY_LADDER[idx]
 
 
 def evaluate_completeness_node(state: NexusState) -> dict:
@@ -266,13 +302,17 @@ def evaluate_completeness_node(state: NexusState) -> dict:
         "inconsistent enough that another data point would change the "
         "read. Stop once every must-have has a clear answer behind it and "
         "another question would just be padding -- don't drag the "
-        "interview out once you already have a confident read."
+        "interview out once you already have a confident read. If the "
+        "candidate is already being asked the easiest version of these "
+        "questions and still struggling, that itself is a strong signal to "
+        "stop rather than continue -- there's nowhere easier left to probe."
     )
 
     user_prompt = f"""
 Role: {state['role']}
 Company: {state['company']}
 Questions asked so far: {state['question_number']}
+Current question difficulty (adaptive -- already eased down if the candidate has been struggling): {state.get('question_difficulty', state['difficulty'])}
 
 Must-have skills for this bar:
 {chr(10).join(f"- {s}" for s in must_haves)}
@@ -302,6 +342,25 @@ def route_after_evaluate(state: NexusState) -> str:
     LLM inside that range.
     """
     qn = state["question_number"]
+
+    # Early-exit guard -- the one case allowed to end the interview before
+    # MIN_QUESTIONS. Deterministic (no LLM call): only fires once the
+    # difficulty ladder has already bottomed out at "easy" AND the last
+    # EARLY_EXIT_STREAK must-have-tagged answers all scored at/under
+    # WEAK_SCORE_THRESHOLD -- i.e. the candidate is struggling even with the
+    # easiest questions this interview has asked, on the skills that
+    # actually matter for this role. A single bad answer, or weak answers on
+    # non-must-have questions, never trips this.
+    if state.get("question_difficulty") == "easy" and qn >= EARLY_EXIT_MIN_QUESTIONS:
+        must_haves = set(state["requirements"].get("must_have_skills", []))
+        must_have_tail = [
+            t for t in state["conversation_history"] if t["requirement_tag"] in must_haves
+        ][-EARLY_EXIT_STREAK:]
+        if len(must_have_tail) >= EARLY_EXIT_STREAK and all(
+            t["score"] <= WEAK_SCORE_THRESHOLD for t in must_have_tail
+        ):
+            return "generate_report"
+
     if qn < MIN_QUESTIONS:
         return "retrieve_context"
     if qn >= MAX_QUESTIONS_HARD_CAP:

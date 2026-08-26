@@ -11,10 +11,17 @@ class StartInterviewRequest(BaseModel):
     difficulty: Literal["easy", "medium", "hard"] = "medium"
 
 
+class VisemeEvent(BaseModel):
+    offset_ms: int
+    mouth_index: int  # interview.riv's CharacterVM.mouth.indexnum value, 1-9
+
+
 class StartInterviewResponse(BaseModel):
     thread_id: str
     question_number: int
     question: str
+    audio_base64: str | None = None
+    visemes: list[VisemeEvent] = []
 
 
 class SubmitAnswerRequest(BaseModel):
@@ -28,6 +35,8 @@ class SubmitAnswerResponse(BaseModel):
     question: str | None = None
     last_score: int | None = None
     last_feedback: str | None = None
+    audio_base64: str | None = None
+    visemes: list[VisemeEvent] = []
 
 
 class ReportResponse(BaseModel):
@@ -60,3 +69,12 @@ class ExtractJobUrlResponse(BaseModel):
 class InterviewOptions(BaseModel):
     roles: list[str]
     companies: list[str]
+
+
+class SynthesizeSpeechRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=200)
+
+
+class SynthesizeSpeechResponse(BaseModel):
+    audio_base64: str | None = None
+    visemes: list[VisemeEvent] = []
