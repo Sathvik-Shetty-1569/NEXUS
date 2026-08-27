@@ -1,8 +1,9 @@
 # Screenshots
 
-Drop the following PNGs in this folder. The main `README.md` references them
-by these exact filenames. Capture at a 16:10-ish window (e.g. 1600×1000) so
-the Rive scenes aren't cropped.
+These six PNGs are captured from the running app and referenced by the main
+`README.md`'s "screen by screen" table. To refresh one, replace the file
+in place — keep the exact filename. Capture at a 16:10-ish window (e.g.
+1600×1000) so the Rive scenes aren't cropped.
 
 | File | What to capture |
 |---|---|
