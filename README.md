@@ -11,6 +11,41 @@ Built solo, end to end: LangGraph state machine, hybrid RAG, real
 multi-user auth, TTS + lip-synced avatar, and a Next.js frontend, all
 served as one deployable unit from a single FastAPI process.
 
+## The interview, screen by screen
+
+Every stage is a Rive-driven scene, not a chat log. The candidate walks
+through six screens; the arrows below are the state transitions in
+`frontend/src/app/page.tsx`.
+
+```mermaid
+flowchart LR
+    A["🪑 Waiting room<br/><sub>secretary calls your name</sub>"]
+    B["🔐 Sign in<br/><sub>email+password / Google</sub>"]
+    C["📝 Setup<br/><sub>role · company · paste a JD URL</sub>"]
+    D["🎙️ Interview room<br/><sub>voice answers · lip-synced avatar</sub>"]
+    E["⏳ Deliberating<br/><sub>timed suspense beat</sub>"]
+    F["📊 Report<br/><sub>verdict + study plan</sub>"]
+    A --> B --> C --> D --> E --> F
+    style A fill:#1f2937,stroke:#4b5563,color:#f9fafb
+    style B fill:#1f2937,stroke:#4b5563,color:#f9fafb
+    style C fill:#1f2937,stroke:#4b5563,color:#f9fafb
+    style D fill:#0e7490,stroke:#22d3ee,color:#f9fafb
+    style E fill:#1f2937,stroke:#4b5563,color:#f9fafb
+    style F fill:#166534,stroke:#4ade80,color:#f9fafb
+```
+
+| | Screen | What's happening under the hood |
+|---|---|---|
+| <img src="docs/screenshots/01-waiting-room.png" width="240"/> | **Waiting room** | Pure Rive scene with a hero-entry pop-in; no backend call yet. The "secretary calling your name" is the cue that the session is about to start. |
+| <img src="docs/screenshots/02-auth.png" width="240"/> | **Sign in** | Real auth — `POST /auth/register` / `/auth/login` returns a JWT, or Google OAuth redirects back with `#token=…`. Everything after this point is scoped to your user id. |
+| <img src="docs/screenshots/03-setup.png" width="240"/> | **Setup** | Paste a job-posting URL and `POST /extract_job_url` fetches + cleans it; on `start_interview`, `extract_requirements_node` turns it into a structured hiring bar (must-haves / nice-to-haves / focus areas) that grades every later question. |
+| <img src="docs/screenshots/04-interview-room.png" width="240"/> | **Interview room** | Full-bleed `office` artboard. Each question is spoken via `POST /synthesize_speech`, which returns audio **plus a viseme timeline**; the avatar's mouth is a Rive `ViewModel` number driven frame-by-frame from that timeline. You answer by voice (Web Speech API); the graph is paused on an `interrupt()` waiting for `submit_answer`. |
+| <img src="docs/screenshots/05-deliberating.png" width="240"/> | **Deliberating** | A deliberate timed beat — no score has been shown for any single answer, mirroring a real panel that deliberates in private before delivering a verdict. |
+| <img src="docs/screenshots/06-report.png" width="240"/> | **Report** | `GET /get_report` returns the verdict mapped strictly onto the extracted must-haves (untested must-have = *unverified*, never *passed*), the weak areas, and a concrete study plan. |
+
+> Screenshots live in [`docs/screenshots/`](docs/screenshots/) — see the
+> capture checklist there. The images above render once the PNGs are added.
+
 ## Why this exists
 
 Most "AI interview practice" tools either ask a fixed list of questions
@@ -75,13 +110,106 @@ instead:
 
 ## Architecture
 
+### The interview graph
+
+One LangGraph state machine, compiled once, checkpointed to Postgres. The
+loop between `retrieve_context` and `evaluate_completeness` is the whole
+interview; `route_after_evaluate` is the only thing that decides when to
+break out of it.
+
+```mermaid
+flowchart TD
+    START([START]) --> ER["extract_requirements<br/><sub>runs once · JD to hiring bar</sub>"]
+    ER --> RC["retrieve_context<br/><sub>hybrid RAG</sub>"]
+    RC --> GQ["generate_question<br/><sub>targets the live difficulty tier</sub>"]
+    GQ --> AA["await_answer<br/><sub>interrupt() — graph pauses here</sub>"]
+    AA -->|"Command(resume=answer)"| JA["judge_answer<br/><sub>score + step difficulty ladder</sub>"]
+    JA --> EC["evaluate_completeness<br/><sub>LLM: enough signal on every must-have?</sub>"]
+    EC --> RT{"route_after_evaluate"}
+    RT -->|"more signal needed (and under 12 questions)"| RC
+    RT -->|"confident verdict, OR ladder bottomed out and still missing must-haves, OR hard cap hit"| GR["generate_report"]
+    GR --> GV["generate_verdict<br/><sub>maps strictly onto must-haves</sub>"]
+    GV --> FIN([END])
+    style AA fill:#0e7490,stroke:#22d3ee,color:#f9fafb
+    style RT fill:#7c2d12,stroke:#fb923c,color:#f9fafb
+    style GV fill:#166534,stroke:#4ade80,color:#f9fafb
 ```
-START -> extract_requirements (once)
-           -> retrieve_context -> generate_question -> await_answer (interrupt)
-                -> judge_answer -> evaluate_completeness
-                -> [route: back to retrieve_context, OR generate_report]
-           -> generate_report -> generate_verdict -> END
+
+### How the interview decides to stop
+
+There is **no fixed question count**. Two independent mechanisms — a hard
+safety rail and an actual judgment call — plus a deterministic shortcut
+for an obvious miss:
+
+```mermaid
+flowchart TD
+    A["answer scored"] --> B{"score vs thresholds"}
+    B -->|weak| C["step ladder DOWN — hard to medium to easy"]
+    B -->|strong| D["step ladder UP — easy to medium to hard"]
+    C --> E{"ladder already at easy AND last N must-have answers weak?"}
+    E -->|yes| Z["end now — deterministic early-exit guard, no LLM call"]
+    E -->|no| F
+    D --> F{"how many questions asked?"}
+    F -->|"under MIN_QUESTIONS 4"| G["keep going"]
+    F -->|"at hard cap 12"| Y["end now — hard cap"]
+    F -->|"in between"| H{"LLM: every must-have have enough signal?"}
+    H -->|no| G
+    H -->|yes| X["end now — confident verdict"]
+    style Z fill:#7c2d12,stroke:#fb923c,color:#f9fafb
+    style X fill:#166534,stroke:#4ade80,color:#f9fafb
+    style Y fill:#7c2d12,stroke:#fb923c,color:#f9fafb
 ```
+
+### Hybrid retrieval (`retrieve_context`)
+
+Dense embeddings alone under-weight exact terminology ("CAP theorem",
+"2PC"), so every query runs through both indexes and a rerank:
+
+```mermaid
+flowchart LR
+    Q["query"] --> D["Pinecone<br/><sub>dense vector search</sub>"]
+    Q --> S["BM25 sparse search<br/><sub>over corpus_chunks in Postgres</sub>"]
+    D --> RRF["Reciprocal Rank Fusion"]
+    S --> RRF
+    RRF --> RR["cross-encoder rerank<br/><sub>ms-marco-MiniLM-L-6-v2</sub>"]
+    RR --> C["top-k context to generate_question"]
+    style RRF fill:#1e3a8a,stroke:#60a5fa,color:#f9fafb
+    style RR fill:#1e3a8a,stroke:#60a5fa,color:#f9fafb
+```
+
+`upsert_material()` is the *only* write path — it keeps the Pinecone
+vectors and the Postgres BM25 mirror in sync; writing to Pinecone
+directly desyncs them.
+
+### One question, spoken (interrupt / resume + lip sync)
+
+```mermaid
+sequenceDiagram
+    participant FE as Frontend
+    participant API as FastAPI
+    participant G as LangGraph
+    participant TTS as TTS provider
+    G->>G: generate_question
+    G-->>API: interrupt() — pending question on checkpointed state
+    API-->>FE: { question }
+    FE->>API: POST /synthesize_speech
+    API->>TTS: synthesize(question)
+    TTS-->>API: audio + viseme timeline
+    API-->>FE: { audioBase64, visemes }
+    Note over FE: Rive ViewModel mouth number<br/>driven frame-by-frame from visemes
+    FE->>API: POST /submit_answer { thread_id, answer }
+    API->>G: Command(resume=answer)
+    G->>G: judge_answer → evaluate_completeness → route
+    G-->>API: next question · or completion
+```
+
+If the TTS provider is unconfigured or fails, `_synthesize` returns
+`(None, [])` and the interview continues text-only — the graph never sees
+the difference.
+
+### Component notes
+
+The diagrams above are the shape; these are the details behind each box.
 
 - **State** (`app/graph/state.py`): `NexusState` TypedDict. Snapshot fields
   (`current_*`) get overwritten every loop iteration; ledger fields
@@ -132,6 +260,34 @@ START -> extract_requirements (once)
   licensing surface). The whole `out/` export is copied into `app/static/`
   and served by FastAPI's `StaticFiles`, mounted last so it never shadows
   an API route.
+
+### One deployable unit
+
+The static frontend and the API are the **same origin, one process** —
+no separate Node server, no CORS layer, one thing to deploy and scale.
+Everything durable is in a single Postgres instance; nothing touches
+local disk (Render's filesystem is ephemeral).
+
+```mermaid
+flowchart TD
+    subgraph P["single FastAPI process"]
+      direction TB
+      SF["StaticFiles mount (last)<br/><sub>Next.js static export from app/static/</sub>"]
+      AR["/auth · /start_interview · /submit_answer<br/>/synthesize_speech · /get_report · /interviews"]
+      RL["rate limits<br/><sub>per-IP on endpoints + sliding window on Groq calls</sub>"]
+      GRAPH["LangGraph runtime<br/><sub>PostgresSaver checkpointer, pooled 1–5</sub>"]
+      RL --- AR
+      AR --- GRAPH
+      AR -->|"unmatched paths fall through to"| SF
+    end
+    BROWSER[browser] -->|same origin| P
+    P --> PG[("Postgres<br/><sub>users · interviews · checkpoints · BM25 corpus</sub>")]
+    P --> PC[("Pinecone<br/><sub>dense vectors</sub>")]
+    P --> GROQ[("Groq<br/><sub>structured JSON output</sub>")]
+    P -. best-effort .-> TTSP[("TTS provider<br/><sub>ElevenLabs / Azure</sub>")]
+    style P fill:#0f172a,stroke:#334155,color:#f9fafb
+    style PG fill:#1e3a8a,stroke:#60a5fa,color:#f9fafb
+```
 
 ## Tech stack
 
