@@ -7,44 +7,33 @@ fully animated interview-room scene, adjusts difficulty in real time based
 on how you're doing, and — only at the end — tells you whether you'd have
 been hired and what to study next.
 
-Built solo, end to end: LangGraph state machine, hybrid RAG, real
-multi-user auth, TTS + lip-synced avatar, and a Next.js frontend, all
-served as one deployable unit from a single FastAPI process.
+Built solo, end to end — a LangGraph agent, hybrid retrieval, real
+multi-user auth, and a lip-synced avatar, served from a single FastAPI
+process.
 
-## The interview, screen by screen
+![The NEXUS interview room — the interviewer speaks each question with a lip-synced avatar while you answer out loud](docs/screenshots/04-interview-room.png)
 
-Every stage is a Rive-driven scene, not a chat log. The candidate walks
-through six screens; the arrows below are the state transitions in
-`frontend/src/app/page.tsx`.
+## What it's like to use
 
-```mermaid
-flowchart LR
-    A["🪑 Waiting room<br/><sub>secretary calls your name</sub>"]
-    B["🔐 Sign in<br/><sub>email+password / Google</sub>"]
-    C["📝 Setup<br/><sub>role · company · paste a JD URL</sub>"]
-    D["🎙️ Interview room<br/><sub>voice answers · lip-synced avatar</sub>"]
-    E["⏳ Deliberating<br/><sub>timed suspense beat</sub>"]
-    F["📊 Report<br/><sub>verdict + study plan</sub>"]
-    A --> B --> C --> D --> E --> F
-    style A fill:#1f2937,stroke:#4b5563,color:#f9fafb
-    style B fill:#1f2937,stroke:#4b5563,color:#f9fafb
-    style C fill:#1f2937,stroke:#4b5563,color:#f9fafb
-    style D fill:#0e7490,stroke:#22d3ee,color:#f9fafb
-    style E fill:#1f2937,stroke:#4b5563,color:#f9fafb
-    style F fill:#166534,stroke:#4ade80,color:#f9fafb
-```
+1. **Walk into the waiting room.** An animated office lobby; a secretary
+   calls your name when it's your turn — no dashboard, no forms yet.
+2. **Sign in.** Email + password or Google. Your interview history is
+   private to you.
+3. **Build the case file.** Pick a role and company, or paste a real job
+   posting — NEXUS reads it and builds the hiring bar it will grade you
+   against.
+4. **Sit the interview.** The interviewer is on screen at a desk and
+   *speaks* every question, mouth lip-synced to the audio. You answer out
+   loud. It asks follow-ups, gets harder when you're doing well and eases
+   off when you're not — like a real panel recalibrating. Nothing is
+   scored out loud.
+5. **The panel deliberates.** A short beat while the verdict is decided —
+   no live scoreboard, on purpose.
+6. **Get the verdict.** Whether you'd have been hired, mapped to each
+   must-have from the posting, plus your weak areas and a concrete study
+   plan.
 
-| | Screen | What's happening under the hood |
-|---|---|---|
-| <img src="docs/screenshots/01-waiting-room.png" width="240"/> | **Waiting room** | Pure Rive scene with a hero-entry pop-in; no backend call yet. The "secretary calling your name" is the cue that the session is about to start. |
-| <img src="docs/screenshots/02-auth.png" width="240"/> | **Sign in** | Real auth — `POST /auth/register` / `/auth/login` returns a JWT, or Google OAuth redirects back with `#token=…`. Everything after this point is scoped to your user id. |
-| <img src="docs/screenshots/03-setup.png" width="240"/> | **Setup** | Paste a job-posting URL and `POST /extract_job_url` fetches + cleans it; on `start_interview`, `extract_requirements_node` turns it into a structured hiring bar (must-haves / nice-to-haves / focus areas) that grades every later question. |
-| <img src="docs/screenshots/04-interview-room.png" width="240"/> | **Interview room** | Full-bleed `office` artboard. Each question is spoken via `POST /synthesize_speech`, which returns audio **plus a viseme timeline**; the avatar's mouth is a Rive `ViewModel` number driven frame-by-frame from that timeline. You answer by voice (Web Speech API); the graph is paused on an `interrupt()` waiting for `submit_answer`. |
-| <img src="docs/screenshots/05-deliberating.png" width="240"/> | **Deliberating** | A deliberate timed beat — no score has been shown for any single answer, mirroring a real panel that deliberates in private before delivering a verdict. |
-| <img src="docs/screenshots/06-report.png" width="240"/> | **Report** | `GET /get_report` returns the verdict mapped strictly onto the extracted must-haves (untested must-have = *unverified*, never *passed*), the weak areas, and a concrete study plan. |
-
-> Screenshots live in [`docs/screenshots/`](docs/screenshots/) — see the
-> capture checklist there. The images above render once the PNGs are added.
+Every screen, full size, is [at the bottom of this README](#the-screens).
 
 ## Why this exists
 
@@ -450,3 +439,26 @@ the two will desync.
       access token, no revocation list)
 - [ ] Seed material is a starter set (System Design, Python DSA,
       Behavioral, ML, SQL) — expand it for topics beyond those
+
+## The screens
+
+Full size, in the order you'd walk through them. The interview room is the
+*entire* screen — no chat window, no sidebar.
+
+**1 · Waiting room** — an animated lobby; the secretary calls your name.
+![Waiting room](docs/screenshots/01-waiting-room.png)
+
+**2 · Sign in** — email + password or Google; history stays private to you.
+![Sign in](docs/screenshots/02-auth.png)
+
+**3 · Build the case file** — pick a role and company, or paste a real job posting for NEXUS to read.
+![Setup](docs/screenshots/03-setup.png)
+
+**4 · The interview** — the interviewer speaks each question, lip-synced; you answer out loud. Nothing scored between answers.
+![Interview room](docs/screenshots/04-interview-room.png)
+
+**5 · The panel deliberates** — a short beat before the verdict, no live scoreboard.
+![Deliberating](docs/screenshots/05-deliberating.png)
+
+**6 · The verdict** — hire / no-hire against each must-have, weak areas, and a concrete study plan.
+![Report](docs/screenshots/06-report.png)
