@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-  "postbuild": "cmd /c \"robocopy out ..\\app\\static /MIR & exit 0\""
-
+    "postbuild": "node -e \"const fs=require('fs'),d='../app/static';fs.rmSync(d,{recursive:true,force:true});fs.cpSync('out',d,{recursive:true})\""
   },
   "dependencies": {
     "@rive-app/react-canvas": "^4.30.0",
