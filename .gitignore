@@ -1,13 +1,21 @@
-nexus
-.env
-.vscode/
-.idea/
-.DS_Store
+# Python
 __pycache__/
 *.pyc
-nexus/
 venv/
 .venv/
+nexus/
+
+# Node (root has no package.json of its own; the app lives in frontend/)
 /node_modules/
 /package.json
 /package-lock.json
+
+# Env — keep .env.example tracked, ignore real env files
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
