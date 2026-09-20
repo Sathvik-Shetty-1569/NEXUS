@@ -7,7 +7,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
-PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "nexus-interview-kb")
+PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "anteroom-interview-kb")
 PINECONE_ENVIRONMENT = os.getenv("PINECONE_ENVIRONMENT", "us-east-1")
 
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
@@ -18,7 +18,7 @@ RERANKER_MODEL = os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-
 # the BM25 corpus mirror -- deliberately one database for all durable
 # state, so there's nothing on local disk that a redeploy could wipe.
 DATABASE_URL = os.getenv(
-    "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/nexus"
+    "DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/anteroom"
 )
 
 # --- Auth (JWT-based sessions, email+password and Google OAuth) ---
@@ -42,7 +42,7 @@ SMTP_HOST = os.getenv("SMTP_HOST")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
-SMTP_FROM = os.getenv("SMTP_FROM", "NEXUS <no-reply@nexus.local>")
+SMTP_FROM = os.getenv("SMTP_FROM", "Anteroom <no-reply@anteroom.local>")
 RESET_TOKEN_EXPIRE_MINUTES = int(os.getenv("RESET_TOKEN_EXPIRE_MINUTES", "30"))
 
 # --- Rate limiting (protects Groq spend) ---

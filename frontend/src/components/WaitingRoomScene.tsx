@@ -218,8 +218,8 @@ export default function WaitingRoomScene({
       <RiveComponent />
       {loadFailed && (
         <div style={{ color: "white", padding: "2rem", fontFamily: "monospace" }}>
-          Failed to load /waiting_room.riv — check it's in frontend/public/ and
-          check the Network tab for the exact status code.
+          Failed to load /waiting_room.riv — check it&apos;s in frontend/public/
+          and check the Network tab for the exact status code.
         </div>
       )}
     </div>

@@ -5,6 +5,7 @@ import * as api from "@/lib/api";
 import type { AvatarState, ReportResponse, StartInterviewResponse, VisemeEvent } from "@/lib/types";
 import LipSyncAvatar from "./LipSyncAvatar";
 import { useVoiceAnswer } from "@/lib/useVoiceAnswer";
+import { PRODUCT_NAME } from "@/lib/brand";
 
 interface InterviewScreenProps {
   threadId: string;
@@ -339,7 +340,7 @@ export default function InterviewScreen({ threadId, initial, topicMeta, onComple
 
   const subtitleText =
     stage === "submitting"
-      ? "NEXUS is weighing your answer…"
+      ? `${PRODUCT_NAME} is weighing your answer…`
       : stage === "welcome" || stage === "transition" || stage === "closing"
         ? spokenLine
         : voice.status === "listening"
@@ -350,7 +351,7 @@ export default function InterviewScreen({ threadId, initial, topicMeta, onComple
 
   const subtitleLabel =
     stage === "welcome" || stage === "transition" || stage === "closing"
-      ? "NEXUS"
+      ? PRODUCT_NAME
       : voice.status === "listening" || voice.status === "review"
         ? "You"
           : `Question ${String(qNum).padStart(2, "0")}`;

@@ -1,4 +1,4 @@
-# NEXUS — AI Mock Interview Agent
+# Anteroom — AI Mock Interview Agent
 
 An adaptive, multi-turn mock interview agent that behaves like an actual
 interviewer, not a quiz generator: it reads a job posting or role/company
@@ -11,7 +11,7 @@ Built solo, end to end — a LangGraph agent, hybrid retrieval, real
 multi-user auth, and a lip-synced avatar, served from a single FastAPI
 process.
 
-![The NEXUS interview room — the interviewer speaks each question with a lip-synced avatar while you answer out loud](docs/screenshots/04-interview-room.png)
+![The Anteroom interview room — the interviewer speaks each question with a lip-synced avatar while you answer out loud](docs/screenshots/04-interview-room.png)
 
 ## What it's like to use
 
@@ -20,7 +20,7 @@ process.
 2. **Sign in.** Email + password or Google. Your interview history is
    private to you.
 3. **Build the case file.** Pick a role and company, or paste a real job
-   posting — NEXUS reads it and builds the hiring bar it will grade you
+   posting — Anteroom reads it and builds the hiring bar it will grade you
    against.
 4. **Sit the interview.** The interviewer is on screen at a desk and
    *speaks* every question, mouth lip-synced to the audio. You answer out
@@ -39,7 +39,7 @@ Every screen, full size, is [at the bottom of this README](#the-screens).
 
 Most "AI interview practice" tools either ask a fixed list of questions
 regardless of how you answer, or grade you out loud after every response —
-neither is how a real interview works. NEXUS is built around two ideas
+neither is how a real interview works. Anteroom is built around two ideas
 instead:
 
 - **The interview should adapt.** A weak answer should get a follow-up
@@ -200,7 +200,7 @@ the difference.
 
 The diagrams above are the shape; these are the details behind each box.
 
-- **State** (`app/graph/state.py`): `NexusState` TypedDict. Snapshot fields
+- **State** (`app/graph/state.py`): `AnteroomState` TypedDict. Snapshot fields
   (`current_*`) get overwritten every loop iteration; ledger fields
   (`conversation_history`, `weak_areas`, `tested_requirement_tags`) use
   `Annotated[list, add]` reducers so they accumulate across the whole
@@ -347,7 +347,7 @@ the `postbuild` script), then run the FastAPI backend and browse
 docker compose up --build
 ```
 
-Starts Postgres (`db` service) and the app (`nexus` service) together,
+Starts Postgres (`db` service) and the app (`anteroom` service) together,
 with a named volume for Postgres data.
 
 ## Deploying to Render
@@ -451,7 +451,7 @@ Full size, in the order you'd walk through them. The interview room is the
 **2 · Sign in** — email + password or Google; history stays private to you.
 ![Sign in](docs/screenshots/02-auth.png)
 
-**3 · Build the case file** — pick a role and company, or paste a real job posting for NEXUS to read.
+**3 · Build the case file** — pick a role and company, or paste a real job posting for Anteroom to read.
 ![Setup](docs/screenshots/03-setup.png)
 
 **4 · The interview** — the interviewer speaks each question, lip-synced; you answer out loud. Nothing scored between answers.

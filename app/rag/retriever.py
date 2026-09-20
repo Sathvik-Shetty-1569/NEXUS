@@ -1,5 +1,5 @@
 """
-Hybrid retriever for NEXUS, same pattern used in RAG-Forge:
+Hybrid retriever for Anteroom, same pattern used in RAG-Forge:
 
   1. Dense retrieval from Pinecone (semantic similarity)
   2. Sparse retrieval via local BM25 (lexical/keyword match)
@@ -16,9 +16,18 @@ candidate pool (cheap because it only scores ~10 pairs, not the whole
 corpus).
 """
 
+import torch
 from rank_bm25 import BM25Okapi
 from pinecone import Pinecone, ServerlessSpec
 from sentence_transformers import SentenceTransformer, CrossEncoder
+
+# This deployment serves ~5-10 concurrent users on a small (often 512MB)
+# container -- inference latency isn't the bottleneck, memory is. Each
+# extra torch worker thread carries its own stack + scratch buffers;
+# pinning to 1 keeps the embedder/reranker's resident footprint down.
+# (Redundant with OMP_NUM_THREADS in render.yaml, but that env var only
+# helps if it's set before torch loads -- this always applies.)
+torch.set_num_threads(1)
 
 from app.config import (
     PINECONE_API_KEY,

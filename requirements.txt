@@ -1,3 +1,9 @@
+# NOTE: torch is intentionally NOT pinned here. sentence-transformers pulls
+# it in transitively; the Dockerfile installs the CPU-only wheel first
+# (from download.pytorch.org/whl/cpu) so pip doesn't grab the 2GB+ CUDA
+# build. If you `pip install -r requirements.txt` outside Docker and don't
+# want the GPU build, run that same CPU-wheel install first (see Dockerfile).
+
 langgraph==0.2.60
 langgraph-checkpoint-postgres==2.0.25
 langchain-core==0.3.28

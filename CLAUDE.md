@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-NEXUS: a multi-turn mock interview agent. FastAPI backend (LangGraph state
+Anteroom: a multi-turn mock interview agent. FastAPI backend (LangGraph state
 machine + Groq structured output + Pinecone/BM25 hybrid RAG) with a Next.js
 frontend that's statically exported and served by the same FastAPI process
 (same-origin, single deployable). Real multi-user auth (email+password or
@@ -35,7 +35,7 @@ Practical way to iterate on the full stack locally: `npm run build` once, then r
 
 ### Docker
 ```bash
-docker compose up --build     # Postgres (`db`) + app (`nexus`), named volume for pg data
+docker compose up --build     # Postgres (`db`) + app (`anteroom`), named volume for pg data
 ```
 
 ### Deploying
@@ -44,7 +44,7 @@ docker compose up --build     # Postgres (`db`) + app (`nexus`), named volume fo
 ## Architecture
 
 ### Interview graph (`app/graph/`)
-LangGraph state machine, compiled once at import time (`app/graph/builder.py` → `nexus_graph`), checkpointed to Postgres via `PostgresSaver` on a connection pool (min 1 / max 5 — sized for managed-Postgres idle-connection recycling, not raw throughput).
+LangGraph state machine, compiled once at import time (`app/graph/builder.py` → `anteroom_graph`), checkpointed to Postgres via `PostgresSaver` on a connection pool (min 1 / max 5 — sized for managed-Postgres idle-connection recycling, not raw throughput).
 
 ```
 START -> extract_requirements (once)
@@ -57,7 +57,7 @@ START -> extract_requirements (once)
 - The interview length is **adaptive**, not a fixed question count: `evaluate_completeness_node` asks the LLM after every answer whether every must-have has enough signal for a confident verdict. `route_after_evaluate` (`app/graph/nodes.py`) wraps that LLM judgment in hard rails — `MIN_QUESTIONS = 4`, `MAX_QUESTIONS_HARD_CAP = 12` — plus a deterministic early-exit guard for a clear miss: `judge_answer_node` steps `state["question_difficulty"]` up/down a 3-tier ladder (`DIFFICULTY_LADDER`) based on each score relative to `WEAK_SCORE_THRESHOLD`/`STRONG_SCORE_THRESHOLD`, and if the ladder has already bottomed out at `"easy"` and the last `EARLY_EXIT_STREAK` must-have-tagged answers are still weak, `route_after_evaluate` ends the interview even before `MIN_QUESTIONS` — mirrors a real interviewer easing off difficulty to find the floor rather than grinding out a fixed count.
 - `await_answer_node` is the human-in-the-loop pause: `interrupt()` stops the graph until the API resumes it with `Command(resume=answer)`. `app/api/main.py::_get_interrupt_payload` reads the pending interrupt off checkpointed state's tasks (works across langgraph versions, unlike relying on `invoke()`'s return value).
 - `generate_verdict_node` maps performance strictly onto the extracted must-haves ("Strong Hire"/"Hire"/"Lean No Hire"/"No Hire") and explicitly treats untested must-haves as *unverified*, not passed.
-- State shape: `app/graph/state.py::NexusState`. Rule of thumb baked into the fields: snapshot fields (`current_*`) get overwritten every loop iteration; ledger fields (`conversation_history`, `weak_areas`, `tested_requirement_tags`) use `Annotated[list, add]` reducers so they accumulate across the whole interview instead of resetting.
+- State shape: `app/graph/state.py::AnteroomState`. Rule of thumb baked into the fields: snapshot fields (`current_*`) get overwritten every loop iteration; ledger fields (`conversation_history`, `weak_areas`, `tested_requirement_tags`) use `Annotated[list, add]` reducers so they accumulate across the whole interview instead of resetting.
 - Structured LLM calls go through `app/models/groq_client.py` (forces Groq JSON mode, validates against the Pydantic schemas in `app/models/schemas.py`, self-correcting retry on validation failure) and are capped by `app/models/rate_limiter.py` (sliding window, `GROQ_RATE_LIMIT_CALLS`/`GROQ_RATE_LIMIT_PERIOD_SECONDS`) independent of the per-IP endpoint rate limits.
 
 ### RAG (`app/rag/`)

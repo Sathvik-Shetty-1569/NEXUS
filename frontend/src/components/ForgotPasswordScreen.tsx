@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as api from "@/lib/api";
 import OfficeBackdrop from "./OfficeBackdrop";
+import Wordmark from "./Wordmark";
 
 interface ForgotPasswordScreenProps {
   onBack: () => void;
@@ -43,9 +44,7 @@ export default function ForgotPasswordScreen({ onBack }: ForgotPasswordScreenPro
         <div className="office-room-plate">Interview Room 1</div>
 
         <div className="office-card">
-          <div className="office-wordmark">
-            NEXUS<span className="office-mark" />
-          </div>
+          <Wordmark variant="office" />
 
           {!sent ? (
             <>

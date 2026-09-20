@@ -1,5 +1,5 @@
 """
-NEXUS graph nodes.
+Anteroom graph nodes.
 
 Flow:
     extract_requirements (once)
@@ -11,7 +11,7 @@ Flow:
 
 from langgraph.types import interrupt
 
-from app.graph.state import NexusState, Turn, RoleRequirements
+from app.graph.state import AnteroomState, Turn, RoleRequirements
 from app.models.groq_client import call_groq_structured
 from app.models.schemas import (
     RequirementsOutput,
@@ -53,7 +53,7 @@ EARLY_EXIT_MIN_QUESTIONS = 3  # don't even consider stopping before this many
 EARLY_EXIT_STREAK = 2         # consecutive weak must-have answers required, at the floor
 
 
-def extract_requirements_node(state: NexusState) -> dict:
+def extract_requirements_node(state: AnteroomState) -> dict:
     """
     Runs once, before any questions are asked. Turns (role, company,
     optional pasted JD) into a structured hiring bar that every later node
@@ -122,20 +122,20 @@ def _all_requirement_tags(requirements: RoleRequirements) -> list[str]:
     )
 
 
-def retrieve_context_node(state: NexusState) -> dict:
+def retrieve_context_node(state: AnteroomState) -> dict:
     """Pulls relevant prep material from Pinecone, scoped to this role."""
     query = f"{state['role']} {state['company']} {state['difficulty']} interview question"
     context = retrieve_context(topic=state["role"], query=query, top_k=3)
     return {"retrieved_context": context}
 
 
-def generate_question_node(state: NexusState) -> dict:
+def generate_question_node(state: AnteroomState) -> dict:
     """Groq generates the next interview question, grounded in RAG context
     and steered toward whichever required skill/focus area hasn't been
     tested yet -- must-haves are prioritized so a short interview still
     covers the highest-signal ground first."""
     system_prompt = (
-        "You are NEXUS, a rigorous but fair technical interviewer "
+        "You are Anteroom, a rigorous but fair technical interviewer "
         "conducting a text-based mock interview for a specific role at a "
         "specific company -- the candidate types a short written answer, "
         "they cannot draw diagrams or write extensive code.\n\n"
@@ -197,7 +197,7 @@ Generate the next interview question.
     }
 
 
-def await_answer_node(state: NexusState) -> dict:
+def await_answer_node(state: AnteroomState) -> dict:
     """
     Human-in-the-loop pause point. Execution stops here until the API layer
     calls graph.invoke(Command(resume=<answer>), config=...) with the
@@ -212,7 +212,7 @@ def await_answer_node(state: NexusState) -> dict:
     return {"current_answer": answer}
 
 
-def judge_answer_node(state: NexusState) -> dict:
+def judge_answer_node(state: AnteroomState) -> dict:
     """Groq scores the answer and produces feedback."""
     system_prompt = (
         "You are a strict but constructive technical interview judge "
@@ -277,7 +277,7 @@ def _step_difficulty(current: str, score: int) -> str:
     return DIFFICULTY_LADDER[idx]
 
 
-def evaluate_completeness_node(state: NexusState) -> dict:
+def evaluate_completeness_node(state: AnteroomState) -> dict:
     """
     Runs after every judged answer. Decides whether the interview has
     gathered enough signal on the required skills to trust a verdict, or
@@ -334,7 +334,7 @@ Decide: is this enough to give a confident verdict, or should the interview cont
     }
 
 
-def route_after_evaluate(state: NexusState) -> str:
+def route_after_evaluate(state: AnteroomState) -> str:
     """
     Supervisor-style router: combines the LLM's completeness judgment with
     hard MIN/MAX bounds so the interview can't end absurdly short or run
@@ -370,11 +370,11 @@ def route_after_evaluate(state: NexusState) -> str:
     return "generate_report"
 
 
-def generate_report_node(state: NexusState) -> dict:
+def generate_report_node(state: AnteroomState) -> dict:
     """Groq synthesizes the full interview into a clear, encouraging but
     honest performance report."""
     system_prompt = (
-        "You are NEXUS, summarizing a completed mock interview into a "
+        "You are Anteroom, summarizing a completed mock interview into a "
         "clear, encouraging but honest performance report."
     )
 
@@ -409,7 +409,7 @@ Generate the final report.
     return {"final_report": report_text, "is_complete": True}
 
 
-def generate_verdict_node(state: NexusState) -> dict:
+def generate_verdict_node(state: AnteroomState) -> dict:
     """
     The 'can this candidate get the job' assessment: maps performance
     directly onto the extracted must-have skills and produces a

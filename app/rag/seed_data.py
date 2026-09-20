@@ -1,5 +1,5 @@
 """
-Starter prep material for the NEXUS RAG index. Each chunk is short (a few
+Starter prep material for the Anteroom RAG index. Each chunk is short (a few
 sentences) so retrieval pulls focused, relevant context rather than a wall
 of text. Topics match what the frontend's topic field expects (free text,
 so keep these exact strings in sync with what you type into the UI).

@@ -17,7 +17,7 @@ import type {
 // `process.env.NEXT_PUBLIC_API_BASE ?? ""`.
 const API = "";
 
-const TOKEN_KEY = "nexusToken";
+const TOKEN_KEY = "anteroomToken";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;

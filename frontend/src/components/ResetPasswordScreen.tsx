@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as api from "@/lib/api";
 import OfficeBackdrop from "./OfficeBackdrop";
+import Wordmark from "./Wordmark";
 
 interface ResetPasswordScreenProps {
   token: string;
@@ -53,9 +54,7 @@ export default function ResetPasswordScreen({ token, onDone, onRequestNewLink }:
         <div className="office-room-plate">Interview Room 1</div>
 
         <div className="office-card">
-          <div className="office-wordmark">
-            NEXUS<span className="office-mark" />
-          </div>
+          <Wordmark variant="office" />
 
           {!expired ? (
             <>

@@ -1,4 +1,4 @@
-# Render Blueprint for NEXUS.
+# Render Blueprint for Anteroom.
 #
 # Deliberately does NOT provision a Render-managed Postgres database here.
 # Render's free Postgres tier auto-deletes your database (users, interview
@@ -36,7 +36,9 @@ services:
       - key: PINECONE_ENVIRONMENT
         value: us-east-1
       - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
+        # Kept in sync with .env.example and app/config.py's default. Must be
+        # a Groq model that supports JSON mode (gpt-oss-120b does).
+        value: openai/gpt-oss-120b
       - key: EMBEDDING_MODEL
         value: sentence-transformers/all-MiniLM-L6-v2
       - key: RERANKER_MODEL
@@ -45,3 +47,30 @@ services:
         value: "20"
       - key: GROQ_RATE_LIMIT_PERIOD_SECONDS
         value: "60"
+      # --- TTS / lip sync ---
+      # Without these the interviewer is silent in production (no voice, no
+      # lip-sync) -- app/services/tts.py soft-fails to text-only when the
+      # provider key is absent. TTS_PROVIDER defaults to "elevenlabs" in
+      # app/config.py; set it explicitly here so it's visible.
+      - key: TTS_PROVIDER
+        value: elevenlabs
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_multilingual_v2
+      # --- Container memory mitigations (Render free tier = 512MB RAM) ---
+      # torch + two MiniLM transformers is tight on 512MB. These don't
+      # guarantee it fits, but they meaningfully cut resident memory:
+      # cap BLAS/torch threads (fewer thread arenas) and rein in glibc's
+      # per-thread malloc arenas, which is the usual cause of a Python
+      # container's RSS ballooning well past its live heap.
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

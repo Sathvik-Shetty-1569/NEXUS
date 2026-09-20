@@ -1,6 +1,6 @@
 "use client";
 
-// Original, simplified illustration in NEXUS's own amber office palette --
+// Original, simplified illustration in Anteroom's own amber office palette --
 // not a reproduction of any reference image, just the same motifs (warm
 // wall, blinds, ticking clock, potted plants, wood floor) rebuilt as
 // lightweight inline SVG so it stays crisp and cheap to render.

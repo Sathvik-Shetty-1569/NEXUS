@@ -10,7 +10,7 @@ from email.message import EmailMessage
 
 from app.config import SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM
 
-logger = logging.getLogger("nexus.email")
+logger = logging.getLogger("anteroom.email")
 
 
 def send_password_reset_email(to_email: str, reset_url: str) -> None:
@@ -19,11 +19,11 @@ def send_password_reset_email(to_email: str, reset_url: str) -> None:
         return
 
     msg = EmailMessage()
-    msg["Subject"] = "Reset your NEXUS password"
+    msg["Subject"] = "Reset your Anteroom password"
     msg["From"] = SMTP_FROM
     msg["To"] = to_email
     msg.set_content(
-        "Someone (hopefully you) asked to reset the password on your NEXUS account.\n\n"
+        "Someone (hopefully you) asked to reset the password on your Anteroom account.\n\n"
         f"Reset it here -- this link expires in 30 minutes:\n{reset_url}\n\n"
         "If you didn't request this, you can safely ignore this email."
     )

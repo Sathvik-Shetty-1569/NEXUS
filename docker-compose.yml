@@ -5,16 +5,16 @@ services:
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=nexus
+      - POSTGRES_DB=anteroom
     volumes:
-      - nexus_pgdata:/var/lib/postgresql/data
+      - anteroom_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
       retries: 5
 
-  nexus:
+  anteroom:
     build: .
     ports:
       - "8000:8000"
@@ -26,7 +26,7 @@ services:
     # No volumes needed -- the app is fully stateless now. Corpus,
     # checkpoints, users, and interviews all live in Postgres.
     environment:
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/nexus
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/anteroom
 
 volumes:
-  nexus_pgdata:
+  anteroom_pgdata:

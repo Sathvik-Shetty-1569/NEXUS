@@ -1,6 +1,7 @@
 import logging
 import os
 import uuid
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, Depends
 from fastapi.staticfiles import StaticFiles
@@ -12,7 +13,7 @@ from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.graph.builder import nexus_graph
+from app.graph.builder import anteroom_graph
 from app.auth.dependencies import get_current_user
 from app.auth.routes import router as auth_router
 from app.db.database import get_db, Base, engine
@@ -40,18 +41,14 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
 )
-logger = logging.getLogger("nexus")
+logger = logging.getLogger("anteroom")
 
 # Creates the users/interviews tables if they don't exist yet. Idempotent --
 # safe to run on every startup.
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="NEXUS - AI Interview Prep Agent")
-app.include_router(auth_router)
-
-
-@app.on_event("startup")
-def warm_up_models():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     """
     Loads the embedding + reranker models into memory once, at server
     startup, instead of on whichever user's request happens to hit them
@@ -59,6 +56,9 @@ def warm_up_models():
     (re)deploy eats the full model-load time (can be 10-30+ seconds) --
     every request after that is fast because the models stay cached in
     memory, but nobody wants to be the unlucky first click.
+
+    (Replaces the old @app.on_event("startup") hook, deprecated in current
+    Starlette.)
     """
     from app.rag.retriever import get_embedder, get_reranker
 
@@ -74,9 +74,15 @@ def warm_up_models():
     if not os.getenv("PORT"):
         local_port = os.getenv("UVICORN_PORT", "8000")
         logger.info("=" * 60)
-        logger.info("NEXUS is ready -- open this in your browser:")
+        logger.info("Anteroom is ready -- open this in your browser:")
         logger.info(f"  http://localhost:{local_port}")
         logger.info("=" * 60)
+
+    yield
+
+
+app = FastAPI(title="Anteroom - AI Interview Prep Agent", lifespan=lifespan)
+app.include_router(auth_router)
 
 
 @app.exception_handler(Exception)
@@ -174,7 +180,7 @@ def start_interview(
     # Runs until it hits the interrupt() inside await_answer_node -- this
     # single invoke() also executes extract_requirements_node first, so the
     # first question is already targeted at a specific must-have skill.
-    nexus_graph.invoke(initial_state, config=config)
+    anteroom_graph.invoke(initial_state, config=config)
 
     interrupt_payload = _get_interrupt_payload(config)
     if interrupt_payload is None:
@@ -219,9 +225,9 @@ def submit_answer(
     config = {"configurable": {"thread_id": req.thread_id}}
 
     # Resumes the paused graph, feeding the candidate's answer into interrupt()
-    nexus_graph.invoke(Command(resume=req.answer), config=config)
+    anteroom_graph.invoke(Command(resume=req.answer), config=config)
 
-    state = nexus_graph.get_state(config).values
+    state = anteroom_graph.get_state(config).values
 
     if state.get("is_complete"):
         interview.is_complete = True
@@ -261,7 +267,7 @@ def get_report(
 ):
     _get_owned_interview(thread_id, current_user, db)  # ownership check
     config = {"configurable": {"thread_id": thread_id}}
-    state = nexus_graph.get_state(config).values
+    state = anteroom_graph.get_state(config).values
 
     if not state:
         raise HTTPException(404, "No interview found for this thread_id.")
@@ -340,7 +346,7 @@ def _get_interrupt_payload(config: dict) -> dict | None:
     '__interrupt__' key on invoke()'s return value, which only some
     versions populate.
     """
-    state = nexus_graph.get_state(config)
+    state = anteroom_graph.get_state(config)
     for task in state.tasks:
         if task.interrupts:
             return task.interrupts[0].value

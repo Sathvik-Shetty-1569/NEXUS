@@ -684,7 +684,7 @@ textarea:focus-visible,
 /* ---------- Office-themed auth screen ---------- */
 /* Scoped under .office-auth so it only touches the sign-in screen -- the
    rest of the console keeps the ledger/blueprint theme. Palette pulled
-   from NEXUS's own amber office brand (Rive waiting-room scene). */
+   from Anteroom's own amber office brand (Rive waiting-room scene). */
 .office-auth-wrap {
   position: relative;
   min-height: 100vh;

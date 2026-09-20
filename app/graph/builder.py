@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.postgres import PostgresSaver
 
 from app.config import DATABASE_URL
-from app.graph.state import NexusState
+from app.graph.state import AnteroomState
 from app.graph.nodes import (
     extract_requirements_node,
     retrieve_context_node,
@@ -19,8 +19,8 @@ from app.graph.nodes import (
 )
 
 
-def build_nexus_graph():
-    graph = StateGraph(NexusState)
+def build_anteroom_graph():
+    graph = StateGraph(AnteroomState)
 
     graph.add_node("extract_requirements", extract_requirements_node)
     graph.add_node("retrieve_context", retrieve_context_node)
@@ -66,4 +66,4 @@ def build_nexus_graph():
     return graph.compile(checkpointer=checkpointer)
 
 
-nexus_graph = build_nexus_graph()
+anteroom_graph = build_anteroom_graph()

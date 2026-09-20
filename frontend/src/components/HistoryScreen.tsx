@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import * as api from "@/lib/api";
 import OfficeBackdrop from "./OfficeBackdrop";
+import Wordmark from "./Wordmark";
 import type { InterviewSummary } from "@/lib/types";
 
 interface HistoryScreenProps {
@@ -42,9 +43,7 @@ export default function HistoryScreen({ onBack }: HistoryScreenProps) {
         <div className="case-folder history-folder">
           <div className="folder-tab">Case File</div>
 
-          <div className="office-wordmark">
-            NEXUS<span className="office-mark" />
-          </div>
+          <Wordmark variant="office" />
           <div className="office-title">Your record</div>
           <div className="office-sub">Every interview you&apos;ve been through here, and how it went.</div>
 

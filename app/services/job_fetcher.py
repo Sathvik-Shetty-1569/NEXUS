@@ -23,7 +23,7 @@ import trafilatura
 MAX_CONTENT_BYTES = 3_000_000  # 3MB cap, job postings are never this big
 FETCH_TIMEOUT_SECONDS = 10
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; NexusInterviewBot/1.0; "
+    "Mozilla/5.0 (compatible; AnteroomInterviewBot/1.0; "
     "+https://nexus-dsgg.onrender.com) fetching a user-provided job posting URL"
 )
 

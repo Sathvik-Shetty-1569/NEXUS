@@ -27,7 +27,7 @@ from app.config import (
 )
 from app.services.mouth_shapes import azure_viseme_to_riv_index, characters_to_riv_frames
 
-logger = logging.getLogger("nexus")
+logger = logging.getLogger("anteroom")
 
 ELEVENLABS_TIMEOUT_SECONDS = 20
 

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import * as api from "@/lib/api";
 import OfficeBackdrop from "./OfficeBackdrop";
+import Wordmark from "./Wordmark";
+import { PRODUCT_NAME } from "@/lib/brand";
 import type { Difficulty, InterviewOptions, StartInterviewResponse } from "@/lib/types";
 
 const DIFFICULTIES: Difficulty[] = ["easy", "medium", "hard"];
@@ -135,12 +137,10 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
         <div className="case-folder">
           <div className="folder-tab">Case Brief</div>
 
-          <div className="office-wordmark">
-            NEXUS<span className="office-mark" />
-          </div>
+          <Wordmark variant="office" />
           <div className="office-title">Let&apos;s build your case file</div>
           <div className="office-sub">
-            Tell NEXUS which role and company you&apos;re targeting — it builds the hiring bar for that role,
+            Tell {PRODUCT_NAME} which role and company you&apos;re targeting — it builds the hiring bar for that role,
             questions you against it for as long as it takes to be sure, and hands you a real verdict on whether
             you&apos;d clear it.
           </div>
@@ -195,7 +195,7 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
                 {targetMode === "company" ? (
                   <>
                     <div className="office-field-hint">
-                      No specific listing yet — NEXUS builds a general hiring bar from public knowledge of how this
+                      No specific listing yet — {PRODUCT_NAME} builds a general hiring bar from public knowledge of how this
                       company interviews. Good for practice, not sourced from a real posting.
                     </div>
                     <div style={{ marginTop: 12 }}>
@@ -223,7 +223,7 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
                 ) : (
                   <>
                     <div className="office-field-hint">
-                      NEXUS reads the actual requirements from this posting instead of guessing — the most accurate
+                      {PRODUCT_NAME} reads the actual requirements from this posting instead of guessing — the most accurate
                       option, if you already have one in hand.
                     </div>
                     <div style={{ marginTop: 12 }}>
@@ -251,7 +251,7 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
                           <div>
                             <div className="attach-mode-label">Paste a link</div>
                             <div className="attach-mode-desc">
-                              Drop the posting&apos;s URL — NEXUS fetches and reads the page for you.
+                              Drop the posting&apos;s URL — {PRODUCT_NAME} fetches and reads the page for you.
                             </div>
                           </div>
                         </div>

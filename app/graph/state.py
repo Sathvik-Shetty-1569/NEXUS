@@ -1,6 +1,6 @@
 """
-NexusState - the shared state object passed between every node in the
-NEXUS interview-prep LangGraph.
+AnteroomState - the shared state object passed between every node in the
+Anteroom interview-prep LangGraph.
 
 Design rule of thumb:
     - "snapshot" fields (current_*) get overwritten every loop -> plain type
@@ -34,7 +34,7 @@ class RoleRequirements(TypedDict):
     notes: str
 
 
-class NexusState(TypedDict):
+class AnteroomState(TypedDict):
     # ---- interview setup (set once at /start_interview) ----
     role: str                           # e.g. "AI / LLM Engineer"
     company: str                        # e.g. "Google", "Startup (Seed/Series A)"

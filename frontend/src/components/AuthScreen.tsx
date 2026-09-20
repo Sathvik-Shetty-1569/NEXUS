@@ -3,6 +3,7 @@
 import { useState } from "react";
 import * as api from "@/lib/api";
 import OfficeBackdrop from "./OfficeBackdrop";
+import Wordmark from "./Wordmark";
 
 interface AuthScreenProps {
   onAuthenticated: (token: string) => void;
@@ -46,9 +47,7 @@ export default function AuthScreen({ onAuthenticated, onBack, onForgotPassword }
 
         <div className="office-card">
           <div className="office-visitor-tag">Returning candidate</div>
-          <div className="office-wordmark">
-            NEXUS<span className="office-mark" />
-          </div>
+          <Wordmark variant="office" />
           <div className="office-title">Welcome back</div>
           <div className="office-sub">Sign back in and we&apos;ll have Interview Room 1 ready for you.</div>
           <div className="office-stamp-badge returning centered">Returning</div>

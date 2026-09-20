@@ -1,4 +1,4 @@
-# NEXUS frontend
+# Anteroom frontend
 
 Next.js port of the interview console, exported as static HTML/JS and
 served by the FastAPI backend (same-origin, no separate deployment).

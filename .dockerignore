@@ -1,0 +1,42 @@
+# Keep the Docker build context small and platform-clean.
+#
+# Without this file the daemon uploads ~2GB of local-only cruft on every
+# build (the nexus/ venv alone is 1.2GB), and -- worse -- `COPY frontend/ ./`
+# in the Dockerfile would overlay this machine's OS-specific
+# frontend/node_modules (Windows @next/swc-win32 binaries, no Linux build)
+# on top of the `npm ci` output the image just installed. Excluding
+# node_modules here forces the image to rely purely on its own `npm ci`.
+
+# Python
+nexus/
+venv/
+.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Node -- the image runs its own `npm ci`, never wants the host's copy
+node_modules/
+**/node_modules/
+frontend/.next/
+frontend/out/
+
+# app/static is rebuilt inside the image from the frontend-build stage
+app/static/
+
+# VCS / editors / OS
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets and local env -- render.yaml / the Render dashboard inject these
+.env
+.env.*
+!.env.example
+
+# Docs, screenshots, CI -- not needed at runtime
+docs/
+*.md
+!README.md
