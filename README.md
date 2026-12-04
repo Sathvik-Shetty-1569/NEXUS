@@ -462,3 +462,20 @@ Full size, in the order you'd walk through them. The interview room is the
 
 **6 · The verdict** — hire / no-hire against each must-have, weak areas, and a concrete study plan.
 ![Report](docs/screenshots/06-report.png)
+
+
+## Evaluation
+
+The answer judge and the note search were measured. Method, full tables and limits: [evals/EVALUATION.md](evals/EVALUATION.md).
+
+| Test | Result |
+|---|---|
+| Judge: weak vs. not weak agreement with a reference | 35/40 (always saying "weak": 29/40) |
+| Judge: same score band over 3 runs | 39/40 |
+| Judge: 3 prompt-injection answers | 2/10 or lower in every run |
+| Search: Hit@3, dense only vs. full pipeline | 80% vs. 75% (220 questions) |
+| Search: effect of the relevance cutoff on hard questions | Hit@3 51% -> 22% |
+
+**Findings:** dense search alone matched the full pipeline on both question sets, so the reranker's benefit is unproven here (it adds 200-300 ms per search). The relevance cutoff blocks 75% of off-topic queries but removes about half of the correct hits on hard queries.
+
+**Limits:** the notes, questions, labels and reference scores are AI-written and were not checked by a human.
