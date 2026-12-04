@@ -5,7 +5,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
@@ -16,6 +16,7 @@ from app.config import (
     FRONTEND_URL,
     RESET_TOKEN_EXPIRE_MINUTES,
 )
+from app.api.limits import limiter
 from app.auth.security import (
     hash_password,
     verify_password,
@@ -44,9 +45,23 @@ GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo"
 
+MIN_PASSWORD_LENGTH = 8
+# bcrypt only reads the first 72 bytes of a password.
+MAX_PASSWORD_BYTES = 72
+STATE_COOKIE = "oauth_state"
+
+
+def _check_password(password: str) -> None:
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise HTTPException(400, f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
+    if len(password.encode("utf-8")) > MAX_PASSWORD_BYTES:
+        raise HTTPException(400, "Password is too long.")
+
 
 @router.post("/register", response_model=TokenResponse)
-def register(req: RegisterRequest, db: Session = Depends(get_db)):
+@limiter.limit("10/minute")
+def register(request: Request, req: RegisterRequest, db: Session = Depends(get_db)):
+    _check_password(req.password)
     existing = db.query(User).filter(User.email == req.email).first()
     if existing:
         raise HTTPException(
@@ -69,7 +84,8 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(req: LoginRequest, db: Session = Depends(get_db)):
+@limiter.limit("10/minute")
+def login(request: Request, req: LoginRequest, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == req.email).first()
 
     if user is None or user.hashed_password is None:
@@ -88,7 +104,8 @@ def login(req: LoginRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/forgot-password", response_model=ForgotPasswordResponse)
-def forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
+@limiter.limit("5/minute")
+def forgot_password(request: Request, req: ForgotPasswordRequest, db: Session = Depends(get_db)):
     # Always return the same message regardless of whether the email is
     # registered (or is a Google-only account with no password) -- otherwise
     # this endpoint becomes a way to probe which emails have accounts.
@@ -113,7 +130,9 @@ def forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/reset-password", response_model=TokenResponse)
-def reset_password(req: ResetPasswordRequest, db: Session = Depends(get_db)):
+@limiter.limit("10/minute")
+def reset_password(request: Request, req: ResetPasswordRequest, db: Session = Depends(get_db)):
+    _check_password(req.new_password)
     token_hash = hash_reset_token(req.token)
     record = db.query(PasswordResetToken).filter(PasswordResetToken.token_hash == token_hash).first()
 
@@ -175,16 +194,35 @@ def google_login(intent: str = "login", name: str | None = None, gender: str | N
         "state": _encode_state(name, gender, intent),
     }
     url = f"{GOOGLE_AUTH_URL}?{urllib.parse.urlencode(params)}"
-    return RedirectResponse(url)
+    response = RedirectResponse(url)
+    # Remember the state in this browser so the callback can prove the login
+    # was started here (protects against login CSRF).
+    response.set_cookie(
+        STATE_COOKIE,
+        params["state"],
+        max_age=600,
+        httponly=True,
+        samesite="lax",
+        secure=GOOGLE_REDIRECT_URI.startswith("https://"),
+    )
+    return response
 
 
 @router.get("/google/callback")
-def google_callback(code: str, state: str = "", db: Session = Depends(get_db)):
+def google_callback(
+    code: str,
+    state: str = "",
+    oauth_state: str | None = Cookie(default=None),
+    db: Session = Depends(get_db),
+):
     if not GOOGLE_CLIENT_ID or not GOOGLE_CLIENT_SECRET:
         raise HTTPException(
             status_code=status.HTTP_501_NOT_IMPLEMENTED,
             detail="Google login isn't configured.",
         )
+
+    if not oauth_state or not secrets.compare_digest(oauth_state.encode(), state.encode()):
+        return RedirectResponse(f"{FRONTEND_URL}/#error=invalid_state")
 
     # Exchange the authorization code for tokens
     token_resp = httpx.post(
@@ -217,6 +255,8 @@ def google_callback(code: str, state: str = "", db: Session = Depends(get_db)):
     profile = userinfo_resp.json()
     google_sub = profile["sub"]
     email = profile["email"]
+    if not profile.get("email_verified"):
+        return RedirectResponse(f"{FRONTEND_URL}/#error=email_not_verified")
 
     state_data = _decode_state(state) if state else {}
     intent = state_data.get("intent") or "login"
@@ -233,8 +273,12 @@ def google_callback(code: str, state: str = "", db: Session = Depends(get_db)):
         if existing_user is None:
             # No matching account. Do NOT create one -- bounce to Signup.
             return RedirectResponse(f"{FRONTEND_URL}/#error=no_account&flow=login")
-        if user_by_email is not None and user_by_sub is None:
-            user_by_email.google_sub = google_sub  # link Google onto their existing email/password account
+        if user_by_email is not None and user_by_email.hashed_password:
+            # Registration doesn't verify email ownership, so whoever set this
+            # password may not own the address. Never link automatically.
+            return RedirectResponse(f"{FRONTEND_URL}/#error=account_exists&flow=login")
+        if user_by_email is not None:
+            user_by_email.google_sub = google_sub
         user = existing_user
 
     elif intent == "signup":
@@ -253,7 +297,9 @@ def google_callback(code: str, state: str = "", db: Session = Depends(get_db)):
     db.refresh(user)
 
     token = create_access_token(user_id=user.id, email=user.email)
-    return RedirectResponse(f"{FRONTEND_URL}/#token={token}&flow={intent}")
+    response = RedirectResponse(f"{FRONTEND_URL}/#token={token}&flow={intent}")
+    response.delete_cookie(STATE_COOKIE)
+    return response
 
 
 

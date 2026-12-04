@@ -21,6 +21,7 @@ class Turn(TypedDict):
     is_weak: bool
     topic_tag: str            # sub-topic within the broader interview topic
     requirement_tag: str      # which requirement (skill/focus area) this probed
+    difficulty: str           # tier this question was asked at
 
 
 class RoleRequirements(TypedDict):

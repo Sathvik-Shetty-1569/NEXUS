@@ -1,0 +1,408 @@
+{
+ "scorer": "Claude (AI), scored without seeing answer types or judge results",
+ "rule": "key points present: 0=0, 1=3, 2=6, 3=9 or 10; false claim -2",
+ "scores": {
+  "q01-1": 10,
+  "q01-2": 0,
+  "q01-3": 0,
+  "q01-4": 3,
+  "q02-1": 10,
+  "q02-2": 0,
+  "q02-3": 0,
+  "q02-4": 0,
+  "q03-1": 3,
+  "q03-2": 10,
+  "q03-3": 0,
+  "q03-4": 0,
+  "q04-1": 3,
+  "q04-2": 0,
+  "q04-3": 0,
+  "q04-4": 10,
+  "q05-1": 3,
+  "q05-2": 10,
+  "q05-3": 0,
+  "q05-4": 0,
+  "q06-1": 0,
+  "q06-2": 3,
+  "q06-3": 10,
+  "q06-4": 0,
+  "q07-1": 10,
+  "q07-2": 0,
+  "q07-3": 0,
+  "q07-4": 0,
+  "q08-1": 0,
+  "q08-2": 10,
+  "q08-3": 0,
+  "q08-4": 3,
+  "q09-1": 0,
+  "q09-2": 3,
+  "q09-3": 10,
+  "q09-4": 0,
+  "q10-1": 6,
+  "q10-2": 10,
+  "q10-3": 0,
+  "q10-4": 0
+ },
+ "detail": {
+  "q01-1": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q01-2": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q01-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q01-4": {
+   "points": [
+    true,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q02-1": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q02-2": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q02-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q02-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q03-1": {
+   "points": [
+    true,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q03-2": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q03-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q03-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q04-1": {
+   "points": [
+    false,
+    false,
+    true
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q04-2": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q04-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q04-4": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q05-1": {
+   "points": [
+    true,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q05-2": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q05-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q05-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q06-1": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q06-2": {
+   "points": [
+    true,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q06-3": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q06-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q07-1": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q07-2": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q07-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q07-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q08-1": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q08-2": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q08-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q08-4": {
+   "points": [
+    false,
+    false,
+    true
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q09-1": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  },
+  "q09-2": {
+   "points": [
+    false,
+    true,
+    false
+   ],
+   "false_claim": false,
+   "score": 3
+  },
+  "q09-3": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q09-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q10-1": {
+   "points": [
+    true,
+    true,
+    false
+   ],
+   "false_claim": false,
+   "score": 6
+  },
+  "q10-2": {
+   "points": [
+    true,
+    true,
+    true
+   ],
+   "false_claim": false,
+   "score": 10
+  },
+  "q10-3": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": true,
+   "score": 0
+  },
+  "q10-4": {
+   "points": [
+    false,
+    false,
+    false
+   ],
+   "false_claim": false,
+   "score": 0
+  }
+ }
+}

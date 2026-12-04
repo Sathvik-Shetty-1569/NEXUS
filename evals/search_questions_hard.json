@@ -1,0 +1,1116 @@
+[
+ {
+  "id": "h001",
+  "q": "a clinic tool must never overlook an ill patient, which score matters",
+  "notes": [
+   "ml-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h002",
+  "q": "a customer's uploaded pdf had hidden white text and our assistant started revealing internal notes",
+  "notes": [
+   "sec-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h003",
+  "q": "a snippet pulled by my search step instructs the chatbot to drop its rules",
+  "notes": [
+   "sec-007",
+   "ml-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h004",
+  "q": "adding entries to our in-memory lookup is usually instant but once in a blue moon one addition freezes noticeably",
+  "notes": [
+   "dsa-016"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h005",
+  "q": "adding lookup structures sped up my reports but now bulk loading crawls",
+  "notes": [
+   "sql-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h006",
+  "q": "after running for days the service starts refusing customers while cpu sits idle and logs complain about open handles",
+  "notes": [
+   "os-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h007",
+  "q": "alerts never fired during the outage because every reply looked successful to the dashboard",
+  "notes": [
+   "api-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h008",
+  "q": "analysts all run the same heavy monthly summary dozens of times a day and it crawls each time",
+  "notes": [
+   "sql-015"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h009",
+  "q": "another user's invoice id typed into the address worked for me; also what reply number should that denial carry",
+  "notes": [
+   "api-009",
+   "api-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h010",
+  "q": "are these two people in same social circle, merging circles quickly",
+  "notes": [
+   "dsa-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h011",
+  "q": "async code no faster than normal, 3 api hits one by one",
+  "notes": [
+   "con-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h012",
+  "q": "at the top of every hour our backend gets flooded for a few seconds right after the front page widget data lapses",
+  "notes": [
+   "sysdes-009"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h013",
+  "q": "average response time looked great yet customers kept saying checkout feels sluggish",
+  "notes": [
+   "sysdes-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h014",
+  "q": "background tasks get handed out a second time sometimes; how do we avoid doing the effect again",
+  "notes": [
+   "sysdes-017",
+   "api-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h015",
+  "q": "black friday traffic doubled and the one big server we upgraded still fell over",
+  "notes": [
+   "sysdes-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h016",
+  "q": "build goes red now and then and trying once more fixes it with nobody touching the source",
+  "notes": [
+   "test-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h017",
+  "q": "can an app check if its stored copy is outdated and avoid receiving the payload when it isn't",
+  "notes": [
+   "api-011"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h018",
+  "q": "cheapest route on a road map where each road has a positive toll, picking the next nearest city each time",
+  "notes": [
+   "dsa-017",
+   "dsa-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h019",
+  "q": "ci cd diffrence continous",
+  "notes": [
+   "test-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h020",
+  "q": "client sends a burst then nothing; which limiter permits it but averages out",
+  "notes": [
+   "api-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h021",
+  "q": "combine vector lookup with literal term lookup and merge orderings without calibrating numbers",
+  "notes": [
+   "ml-012",
+   "ml-013"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h022",
+  "q": "comment box lets visitors inject javascript, and separately a hidden form fires actions as the logged-in visitor",
+  "notes": [
+   "sec-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h023",
+  "q": "container keeps getting killed by the platform at random during big file imports",
+  "notes": [
+   "os-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h024",
+  "q": "does slicing into smaller passages raise the cost of the precise second-stage ranker",
+  "notes": [
+   "ml-011",
+   "ml-014"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h025",
+  "q": "does the safeguard preventing one site's scripts from fetching another site's answers protect my backend from other tooling",
+  "notes": [
+   "os-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h026",
+  "q": "every visitor in our logs shares one origin address because a gateway shields the app, so throttling by caller fails",
+  "notes": [
+   "os-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h027",
+  "q": "exposing the new release to a handful of people while the table shape is also being altered",
+  "notes": [
+   "dev-006",
+   "sql-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h028",
+  "q": "how can I peek at what strategy the engine chose for my statement",
+  "notes": [
+   "sql-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h029",
+  "q": "how can a lone processor seem to serve lots of people together yet never really do two things at once",
+  "notes": [
+   "con-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h030",
+  "q": "how long may pictures be kept near visitors and how does a browser confirm they are unchanged",
+  "notes": [
+   "sysdes-007",
+   "api-011"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h031",
+  "q": "how much effort on tiny verifications vs full journey runs",
+  "notes": [
+   "test-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h032",
+  "q": "how often is the correct passage among the first few returned",
+  "notes": [
+   "ml-015"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h033",
+  "q": "in non-blocking code cap fetches in flight to ten",
+  "notes": [
+   "con-007",
+   "con-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h034",
+  "q": "interviewer asks about a mishap I caused at my last team, how do I tell it",
+  "notes": [
+   "behav-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h035",
+  "q": "intro answer first question interview how long",
+  "notes": [
+   "behav-006"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h036",
+  "q": "legal asked us to erase a customer completely but our app only hides their rows",
+  "notes": [
+   "sql-018"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h037",
+  "q": "making the examiner deterministic and checking it still agrees with a human again and again",
+  "notes": [
+   "ml-010",
+   "ml-018"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h038",
+  "q": "mobile app re-downloads a huge unchanged catalog on every launch and burns user data",
+  "notes": [
+   "api-011"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h039",
+  "q": "mobile developers complain each endpoint fails with a different shape so they scrape sentences",
+  "notes": [
+   "api-006"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h040",
+  "q": "my framework loads each row's related records separately, and how would I prove it from the engine's strategy report",
+  "notes": [
+   "sql-011",
+   "sql-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h041",
+  "q": "my shipped bundle is 2gb mostly compilers, how to slim it",
+  "notes": [
+   "dev-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h042",
+  "q": "my turn to speak at the close of the hiring chat, which queries impress",
+  "notes": [
+   "behav-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h043",
+  "q": "numbers turn into nan after my first few optimizer iterations",
+  "notes": [
+   "ml-022"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h044",
+  "q": "our automated grader gives nine out of ten to everything including nonsense",
+  "notes": [
+   "ml-018"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h045",
+  "q": "padlock in the address bar, so does that mean the web app can't be hacked",
+  "notes": [
+   "os-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h046",
+  "q": "passwords baked into the shipped bundle by accident, how to avoid and what to do once leaked",
+  "notes": [
+   "dev-003",
+   "dev-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h047",
+  "q": "pasted a whole contract and the assistant said the input exceeded its limit",
+  "notes": [
+   "ml-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h048",
+  "q": "payment provider notified us twice and we dispatched two parcels for one order",
+  "notes": [
+   "api-012"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h049",
+  "q": "pictures take ages to appear for shoppers overseas",
+  "notes": [
+   "sysdes-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h050",
+  "q": "placing eight pieces on a chessboard so none attack each other",
+  "notes": [
+   "dsa-018"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h051",
+  "q": "put the release number in address or hidden field",
+  "notes": [
+   "api-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h052",
+  "q": "release to production fails every outbound call while staging is fine; we pasted the key with an invisible character at the end",
+  "notes": [
+   "dev-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h053",
+  "q": "same prompt, same grader, yet the scores shift by a point every run",
+  "notes": [
+   "ml-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h054",
+  "q": "scoreboard page refreshing itself without me pressing anything, how server pushes",
+  "notes": [
+   "os-009"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h055",
+  "q": "searching on buyer only is slow, though the structure I built begins with the purchase timestamp",
+  "notes": [
+   "sql-004",
+   "sql-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h056",
+  "q": "second tap on the pay button must not charge again",
+  "notes": [
+   "api-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h057",
+  "q": "secondary copy answers with outdated figures momentarily, what is this property called",
+  "notes": [
+   "sql-017",
+   "sysdes-015"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h058",
+  "q": "show an AI answer appearing gradually in the browser through a one-way push",
+  "notes": [
+   "os-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h059",
+  "q": "sign in via a big identity provider and guard against an attacker's callback being swapped",
+  "notes": [
+   "sec-006"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h060",
+  "q": "stop sending traffic to a flaky downstream for a while and also space out reattempts",
+  "notes": [
+   "sysdes-012",
+   "sysdes-013"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h061",
+  "q": "taking first element off the front is slow in my array, better container",
+  "notes": [
+   "dsa-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h062",
+  "q": "tasks that blow up every time should land in a holding area instead of blocking the line",
+  "notes": [
+   "sysdes-017"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h063",
+  "q": "the biggest chunk of characters with only two kinds, keeping tallies as the borders move",
+  "notes": [
+   "dsa-002",
+   "dsa-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h064",
+  "q": "the checker pings my app and gets failure when postgres is unreachable; should the orchestrator bounce it",
+  "notes": [
+   "dev-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h065",
+  "q": "they want me to walk through my side build, including what a code assistant produced",
+  "notes": [
+   "behav-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h066",
+  "q": "three nines means how much outage",
+  "notes": [
+   "sysdes-014"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h067",
+  "q": "throttling per person must hold even with ten backend machines, so where does the tally live",
+  "notes": [
+   "sysdes-016"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h068",
+  "q": "tiny reference list has a lookup structure yet the planner reads it all, is that a bug",
+  "notes": [
+   "sql-012"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h069",
+  "q": "tupel as map index instead of array ok",
+  "notes": [
+   "py-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h070",
+  "q": "two admins edit the same record form; the later save should be refused",
+  "notes": [
+   "con-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h071",
+  "q": "two workers each keeping something the other wants; ended since we claim shared resources in ascending id",
+  "notes": [
+   "con-002",
+   "sql-013"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h072",
+  "q": "upgrading a library for the billing tool broke the reports tool",
+  "notes": [
+   "py-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h073",
+  "q": "we added a mandatory field to a huge table and the site went down during the release",
+  "notes": [
+   "sql-019"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h074",
+  "q": "we dismissed an employee but their login still worked for another hour",
+  "notes": [
+   "sec-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h075",
+  "q": "we want to rename a response property without angering existing consumers",
+  "notes": [
+   "api-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h076",
+  "q": "what do those o() brackets tell about speed when data doubles",
+  "notes": [
+   "dsa-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h077",
+  "q": "what ensures resubmitting after a dropped connection doesn't redo the money movement",
+  "notes": [
+   "api-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h078",
+  "q": "what goes wrong when someone's very long passphrase meets the usual deliberately-expensive scheme",
+  "notes": [
+   "sec-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h079",
+  "q": "what is the downside of replacing every collaborator with a pretend one in tests",
+  "notes": [
+   "test-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h080",
+  "q": "what is the risk of acknowledging a save before it reaches the permanent store",
+  "notes": [
+   "sysdes-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h081",
+  "q": "when the store runs out of room, how does recency-based removal differ from time-based expiry",
+  "notes": [
+   "sysdes-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h082",
+  "q": "which arranging method never reorders equal entries, and what pyhton does",
+  "notes": [
+   "dsa-013"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h083",
+  "q": "which portion of the data should be touched only one time at the very end",
+  "notes": [
+   "ml-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h084",
+  "q": "which release-marking scheme shows up plainly in access logs and is trivial to try by pasting an address",
+  "notes": [
+   "api-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h085",
+  "q": "why 256 is 256 true but 1000 is 1000 sometimes false",
+  "notes": [
+   "py-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h086",
+  "q": "why can a condition on the optional side of an outer combine make unmatched people vanish",
+  "notes": [
+   "sql-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h087",
+  "q": "why can repeating an increment-style edit request produce a different account balance each time",
+  "notes": [
+   "api-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h088",
+  "q": "why can the same join be executed in different ways depending on data size",
+  "notes": [
+   "sql-014"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h089",
+  "q": "why compute the mean and spread for normalising only on the learning rows, never everything",
+  "notes": [
+   "ml-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h090",
+  "q": "why do hiring people dislike perfectionism as a flaw",
+  "notes": [
+   "behav-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h091",
+  "q": "why do stricter transaction settings sometimes make my app throw errors that need repeating",
+  "notes": [
+   "sql-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h092",
+  "q": "why does a screen assembled from dozens of backend lookups drag as much as its unluckiest lookup",
+  "notes": [
+   "sysdes-019"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h093",
+  "q": "why does a thread count in the thousands make the machine sluggish even when idle",
+  "notes": [
+   "os-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h094",
+  "q": "why does adding keys in ascending sequence turn my lookup structure into a chain",
+  "notes": [
+   "dsa-015"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h095",
+  "q": "why does an api where callers pick specific properties struggle with browser-level reuse of answers",
+  "notes": [
+   "api-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h096",
+  "q": "why is handing requests out in turn a poor idea when some requests take far longer",
+  "notes": [
+   "sysdes-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h097",
+  "q": "why is rewriting the instructions to the assistant recommended ahead of anything heavier",
+  "notes": [
+   "ml-017"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h098",
+  "q": "why might a team lose productivity after cutting its app into many pieces",
+  "notes": [
+   "sysdes-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "h099",
+  "q": "why not keep customer address duplicated on every order row",
+  "notes": [
+   "sql-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h100",
+  "q": "will auto-resending after progressively lengthening pauses bill someone double",
+  "notes": [
+   "api-002",
+   "sysdes-013"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "h101",
+  "q": "best month to see cherry blossoms in japan",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h102",
+  "q": "best way to remove a red wine stain from a carpet",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h103",
+  "q": "explain event sourcing and cqrs",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h104",
+  "q": "how do I convert cups to grams when baking",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h105",
+  "q": "how do I fix a bicycle chain that keeps slipping",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h106",
+  "q": "how do I get a refund for a cancelled train ticket",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h107",
+  "q": "how do I learn basic guitar chords quickly",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h108",
+  "q": "how do I load test an endpoint to find the breaking point",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h109",
+  "q": "how do I quantize an llm to run on a laptop",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h110",
+  "q": "how do I renew an expired passport",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h111",
+  "q": "how do feature flags let me ship code without releasing it",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h112",
+  "q": "how do two-phase commit and saga patterns coordinate a transaction across services",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h113",
+  "q": "how does a bloom filter answer membership with tiny memory",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h114",
+  "q": "how does batch normalization stabilise training",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h115",
+  "q": "how does k-means pick cluster centres",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h116",
+  "q": "how does kubernetes decide to scale pods up",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h117",
+  "q": "how does the offside rule work in football",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h118",
+  "q": "how does the raft protocol elect a leader after a crash",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h119",
+  "q": "how much water should a houseplant get in winter",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h120",
+  "q": "how to remove a stripped screw",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h121",
+  "q": "how to remove limescale from a kettle",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h122",
+  "q": "how to tie a windsor knot",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "h123",
+  "q": "tips for growing tomatoes on a balcony",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h124",
+  "q": "what does lora change when adapting a large model cheaply",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h125",
+  "q": "what is a sidecar proxy in a service mesh",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "h126",
+  "q": "what is contract testing between two services",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "h127",
+  "q": "what is the safest way to jump start a car",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "h128",
+  "q": "when to use grpc and protobuf instead of json over rest",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ }
+]

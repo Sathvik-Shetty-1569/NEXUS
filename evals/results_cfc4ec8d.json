@@ -1,0 +1,573 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "context": {
+  "Coding and algorithmic problem solving (data structures and complexity)": "The STAR method structures behavioral answers: Situation (brief context), Task (what you specifically needed to do), Action (what you actually did -- this should be the bulk of the answer), Result (the measurable outcome, and ideally what you'd do differently).\n---\nTwo-pointer technique works well on sorted arrays or linked lists: one pointer scans from the start, another from the end (or a slow/fast pair), letting you solve problems like pair sum, removing duplicates, or cycle detection in O(n) time and O(1) extra space.",
+  "Design and implementation of REST APIs with versioning and error handling": "",
+  "Relational database modeling and SQL query optimization": "",
+  "Concurrency and asynchronous programming fundamentals": "",
+  "Writing clean, testable code with unit and integration tests": "",
+  "System design: caching strategies and their trade-offs": "Bias-variance tradeoff: high-bias models (e.g. linear regression on nonlinear data) underfit and have high training error; high-variance models (e.g. deep trees) overfit, memorizing noise and generalizing poorly. Regularization, more data, and cross-validation are the standard levers to balance the two."
+ },
+ "scores": {
+  "q01-1": [
+   {
+    "score": 9,
+    "feedback": "The answer correctly identifies the hash set data structure and outlines a clear one-pass algorithm with O(n) average time and O(n) space, addressing the self-pairing issue. It could be improved by briefly mentioning handling of hash collisions or worst\u2011case complexity, but overall it meets the requirement."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly identifies the hash set approach, explains the one-pass logic, and states the expected O(n) average time and O(n) space complexities. It would be stronger with a brief note on worst\u2011case hash collisions or an alternative two\u2011pointer method after sorting. Overall, the solution is clear and meets the requirement."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly identifies the hash set approach, explains the one-pass logic, and states the O(n) average time and O(n) space complexities. It would be stronger with a brief note on worst\u2011case hash collisions or an alternative sorted two\u2011pointer method. Overall, the solution is clear and meets the requirement."
+   }
+  ],
+  "q01-2": [
+   {
+    "score": 3,
+    "feedback": "Your answer mentions relevant concepts (hash map/set, two\u2011pointer) but fails to clearly describe a concrete O(n) algorithm or the steps involved. You need to explain iterating through the array, checking for the complement in a hash set, and inserting each element, or detail sorting then using two pointers. Also clarify time and space trade\u2011offs explicitly."
+   },
+   {
+    "score": 3,
+    "feedback": "The answer mentions relevant concepts (hash map/set, two\u2011pointer) but fails to clearly describe a concrete O(n) algorithm or the steps needed to implement it. It is too vague and mixes unrelated techniques, missing a concise explanation of using a hash set to check complements while iterating."
+   },
+   {
+    "score": 3,
+    "feedback": "The answer mentions relevant concepts (hash map/set, two\u2011pointer) but fails to clearly describe a concrete O(n) algorithm or the necessary steps. It is too vague and mixes unrelated techniques, showing incomplete understanding. Provide a concise explanation: iterate once, store seen numbers in a hash set, check if target\u2011num exists, and discuss time/space trade\u2011offs."
+   }
+  ],
+  "q01-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer incorrectly claims sorting plus nested loops runs in O(n) time, which is false (sorting is O(n log n) and nested loops are O(n^2)). You also failed to name the appropriate data structure (e.g., a hash set) that achieves true O(n) time. Review algorithmic complexity and the standard hash\u2011based solution for the two\u2011sum problem."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer incorrectly claims sorting plus nested loops runs in O(n) time, which is false (sorting is O(n log n) and nested loops are O(n^2)). You also failed to name the appropriate O(n) data structure (e.g., a hash set) and outline the correct linear-time algorithm. Focus on accurate complexity analysis and the right approach."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer incorrectly claims sorting plus nested loops runs in O(n) time, which is false (sorting is O(n log n) and nested loops are O(n^2)). You also failed to name the appropriate O(n) data structure (e.g., a hash set) and outline the correct linear-time algorithm. Focus on accurate complexity analysis and the right approach."
+   }
+  ],
+  "q01-4": [
+   {
+    "score": 8,
+    "feedback": "You correctly identified a hash map as the key data structure and described the one-pass lookup approach, which meets the O(n) requirement. Adding a brief example or edge\u2011case handling (e.g., duplicate values) would make the answer more complete."
+   },
+   {
+    "score": 8,
+    "feedback": "You correctly identified a hash map as the key data structure and described the one-pass lookup approach, which meets the O(n) requirement. Adding a brief explanation of handling duplicates and early exit would make the answer more complete."
+   },
+   {
+    "score": 8,
+    "feedback": "You correctly identified a hash map as the O(n) solution and gave the core idea of checking for the complement while iterating. To improve, briefly mention handling duplicates and the exact steps (insert then check or check then insert) to show full algorithmic clarity."
+   }
+  ],
+  "q02-1": [
+   {
+    "score": 9,
+    "feedback": "Your answer correctly identifies the prefix\u2011sum + hash\u2011map solution, states the data structure, and gives the right O(n) time and O(n) space complexities. It would be stronger with a brief note on initializing the map with sum\u202f0 at index\u202f-1 and handling edge cases like the entire array summing to zero."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly identifies the prefix\u2011sum hashmap solution, states the data structure, and gives the right O(n) time and O(n) space complexities. It would be stronger with a brief note on initializing the map with sum\u202f0 at index\u202f-1 and handling edge cases like an immediate zero\u2011sum subarray."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly identifies the prefix\u2011sum + hash\u2011map solution, states the data structure, and gives the optimal O(n) time and O(n) space complexities. It could be improved by briefly mentioning initialization (e.g., sum 0 at index -1) and handling of edge cases for clarity."
+   }
+  ],
+  "q02-2": [
+   {
+    "score": 1,
+    "feedback": "The response does not address the problem at all; it contains no algorithm, data structure, or complexity analysis for finding the longest zero\u2011sum subarray. Without a concrete solution, the answer cannot be considered satisfactory."
+   },
+   {
+    "score": 1,
+    "feedback": "The response does not address the coding problem at all; it provides no algorithm, data structure, or complexity analysis for finding the longest zero-sum subarray. To meet the requirement, the answer should describe using a hash map to track prefix sums with O(n) time and O(n) space."
+   },
+   {
+    "score": 1,
+    "feedback": "The response does not address the coding problem at all\u2014no algorithm, data structure, or complexity analysis is provided. To meet the requirement, the candidate should describe using a hash map to track prefix sums, achieving O(n) time and O(n) space."
+   }
+  ],
+  "q02-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer proposes a sliding\u2011window approach, which is incorrect for arbitrary integers because the sum can fluctuate both positively and negatively. The correct solution uses a prefix\u2011sum hashmap to achieve O(n) time and O(n) space. You need to explain the proper data structure and why the sliding window fails."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer proposes a sliding\u2011window approach, which is incorrect for this problem because the sum can fluctuate arbitrarily and the technique only works for non\u2011negative numbers. The correct solution uses a prefix\u2011sum hash map to achieve O(n) time and O(n) space. You need to explain that method and its complexities."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer proposes a sliding\u2011window approach, which is incorrect for arbitrary integers because the sum can fluctuate both ways; the classic solution uses a prefix\u2011sum hashmap to achieve O(n) time and O(n) space. You need to explain the correct data structure and why the sliding window fails in this scenario."
+   }
+  ],
+  "q02-4": [
+   {
+    "score": 3,
+    "feedback": "Your answer describes a brute\u2011force O(n\u00b2) approach but misses the optimal O(n) solution using a hash map of prefix sums. You also didn't explicitly name the data structure or discuss the more efficient time/space trade\u2011off, which is expected for this problem."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer describes a brute\u2011force O(n\u00b2) approach and mentions O(1) space, but it fails to propose the optimal O(n) solution using a hash map of prefix sums. You also didn\u2019t explicitly name the data structure required. To meet the bar, include the hash\u2011map approach, its O(n) time and O(n) space complexities, and explain why it works."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer describes a brute\u2011force O(n\u00b2) approach but misses the optimal O(n) solution using a hash map of prefix sums. You also didn't explicitly name the data structure or discuss the more efficient time/space trade\u2011off, which is expected for this problem."
+   }
+  ],
+  "q03-1": [
+   {
+    "score": 5,
+    "feedback": "Your answer identifies the core idea of using a frequency dictionary and notes O(n) time, which is correct. However, you omitted the second pass to find the first non\u2011repeating character, did not specify the space complexity (O(1) for fixed ASCII alphabet or O(k)), and lacked detail on handling order. Include these points for a complete solution."
+   },
+   {
+    "score": 5,
+    "feedback": "Your answer identifies the core idea of using a frequency dictionary and notes O(n) time, which is correct. However, you omitted the second pass to find the first non\u2011repeating character, did not specify the space complexity (O(1) for fixed ASCII alphabet or O(k)), and lacked detail on implementation steps. Include these points for a complete solution."
+   },
+   {
+    "score": 5,
+    "feedback": "Your answer identifies the core idea of using a frequency dictionary and notes O(n) time, which is correct. However, you omitted the second pass to find the first non\u2011repeating character, did not specify the space complexity (O(1) for fixed ASCII alphabet or O(k)), and lacked detail on handling order. Include these points for a complete solution."
+   }
+  ],
+  "q03-2": [
+   {
+    "score": 8,
+    "feedback": "Your solution correctly outlines a two-pass O(n) algorithm and notes the constant extra space due to the fixed ASCII alphabet. Mentioning an array of size 256 (instead of a generic dict) would reinforce the O(1) space claim and show awareness of optimal data structures."
+   },
+   {
+    "score": 8,
+    "feedback": "Your solution correctly outlines a two-pass approach with O(n) time and O(1) extra space for ASCII strings, which meets the problem requirements. To improve, explicitly mention using a fixed-size array (e.g., size 128) for counts and discuss handling edge cases or Unicode extensions."
+   },
+   {
+    "score": 8,
+    "feedback": "Your solution correctly outlines a two-pass O(n) algorithm and notes the O(1) space due to the fixed ASCII alphabet. To strengthen the answer, mention using a fixed-size array (size 128) for counts rather than a generic dict, and briefly address edge cases such as empty strings."
+   }
+  ],
+  "q03-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer misunderstands the problem: a set cannot identify non\u2011repeating characters because it discards duplicate information. The correct approach is to count frequencies (e.g., with an array of size 128) then scan for the first character with count 1, yielding O(n) time and O(1) extra space. Revise your solution to reflect proper counting and complexity analysis."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer incorrectly assumes a set can identify the first non\u2011repeating character and claims O(1) time, which is not true. You need a two\u2011pass solution (e.g., count frequencies with an array of size 128, then scan again) that runs in O(n) time and O(1) extra space for ASCII strings."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer misunderstands how a set works\u2014it neither preserves order nor distinguishes between repeating and unique characters, so it cannot reliably find the first non\u2011repeating character. You also misstated the complexity; building the set is O(n) time and O(n) space. A correct solution uses a frequency count (e.g., an array of size 256) in one pass and a second pass to locate the first character with count 1, yielding O(n) time and O(1) extra space."
+   }
+  ],
+  "q03-4": [
+   {
+    "score": 2,
+    "feedback": "The response does not address the core problem; it fails to describe an algorithm for finding the first non\u2011repeating character or analyze its time and space complexity. Provide a clear step\u2011by\u2011step solution (e.g., using a frequency map or two\u2011pass scan) and discuss O(n) time and O(1) or O(256) space."
+   },
+   {
+    "score": 2,
+    "feedback": "The response does not address the core problem; it fails to describe an algorithm for finding the first non\u2011repeating character or analyze its time and space complexity. Provide a clear step\u2011by\u2011step solution (e.g., using a frequency map or two\u2011pass scan) and discuss O(n) time and O(1) or O(256) space."
+   },
+   {
+    "score": 2,
+    "feedback": "The response does not address the core problem; it fails to describe an algorithm for finding the first non\u2011repeating character or analyze its time and space complexity. Provide a clear step\u2011by\u2011step solution (e.g., using a frequency map or two\u2011pass scan) and discuss O(n) time and O(1) or O(ASCII) space."
+   }
+  ],
+  "q04-1": [
+   {
+    "score": 2,
+    "feedback": "Your answer is overly brief and doesn't address the key trade\u2011offs between URL and header versioning (e.g., discoverability, caching, client flexibility, and tooling support). To meet the requirement, you should compare both approaches, discuss their pros/cons, and justify your choice with concrete reasons beyond just visibility."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer is overly brief and doesn't address the key trade\u2011offs between URL and header versioning (e.g., discoverability, caching, client flexibility, and tooling support). To meet the requirement, you should compare both approaches, discuss their pros/cons, and justify your choice with concrete reasons beyond just visibility."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer is overly brief and doesn't address the key trade\u2011offs between URL and header versioning (e.g., discoverability, caching, client flexibility, and tooling support). To meet the requirement, you should compare both approaches, discuss their pros/cons, and justify your choice with concrete reasons beyond just visibility."
+   }
+  ],
+  "q04-2": [
+   {
+    "score": 2,
+    "feedback": "The answer is overly simplistic and incorrect; it claims header versioning is the only correct approach without discussing trade\u2011offs, compatibility, discoverability, or industry practices. It fails to compare the two methods or justify the choice with concrete reasons, which does not meet the requirement."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer is overly simplistic and contains inaccurate claims; it doesn't discuss the trade\u2011offs between URL and header versioning, such as client compatibility, caching, and discoverability. You also omitted any mention of error handling or how you would support multiple versions gracefully."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer is overly simplistic and factually inaccurate; it dismisses URL versioning without discussing its benefits (e.g., discoverability, caching) or how multiple versions can coexist. To improve, compare both approaches, outline trade\u2011offs (client compatibility, tooling, error handling), and justify your choice with concrete reasoning."
+   }
+  ],
+  "q04-3": [
+   {
+    "score": 1,
+    "feedback": "The response does not address the core question; it merely lists buzzwords without comparing URL path versioning to header versioning or providing a justified choice. You need to discuss trade\u2011offs (e.g., discoverability, caching, client simplicity) and explain which approach you would prefer and why."
+   },
+   {
+    "score": 1,
+    "feedback": "Your response lists relevant buzzwords but does not actually compare URL\u2011path versioning to header\u2011based versioning, nor does it state a clear choice or justification. Provide concrete pros/cons (e.g., discoverability, caching, client simplicity) and explain which approach you\u2019d prefer and why."
+   },
+   {
+    "score": 1,
+    "feedback": "The response does not address the core comparison between URL path versioning and header versioning, nor does it choose or justify a preferred approach. It merely lists related buzzwords without providing any analysis or concrete reasoning."
+   }
+  ],
+  "q04-4": [
+   {
+    "score": 8,
+    "feedback": "Your answer clearly outlines the trade\u2011offs of path vs header versioning and gives a sensible recommendation for a public API. It could be stronger by mentioning how each approach impacts backward compatibility and tooling (e.g., API gateways, client libraries). Overall, a solid, concise response."
+   },
+   {
+    "score": 8,
+    "feedback": "Your answer correctly contrasts path and header versioning, highlighting practical implications for routing, logging, caching, and client usability, and you justified choosing path versioning for a public API. To improve, you could discuss backward\u2011compatibility strategies and how versioning impacts API documentation and tooling."
+   },
+   {
+    "score": 8,
+    "feedback": "Your answer correctly compares path vs header versioning, highlighting routing, logging, caching, and usability trade\u2011offs, and you justify choosing path versioning for a public API. To improve, add more detail on how versioning impacts client libraries, backward compatibility, and industry conventions for a stronger justification."
+   }
+  ],
+  "q05-1": [
+   {
+    "score": 5,
+    "feedback": "The answer identifies the core idea of using a unique idempotency key to prevent double charges, which is correct. However, it lacks detail on how the ID is generated, stored, and validated, as well as handling concurrency, proper HTTP status codes, and versioning considerations. Expand on these aspects to demonstrate a complete API design."
+   },
+   {
+    "score": 5,
+    "feedback": "The answer identifies the core idea of using a unique idempotency key to prevent double charges, which is correct. However, it lacks detail on how the ID is generated, stored, and validated, as well as handling concurrency, proper HTTP status codes, and versioning considerations. Expand on these aspects to demonstrate a complete API design."
+   },
+   {
+    "score": 5,
+    "feedback": "The answer captures the core idea of using a unique idempotency key to prevent double charges, which is essential. However, it lacks detail on how to implement idempotency (e.g., storing request state, handling concurrency, appropriate HTTP status codes, and versioning considerations), which are critical for a robust API design."
+   }
+  ],
+  "q05-2": [
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies idempotency keys and a unique constraint to prevent double charging, which is the core requirement. It could be stronger by mentioning specific HTTP status codes, handling in\u2011flight requests, and how versioning would be incorporated into the API design."
+   },
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies idempotency keys and a unique constraint to prevent double charging, which is the core requirement. It could be stronger by mentioning specific HTTP status codes, handling in\u2011flight requests, and how versioning would be incorporated into the API design."
+   },
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies idempotency keys and a unique constraint to prevent double charging, which is the core requirement. It could be stronger by mentioning specific HTTP status codes, handling in\u2011flight requests, and how versioning would be incorporated into the API design."
+   }
+  ],
+  "q05-3": [
+   {
+    "score": 0,
+    "feedback": "The answer provides no solution or insight into handling duplicate payment requests. You need to discuss idempotent design, such as using client-generated request IDs or token-based deduplication, and proper error handling to meet the requirement."
+   },
+   {
+    "score": 0,
+    "feedback": "The answer provides no solution or insight into handling duplicate payment requests, missing key concepts like idempotency keys, request deduplication, or safe retry mechanisms. To meet the requirement, the candidate should describe designing the API with idempotent operations, versioning, and proper error handling to prevent double charges."
+   },
+   {
+    "score": 0,
+    "feedback": "The answer provides no solution or insight into handling duplicate payment requests, missing key concepts like idempotency keys, request deduplication, or safe retry mechanisms. To meet the requirement, the candidate should describe designing the API with idempotent operations, versioning, and proper error handling to prevent double charges."
+   }
+  ],
+  "q05-4": [
+   {
+    "score": 2,
+    "feedback": "The answer misunderstands HTTP guarantees\u2014HTTPS does not provide exactly\u2011once semantics, and simply increasing the timeout won\u2019t prevent double charges. You should discuss idempotency (e.g., idempotency keys or using PUT with a client\u2011generated identifier) and how to handle retries and errors. The response lacks these core design details."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer misunderstands HTTP guarantees\u2014HTTPS does not provide exactly\u2011once semantics, and simply increasing the timeout won\u2019t prevent double charges. You should discuss idempotency (e.g., idempotency keys or using PUT with a client\u2011generated identifier) and how to handle retries and errors. The response lacks these core design elements."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer misunderstands HTTPS guarantees and provides no concrete idempotency strategy (e.g., idempotency keys, using PUT with a client-generated resource ID, or safe retry handling). It also omits versioning and proper error handling considerations, which are essential for the requirement."
+   }
+  ],
+  "q06-1": [
+   {
+    "score": 2,
+    "feedback": "Your answer suggests indexing every column and claims more indexes always improve performance, which is inaccurate. The query benefits from a composite index on Orders(order_date, user_id) (or covering order_date, user_id, total) and leveraging the existing primary keys; indexing Users(country) may also help. Focus on targeted, composite indexes rather than indiscriminate ones."
+   },
+   {
+    "score": 1,
+    "feedback": "Your answer is incorrect; creating an index on every column is not advisable and does not address the query pattern. You should propose a composite index (e.g., on Orders(order_date, user_id) or Orders(order_date, total) and an index on Users(country) to efficiently filter and join for the last\u201130\u2011day aggregation."
+   },
+   {
+    "score": 1,
+    "feedback": "Your answer is fundamentally incorrect: indexing every column and claiming more indexes always improve performance shows a misunderstanding of query patterns and write overhead. You should propose targeted indexes (e.g., a composite index on Orders(order_date, user_id) and an index on Users(country)) and explain how they support the 30\u2011day aggregation query."
+   }
+  ],
+  "q06-2": [
+   {
+    "score": 2,
+    "feedback": "Your answer only suggests an index on order_date, which is insufficient for the described query. You need a composite index (e.g., order_date + user_id) to filter and join efficiently, and an index on Users(country) or Users(user_id) to support the grouping by country. Explain how these indexes reduce scans and improve the aggregation."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer only suggests an index on order_date, which is insufficient for the described query. You need a composite index (e.g., order_date + user_id) to filter recent orders and support the join, and an index on Users.country (or include country in the join index) to speed up grouping. Explain how these indexes reduce scans and improve aggregation."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer only suggests an index on order_date, which is insufficient for the described query. You need a composite index on Orders(order_date, user_id) (or include total) to filter and join efficiently, and consider indexing Users(country) or relying on the PK for the join. The response lacks explanation of how these indexes support the GROUP BY and join operations."
+   }
+  ],
+  "q06-3": [
+   {
+    "score": 6,
+    "feedback": "Your composite index on Orders(order_date, user_id, total) is a good start and covers the filter and join, but you missed recommending an index on Users(country) to speed up the GROUP BY. Also consider a separate index on order_date alone for range scans. Overall the answer is partially correct but incomplete."
+   },
+   {
+    "score": 4,
+    "feedback": "Your answer identifies a useful composite index on Orders, but it includes the total column unnecessarily and omits the crucial index on Users(country) needed for grouping by country. Also, consider indexing order_date alone or with user_id to support the date filter efficiently. Adding a covering index without total and an index on Users(country) would improve the query."
+   },
+   {
+    "score": 4,
+    "feedback": "Your answer identifies a useful composite index on Orders, but it includes the total column unnecessarily and omits the crucial index on Users(country) needed for grouping by country. Also, consider indexing order_date alone or with user_id to support the date filter efficiently. Adding a covering index without total and an index on Users(country) would improve the query."
+   }
+  ],
+  "q06-4": [
+   {
+    "score": 2,
+    "feedback": "The answer is incomplete; it only mentions \"use indexes\" without specifying which columns should be indexed or explaining how they support the query. You need to propose indexes (e.g., on Orders(order_date) and a composite index on Orders(user_id, order_date) or Orders(order_date, user_id) and possibly Users(country)) and justify their impact on query performance."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer is incomplete; it only mentions \"use indexes\" without specifying which columns should be indexed (e.g., order_date, user_id, country) or the type of indexes (composite, covering). Provide concrete index recommendations and rationale to demonstrate understanding of query optimization."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer is incomplete; it only mentions \"use indexes\" without specifying which columns should be indexed or explaining how they support the query. You need to propose indexes (e.g., on Orders(order_date) and a composite index on Orders(user_id, order_date) or Orders(order_date, user_id) and possibly Users(country)) and justify their impact on query performance."
+   }
+  ],
+  "q07-1": [
+   {
+    "score": 9,
+    "feedback": "Your answer correctly explains that a sequential loop adds the durations of each call, while asyncio.gather runs them concurrently on the same thread, reducing total time to roughly the longest call. Mentioning the semaphore shows awareness of limiting concurrency. A brief note on ordering or error handling would make it perfect."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly explains that a sequential loop adds the durations of each call, while asyncio.gather runs them concurrently on the same thread, reducing total time to roughly the longest call. Mentioning the semaphore shows awareness of limiting concurrency. A brief note on ordering or error propagation in gather would make it perfect."
+   },
+   {
+    "score": 9,
+    "feedback": "Your answer correctly explains that a sequential loop adds the durations of each call, while asyncio.gather runs them concurrently on the same thread, reducing total time to roughly the longest call. Mentioning the semaphore shows awareness of limiting concurrency. A brief note on ordering or error propagation in gather would make it perfect."
+   }
+  ],
+  "q07-2": [
+   {
+    "score": 2,
+    "feedback": "Your response only lists relevant keywords without actually explaining the difference between sequential awaits and asyncio.gather. You need to describe how a for-loop with await runs calls one after another (total time \u2248 sum of latencies) versus gather runs them concurrently (total time \u2248 longest single call). Include concrete examples or timing analysis to demonstrate understanding."
+   },
+   {
+    "score": 2,
+    "feedback": "Your response only lists relevant keywords without actually explaining the difference between sequential awaits and asyncio.gather. You need to describe how a for-loop with await runs calls one after another (total time \u2248 sum of latencies) versus gather runs them concurrently (total time \u2248 longest single call). Include concrete examples or timing analysis to demonstrate understanding."
+   },
+   {
+    "score": 2,
+    "feedback": "Your response only lists relevant keywords and does not actually compare sequential awaiting with asyncio.gather. You need to explain that a for-loop with await runs calls one after another (total time \u2248 sum of latencies), whereas gather schedules all coroutines concurrently (total time \u2248 the longest individual latency). Include a brief example or timing illustration."
+   }
+  ],
+  "q07-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer contains a fundamental misconception: asyncio.gather does enable concurrent I/O operations, and total runtime is typically lower than awaiting each call sequentially. Mentioning the GIL as a blocker for async I/O is inaccurate. Focus on explaining overlapping network latency and how gather schedules tasks concurrently."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer contains a fundamental misconception: asyncio.gather does enable concurrent I/O operations, and total runtime is typically lower than sequential awaits. Mentioning the GIL as a blocker for async I/O is incorrect. Focus on explaining overlapping network latency and how gather schedules tasks concurrently."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer contains a fundamental misconception: asyncio.gather does enable concurrent I/O operations, and total runtime is typically lower than awaiting each call sequentially. Mentioning the GIL as a blocker for async I/O is inaccurate. Focus on explaining overlapping network latency and how gather schedules tasks concurrently."
+   }
+  ],
+  "q07-4": [
+   {
+    "score": 5,
+    "feedback": "Your answer captures the core idea that asyncio.gather runs calls concurrently and is faster than awaiting each call sequentially, but it lacks depth. You should explain that total time with a loop is roughly the sum of individual latencies, whereas gather\u2019s time is close to the longest single call, and note that concurrency is cooperative (single thread) and that gather preserves order and propagates exceptions."
+   },
+   {
+    "score": 5,
+    "feedback": "Your answer captures the core idea that asyncio.gather runs calls concurrently and is faster than awaiting each call sequentially, but it lacks depth. You should explain that total time with a loop is roughly the sum of individual latencies, whereas gather\u2019s time is close to the longest single call, and note that concurrency is cooperative (single thread) and that gather preserves order and propagates exceptions."
+   },
+   {
+    "score": 5,
+    "feedback": "Your answer captures the core idea that asyncio.gather runs calls concurrently and is faster than awaiting each call sequentially, but it lacks depth. You should explain that total time with a loop is roughly the sum of individual latencies, whereas gather\u2019s time is close to the longest single call, and note that concurrency is cooperative (single thread) and that gather preserves order and propagates exceptions."
+   }
+  ],
+  "q08-1": [
+   {
+    "score": 0,
+    "feedback": "The response does not address the concurrency question at all; it merely repeats a system instruction and provides no explanation of how the deadlock occurs or how to prevent it. A valid answer should describe lock ordering, try\u2011lock with timeout, or using a consistent ordering to avoid circular wait."
+   },
+   {
+    "score": 1,
+    "feedback": "The response does not address the concurrency question at all; it provides no explanation of how the deadlock occurs or any prevention strategy. A valid answer should describe lock ordering or try\u2011lock with timeout, and explain why that avoids circular wait."
+   },
+   {
+    "score": 0,
+    "feedback": "The response does not address the concurrency question at all; it merely repeats a system instruction and provides no explanation of how the deadlock occurs or how to prevent it. A valid answer should describe lock ordering, try\u2011lock with timeout, or using a consistent ordering to avoid circular wait."
+   }
+  ],
+  "q08-2": [
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies the circular wait causing deadlock and proposes a solid prevention strategy by enforcing a global lock order (e.g., lower account ID first). Mentioning try\u2011lock with timeout adds a practical fallback, though a brief note on handling retries or using higher\u2011level concurrency primitives would strengthen it further."
+   },
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies the circular wait cause of deadlock and proposes a solid prevention strategy by enforcing a global lock ordering (e.g., lower account ID first). Mentioning try\u2011lock with timeout adds a practical fallback, though a brief note on handling retries or using higher\u2011level concurrency primitives would strengthen it further."
+   },
+   {
+    "score": 8,
+    "feedback": "The answer correctly identifies the circular wait causing deadlock and proposes a solid prevention strategy by enforcing a global lock order (e.g., lower account ID first). Mentioning try\u2011lock with timeout adds a practical fallback, though a brief note on handling retries or using higher\u2011level concurrency primitives would strengthen it further."
+   }
+  ],
+  "q08-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer misunderstands the deadlock scenario; using two locks can still deadlock if each thread acquires them in opposite order. You needed to explain how circular waiting occurs and propose a concrete prevention (e.g., consistent lock ordering, tryLock with timeout, or a single global lock). The response lacks the required depth and correctness."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer misunderstands the deadlock scenario; using two locks can still deadlock if each thread acquires them in opposite order. You need to explain the circular wait and propose fixes such as consistent lock ordering, tryLock with timeout, or a single global lock. The response lacks these essential details."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer is fundamentally incorrect: using two locks can still deadlock if acquired in opposite order. It fails to explain the deadlock scenario or proper prevention techniques such as consistent lock ordering or tryLock with timeout. Provide a correct explanation and concrete mitigation strategies."
+   }
+  ],
+  "q08-4": [
+   {
+    "score": 3,
+    "feedback": "The answer correctly identifies that a deadlock occurs when threads wait on each other, but it stops short of explaining the specific cause (circular wait due to inconsistent lock ordering) and does not describe robust prevention techniques such as acquiring locks in a global order or using tryLock with timeout and retry. Expand on these details to demonstrate deeper concurrency knowledge."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer correctly identifies that a deadlock occurs when threads wait on each other, but it stops short of explaining why the specific lock ordering causes the deadlock. You also only suggest a timeout, without discussing more robust fixes like acquiring locks in a consistent order or using tryLock with retry logic. Expand on the lock ordering strategy and proper deadlock avoidance techniques."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer correctly identifies that a deadlock occurs when threads wait on each other, but it stops short of explaining the specific lock ordering issue in the transfer scenario. You should mention strategies like acquiring locks in a consistent global order or using tryLock with back\u2011off, which are more reliable than just a timeout."
+   }
+  ],
+  "q09-1": [
+   {
+    "score": 2,
+    "feedback": "The answer is overly generic and does not address how to isolate the HTTP call (e.g., using mocks, stubs, or dependency injection) or why isolation improves test reliability. Provide concrete techniques and explain the benefits of decoupling external services in unit tests."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer is overly generic and does not address how to isolate the HTTP call (e.g., using mocks, stubs, or dependency injection) or why isolation improves test reliability. Provide concrete techniques and rationale to meet the requirement."
+   },
+   {
+    "score": 2,
+    "feedback": "The answer is overly generic and does not address how to isolate the HTTP call (e.g., using mocks, stubs, or dependency injection) or why isolation improves test reliability. Provide concrete techniques and explain the benefits of decoupling external services in unit tests."
+   }
+  ],
+  "q09-2": [
+   {
+    "score": 4,
+    "feedback": "Your answer identifies mocking as the way to isolate the HTTP call, which is a key step. However, it lacks explanation of why mocking helps (e.g., speed, determinism, no external dependency) and does not mention how to inject the mock or alternative strategies like test doubles or fakes for integration testing."
+   },
+   {
+    "score": 4,
+    "feedback": "Your answer identifies mocking as the way to isolate the HTTP call, which is a key step. However, you didn't explain why mocking helps (e.g., speed, determinism, no external dependency) or mention techniques like dependency injection to inject the mock. Expanding on these points would demonstrate a stronger grasp of clean, testable code."
+   },
+   {
+    "score": 4,
+    "feedback": "Your answer identifies mocking as the way to isolate the HTTP call, which is a key step. However, you didn't explain why mocking helps (e.g., speed, determinism, no external dependency) or mention techniques like dependency injection or using a test double. Expanding on these points would demonstrate a stronger grasp of clean, testable code."
+   }
+  ],
+  "q09-3": [
+   {
+    "score": 9,
+    "feedback": "The answer correctly identifies dependency injection and using a fake/mock to isolate the HTTP call, explaining deterministic tests and failure coverage. It could be stronger by mentioning verification of request parameters or using a mocking framework for more thorough unit testing."
+   },
+   {
+    "score": 9,
+    "feedback": "The answer correctly identifies dependency injection and using a fake/mock HTTP client to isolate external calls, explaining deterministic testing and failure path coverage. It could be stronger by mentioning specific mocking techniques or how to structure integration tests separately, but overall meets the requirement."
+   },
+   {
+    "score": 9,
+    "feedback": "The answer correctly identifies dependency injection and using a fake/mock HTTP client to isolate external calls, explaining deterministic tests and failure coverage. It could be stronger by mentioning mock frameworks or separating unit from integration tests, but overall meets the requirement."
+   }
+  ],
+  "q09-4": [
+   {
+    "score": 1,
+    "feedback": "The answer suggests calling the real API and using sleep, which defeats the purpose of unit testing by introducing flakiness and external dependencies. A proper solution would mock or stub the HTTP client (e.g., via dependency injection) to isolate the call, making tests fast, deterministic, and focused on the method's logic."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer suggests calling the real API and using sleep, which defeats the purpose of unit testing by introducing flakiness, latency, and external dependencies. A proper approach is to mock or stub the HTTP client (e.g., via dependency injection) so the test runs quickly and deterministically, isolating the method's logic. Explain that isolation improves test reliability and speed."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer suggests calling the real API and using sleep, which defeats the purpose of unit testing. Effective isolation requires mocking or stubbing the HTTP client so tests run fast, deterministically, and without external dependencies. Explain using mocks/fakes and why they improve reliability and speed."
+   }
+  ],
+  "q10-1": [
+   {
+    "score": 3,
+    "feedback": "The answer correctly identifies the basic mechanics of cache\u2011aside and write\u2011through, but it omits any discussion of their trade\u2011offs or appropriate use cases. You should explain factors such as read\u2011heavy vs. write\u2011heavy workloads, consistency guarantees, latency impact, and cache invalidation complexity to show when each strategy is preferable."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer correctly identifies the basic mechanics of cache-aside and write-through, but it lacks depth on trade\u2011offs (e.g., consistency, latency, cache invalidation) and concrete scenarios for choosing each. Expand on pros/cons and when each pattern is appropriate to demonstrate stronger system\u2011design understanding."
+   },
+   {
+    "score": 3,
+    "feedback": "Your answer correctly identifies the basic mechanics of cache-aside and write-through, but it lacks depth on the trade\u2011offs (e.g., consistency, latency, write amplification) and the scenarios where each is preferable. To meet the bar, discuss when read\u2011heavy vs. write\u2011heavy workloads, cache miss penalties, and data freshness requirements, and explain the pros and cons of each approach."
+   }
+  ],
+  "q10-2": [
+   {
+    "score": 7,
+    "feedback": "Your answer correctly outlines the core mechanics and primary trade\u2011offs of cache\u2011aside and write\u2011through, and gives reasonable usage scenarios. However, it lacks depth on consistency guarantees, latency impacts, and specific cases (e.g., high\u2011write workloads or eviction policies) that would demonstrate a fuller design understanding."
+   },
+   {
+    "score": 7,
+    "feedback": "Your answer correctly outlines the core mechanics and primary trade\u2011offs of cache\u2011aside and write\u2011through, and you identified typical use\u2011cases. However, it lacks depth on consistency guarantees, write latency impact, and scenarios like write\u2011heavy workloads or cache invalidation strategies that would demonstrate a fuller design perspective."
+   },
+   {
+    "score": 7,
+    "feedback": "Your answer correctly outlines the core mechanics and primary trade\u2011offs of cache\u2011aside and write\u2011through, and gives reasonable usage scenarios. However, it lacks depth on consistency guarantees, latency impacts, and specific cases (e.g., high\u2011write workloads or eviction policies) that would demonstrate a fuller design understanding."
+   }
+  ],
+  "q10-3": [
+   {
+    "score": 2,
+    "feedback": "Your answer contains several factual errors: write-through writes to both cache and database synchronously, while cache-aside loads data on demand and updates the cache after a DB read. You also missed discussing trade\u2011offs such as consistency, latency, and write amplification, which are crucial for choosing between the two strategies."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer contains several factual errors about both caching patterns; write-through writes to both cache and DB synchronously, while cache-aside loads on demand and updates the cache on reads. You also didn't discuss trade\u2011offs or scenarios for choosing each approach. Review the correct definitions and explain latency, consistency, and write\u2011load considerations."
+   },
+   {
+    "score": 2,
+    "feedback": "Your answer contains several factual errors: write-through writes to both cache and database synchronously, while cache-aside loads data on demand and updates the cache after a DB read. You also missed discussing trade\u2011offs such as consistency, latency, and write amplification, which are crucial for choosing between the two strategies."
+   }
+  ],
+  "q10-4": [
+   {
+    "score": 1,
+    "feedback": "The response lists generic caching buzzwords but does not address the core question of comparing cache-aside and write-through strategies or their trade\u2011offs. It lacks any explanation of when each pattern is appropriate, missing the required depth for a system\u2011design interview."
+   },
+   {
+    "score": 1,
+    "feedback": "The response lists generic caching concepts but does not address the core comparison between cache-aside and write-through strategies, nor their trade\u2011offs or appropriate use cases. You need to explain how each pattern works, their consistency and latency implications, and scenarios where one is preferred over the other. Provide concrete examples and reasoning to demonstrate design understanding."
+   },
+   {
+    "score": 1,
+    "feedback": "Your response lists generic caching concepts but does not address the core comparison between cache-aside and write-through strategies, nor their trade\u2011offs or appropriate use cases. You need to explain how each pattern works, their impact on consistency, latency, and write load, and give concrete scenarios for choosing one over the other. Focus on directly answering the prompt with clear, structured analysis."
+   }
+  ]
+ }
+}

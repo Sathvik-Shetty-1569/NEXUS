@@ -15,13 +15,14 @@ a request.
 import ipaddress
 import socket
 from dataclasses import dataclass
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 import trafilatura
 
 MAX_CONTENT_BYTES = 3_000_000  # 3MB cap, job postings are never this big
 FETCH_TIMEOUT_SECONDS = 10
+MAX_REDIRECTS = 5
 USER_AGENT = (
     "Mozilla/5.0 (compatible; AnteroomInterviewBot/1.0; "
     "+https://nexus-dsgg.onrender.com) fetching a user-provided job posting URL"
@@ -77,43 +78,55 @@ def fetch_job_posting(url: str) -> JobFetchResult:
     page, timeout, etc.) so the caller can ask the candidate to paste the
     text manually instead.
     """
-    validation_error = _validate_url(url)
-    if validation_error:
-        return JobFetchResult(success=False, message=validation_error)
-
     try:
         with httpx.Client(
             timeout=FETCH_TIMEOUT_SECONDS,
-            follow_redirects=True,
-            max_redirects=5,
+            follow_redirects=False,
             headers={"User-Agent": USER_AGENT},
         ) as client:
-            resp = client.get(url)
+            # Redirects are followed by hand so that every address is checked
+            # BEFORE the server sends a request to it.
+            for _ in range(MAX_REDIRECTS + 1):
+                validation_error = _validate_url(url)
+                if validation_error:
+                    return JobFetchResult(success=False, message=validation_error)
+
+                with client.stream("GET", url) as stream:
+                    if stream.is_redirect:
+                        url = urljoin(url, stream.headers.get("location", ""))
+                        continue
+
+                    body = bytearray()
+                    for chunk in stream.iter_bytes():
+                        body.extend(chunk)
+                        if len(body) > MAX_CONTENT_BYTES:
+                            return JobFetchResult(success=False, message="That page is too large to process.")
+                    status_code = stream.status_code
+                    encoding = stream.charset_encoding or "utf-8"
+                    break
+            else:
+                return JobFetchResult(success=False, message="That URL redirected too many times.")
     except httpx.TimeoutException:
         return JobFetchResult(success=False, message="The page took too long to respond.")
-    except httpx.HTTPError as e:
+    except (httpx.HTTPError, httpx.InvalidURL) as e:
         return JobFetchResult(success=False, message=f"Couldn't reach that URL ({e.__class__.__name__}).")
 
-    # A redirect could have landed somewhere new -- re-validate the final
-    # host so a redirect chain can't be used to sidestep the SSRF check.
-    final_error = _validate_url(str(resp.url))
-    if final_error:
-        return JobFetchResult(success=False, message="That URL redirected somewhere that can't be fetched.")
+    try:
+        page = body.decode(encoding, errors="replace")
+    except LookupError:
+        page = body.decode("utf-8", errors="replace")
 
-    if resp.status_code == 403 or resp.status_code == 999:
+    if status_code == 403 or status_code == 999:
         return JobFetchResult(
             success=False,
             message="That site blocked automated fetching (common on LinkedIn/Indeed). "
             "Copy the job description text and paste it in directly instead.",
         )
-    if resp.status_code != 200:
-        return JobFetchResult(success=False, message=f"That URL returned an error (HTTP {resp.status_code}).")
-
-    if len(resp.content) > MAX_CONTENT_BYTES:
-        return JobFetchResult(success=False, message="That page is too large to process.")
+    if status_code != 200:
+        return JobFetchResult(success=False, message=f"That URL returned an error (HTTP {status_code}).")
 
     extracted = trafilatura.extract(
-        resp.text,
+        page,
         include_comments=False,
         include_tables=False,
         favor_recall=True,

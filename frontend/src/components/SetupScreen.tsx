@@ -46,6 +46,11 @@ function PencilIcon() {
 export default function SetupScreen({ onStarted }: SetupScreenProps) {
   const [options, setOptions] = useState<InterviewOptions | null>(null);
   const [role, setRole] = useState("");
+  const [customRole, setCustomRole] = useState("");
+  // Typed in when the "Other" preset is picked -- sent to the backend
+  // instead of the literal "Other" (see effectiveRole below). role stays
+  // the raw dropdown value so the select's checked option is unaffected.
+  const effectiveRole = role === "Other" ? customRole : role;
 
   const [targetMode, setTargetMode] = useState<TargetMode>("company");
   const [company, setCompany] = useState("");
@@ -105,8 +110,10 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
   const effectiveCompany = targetMode === "company" ? company : postingCompany;
 
   async function handleStart() {
-    if (!role.trim() || !effectiveCompany.trim()) {
-      setStatus("Pick a role and a company to continue.");
+    if (!effectiveRole.trim() || !effectiveCompany.trim()) {
+      setStatus(
+        role === "Other" ? "Type the role you're targeting to continue." : "Pick a role and a company to continue."
+      );
       setIsError(true);
       return;
     }
@@ -114,9 +121,9 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
     setIsError(false);
     setStatus("Scanning the role against your target company's bar…");
     try {
-      const res = await api.startInterview(role.trim(), effectiveCompany.trim(), jobDescription.trim(), difficulty);
+      const res = await api.startInterview(effectiveRole.trim(), effectiveCompany.trim(), jobDescription.trim(), difficulty);
       setStatus("");
-      onStarted(res, role.trim(), effectiveCompany.trim(), difficulty);
+      onStarted(res, effectiveRole.trim(), effectiveCompany.trim(), difficulty);
     } catch (err) {
       setStatus("Could not start interview — " + (err instanceof Error ? err.message : "unknown error"));
       setIsError(true);
@@ -167,9 +174,21 @@ export default function SetupScreen({ onStarted }: SetupScreenProps) {
                 onChange={(e) => setRole(e.target.value)}
               />
             )}
+
+            {role === "Other" && (
+              <input
+                type="text"
+                id="customRole"
+                style={{ marginTop: 10 }}
+                placeholder="Type the role you're targeting, e.g. Solutions Architect"
+                value={customRole}
+                onChange={(e) => setCustomRole(e.target.value)}
+                autoFocus
+              />
+            )}
           </div>
 
-          {role.trim() && (
+          {effectiveRole.trim() && (
             <>
               <div className="office-field">
                 <label>2. How do you want to set the target?</label>

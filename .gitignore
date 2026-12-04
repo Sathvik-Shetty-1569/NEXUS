@@ -19,3 +19,9 @@ nexus/
 .vscode/
 .idea/
 .DS_Store
+CLAUDE.md
+.claude
+
+trace.log
+app_backup/
+app_broken/

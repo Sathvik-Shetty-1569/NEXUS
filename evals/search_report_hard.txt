@@ -1,0 +1,69 @@
+ANTEROOM SEARCH TEST
+128 questions over 98 labelled notes, 161 notes in the collection.
+Notes and questions were written by an AI and not checked by a human; labels may contain mistakes.
+Cutoff tuned on the tuning half only: -7.67. The TEST half below is the one to quote.
+
+TEST half (quote this): 50 answerable + 14 no-note questions
+
+Version                         Hit@3 (note in top 3)                      MRR
+  A  dense only                 30/50 = 60%  (95% range 46-72%)                  0.47
+  B  BM25 only                  6/50 = 12%  (95% range 6-24%)                    0.11
+  C  dense + BM25 + RRF         24/50 = 48%  (95% range 35-61%)                  0.39
+  D  C + reranker               25/50 = 50%  (95% range 37-63%)                  0.39
+  E  D + app cutoff -9.0        10/50 = 20%  (95% range 11-33%)
+
+Reranker effect on the same questions: fixed 4, broke 3
+
+When the right answer is 'no note' (should return nothing):
+  A-D always return notes, so 0 correct.
+  E, cutoff -9.0 (the app's)   : 9/14 = 64%  (95% range 39-84%)
+  E, cutoff -7.67 (best on tuning set): 9/14 = 64%  (95% range 39-84%)   Hit@3 7/50 = 14%  (95% range 7-26%)
+
+--------------------------------------------------------------------------------
+
+TUNING half (cutoff was chosen here, do not quote): 50 answerable + 14 no-note questions
+
+Version                         Hit@3 (note in top 3)                      MRR
+  A  dense only                 31/50 = 62%  (95% range 48-74%)                  0.54
+  B  BM25 only                  7/50 = 14%  (95% range 7-26%)                    0.12
+  C  dense + BM25 + RRF         30/50 = 60%  (95% range 46-72%)                  0.42
+  D  C + reranker               26/50 = 52%  (95% range 39-65%)                  0.45
+  E  D + app cutoff -9.0        12/50 = 24%  (95% range 14-37%)
+
+Reranker effect on the same questions: fixed 7, broke 11
+
+When the right answer is 'no note' (should return nothing):
+  A-D always return notes, so 0 correct.
+  E, cutoff -9.0 (the app's)   : 12/14 = 86%  (95% range 60-96%)
+  E, cutoff -7.67 (best on tuning set): 13/14 = 93%  (95% range 69-99%)   Hit@3 10/50 = 20%  (95% range 11-33%)
+
+--------------------------------------------------------------------------------
+
+Speed (average over 128 searches): fusion 0.5 ms, reranker 208.8 ms
+
+Questions where D (full search) missed the right note:
+  h001 'a clinic tool must never overlook an ill patient, which score matters'  right: ['ml-002']  got: ['ml-018', 'dsa-003', 'sysdes-018']
+  h002 "a customer's uploaded pdf had hidden white text and our assistant started revealing internal notes"  right: ['sec-007']  got: ['sec-004', 'sysdes-014', 'sysdes-018']
+  h004 'adding entries to our in-memory lookup is usually instant but once in a blue moon one addition freezes noticeably'  right: ['dsa-016']  got: ['py-001', 'os-002', 'dsa-003']
+  h006 'after running for days the service starts refusing customers while cpu sits idle and logs complain about open handles'  right: ['os-008']  got: ['dev-007', 'sysdes-012', 'sysdes-014']
+  h007 'alerts never fired during the outage because every reply looked successful to the dashboard'  right: ['api-003']  got: ['sysdes-018', 'api-012', 'sysdes-014']
+  h010 'are these two people in same social circle, merging circles quickly'  right: ['dsa-019']  got: ['dev-001', 'dsa-011', 'dsa-001']
+  h012 'at the top of every hour our backend gets flooded for a few seconds right after the front page widget data lapses'  right: ['sysdes-009']  got: ['sysdes-012', 'sysdes-015', 'sql-017']
+  h017 "can an app check if its stored copy is outdated and avoid receiving the payload when it isn't"  right: ['api-011']  got: ['dev-005', 'sysdes-015', 'sql-017']
+  h024 'does slicing into smaller passages raise the cost of the precise second-stage ranker'  right: ['ml-011', 'ml-014']  got: ['sql-007', 'dsa-016', 'sql-002']
+  h026 'every visitor in our logs shares one origin address because a gateway shields the app, so throttling by caller fails'  right: ['os-010']  got: ['os-007', 'api-009', 'ml-012']
+  h028 'how can I peek at what strategy the engine chose for my statement'  right: ['sql-010']  got: ['behav-005', 'behav-001', 'behav-004']
+  h030 'how long may pictures be kept near visitors and how does a browser confirm they are unchanged'  right: ['sysdes-007', 'api-011']  got: ['sysdes-015', 'os-006', 'con-011']
+  h031 'how much effort on tiny verifications vs full journey runs'  right: ['test-001']  got: ['sysdes-014', 'dsa-006', 'con-005']
+  h033 'in non-blocking code cap fetches in flight to ten'  right: ['con-007', 'con-005']  got: ['sql-011', 'sec-004', 'con-006']
+  h034 'interviewer asks about a mishap I caused at my last team, how do I tell it'  right: ['behav-003']  got: ['behav-002', 'behav-009', 'behav-011']
+  h038 'mobile app re-downloads a huge unchanged catalog on every launch and burns user data'  right: ['api-011']  got: ['dev-006', 'sysdes-015', 'sysdes-003']
+  h040 "my framework loads each row's related records separately, and how would I prove it from the engine's strategy report"  right: ['sql-011', 'sql-010']  got: ['behav-005', 'sql-002', 'con-011']
+  h041 'my shipped bundle is 2gb mostly compilers, how to slim it'  right: ['dev-002']  got: ['py-009', 'dev-007', 'os-002']
+  h043 'numbers turn into nan after my first few optimizer iterations'  right: ['ml-022']  got: ['sql-007', 'dev-007', 'test-011']
+  h044 'our automated grader gives nine out of ten to everything including nonsense'  right: ['ml-018']  got: ['ml-010', 'ml-008', 'ml-015']
+  h045 "padlock in the address bar, so does that mean the web app can't be hacked"  right: ['os-005']  got: ['sql-013', 'os-007', 'sysdes-017']
+  h047 'pasted a whole contract and the assistant said the input exceeded its limit'  right: ['ml-009']  got: ['sec-007', 'api-008', 'sysdes-016']
+  h048 'payment provider notified us twice and we dispatched two parcels for one order'  right: ['api-012']  got: ['api-002', 'sql-011', 'sql-013']
+  h049 'pictures take ages to appear for shoppers overseas'  right: ['sysdes-007']  got: ['con-003', 'behav-002', 'os-008']
+  h050 'placing eight pieces on a chessboard so none attack each other'  right: ['dsa-018']  got: ['sql-006', 'con-002', 'dsa-016']

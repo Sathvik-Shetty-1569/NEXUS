@@ -1,0 +1,49 @@
+ANTEROOM SEARCH TEST
+150 questions over 120 labelled notes, 161 notes in the collection.
+Notes and questions were written by an AI and not checked by a human; labels may contain mistakes.
+Cutoff tuned on the tuning half only: -7.70. The TEST half below is the one to quote.
+
+TEST half (quote this): 60 answerable + 14 no-note questions
+
+Version                         Hit@3 (note in top 3)                      MRR
+  A  dense only                 58/60 = 97%  (95% range 89-99%)                  0.93
+  B  BM25 only                  47/60 = 78%  (95% range 66-87%)                  0.78
+  C  dense + BM25 + RRF         59/60 = 98%  (95% range 91-100%)                 0.93
+  D  C + reranker               60/60 = 100%  (95% range 94-100%)                0.97
+  E  D + app cutoff -9.0        59/60 = 98%  (95% range 91-100%)
+
+Reranker effect on the same questions: fixed 1, broke 0
+
+When the right answer is 'no note' (should return nothing):
+  A-D always return notes, so 0 correct.
+  E, cutoff -9.0 (the app's)   : 10/14 = 71%  (95% range 45-88%)
+  E, cutoff -7.70 (best on tuning set): 11/14 = 79%  (95% range 52-92%)   Hit@3 57/60 = 95%  (95% range 86-98%)
+
+--------------------------------------------------------------------------------
+
+TUNING half (cutoff was chosen here, do not quote): 60 answerable + 16 no-note questions
+
+Version                         Hit@3 (note in top 3)                      MRR
+  A  dense only                 56/60 = 93%  (95% range 84-97%)                  0.88
+  B  BM25 only                  44/60 = 73%  (95% range 61-83%)                  0.67
+  C  dense + BM25 + RRF         54/60 = 90%  (95% range 80-95%)                  0.83
+  D  C + reranker               55/60 = 92%  (95% range 82-96%)                  0.90
+  E  D + app cutoff -9.0        55/60 = 92%  (95% range 82-96%)
+
+Reranker effect on the same questions: fixed 3, broke 2
+
+When the right answer is 'no note' (should return nothing):
+  A-D always return notes, so 0 correct.
+  E, cutoff -9.0 (the app's)   : 12/16 = 75%  (95% range 51-90%)
+  E, cutoff -7.70 (best on tuning set): 13/16 = 81%  (95% range 57-93%)   Hit@3 52/60 = 87%  (95% range 76-93%)
+
+--------------------------------------------------------------------------------
+
+Speed (average over 150 searches): fusion 0.7 ms, reranker 298.7 ms
+
+Questions where D (full search) missed the right note:
+  s011 'best structure for tallying how often each item appears'  right: ['dsa-003']  got: ['ml-013', 'sql-005', 'dsa-007']
+  s038 'how big should the pieces of text be when splitting documents for retrieval'  right: ['ml-011']  got: ['ml-009', 'ml-012', 'ml-004']
+  s070 'reads from a follower sometimes return stale rows, why'  right: ['sql-017']  got: ['sql-009', 'sysdes-015', 'api-004']
+  s089 'the chatbot confidently invented a fact, how do I cut down on that'  right: ['ml-004', 'ml-016']  got: ['behav-009', 'behav-003', 'ml-002']
+  s120 'write the failing check before the implementation, then tidy up'  right: ['test-007']  got: ['test-011', 'dev-005', 'dsa-005']

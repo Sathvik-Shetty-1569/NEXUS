@@ -28,16 +28,11 @@ class RequirementsOutput(BaseModel):
 class QuestionOutput(BaseModel):
     question: str = Field(..., description="The interview question to ask the candidate")
     topic_tag: str = Field(..., description="Specific sub-topic this question tests, e.g. 'hashmaps', 'CAP theorem'")
-    requirement_tag: str = Field(
-        ..., description="Which single item from must_have_skills/nice_to_have_skills/focus_areas "
-        "this question is testing (copy it verbatim)"
-    )
 
 
 class JudgeOutput(BaseModel):
     score: int = Field(..., ge=0, le=10, description="Score out of 10 for the candidate's answer")
     feedback: str = Field(..., description="2-3 sentences of specific, actionable feedback")
-    is_weak: bool = Field(..., description="True if score <= 5, indicating a weak area")
 
 
 class CompletenessOutput(BaseModel):

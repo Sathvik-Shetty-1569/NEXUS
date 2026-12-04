@@ -3,10 +3,10 @@ from pydantic import BaseModel, Field
 
 
 class StartInterviewRequest(BaseModel):
-    role: str = Field(..., description="e.g. 'AI / LLM Engineer' -- see /interview_options for the dropdown list")
-    company: str = Field(..., description="e.g. 'Google', 'Startup (Seed/Series A)' -- see /interview_options")
+    role: str = Field(..., max_length=100, description="e.g. 'AI / LLM Engineer' -- see /interview_options for the dropdown list")
+    company: str = Field(..., max_length=100, description="e.g. 'Google', 'Startup (Seed/Series A)' -- see /interview_options")
     job_description: str = Field(
-        default="", description="Optional pasted JD -- overrides company/role defaults when present"
+        default="", max_length=12000, description="Optional pasted JD -- overrides company/role defaults when present"
     )
     difficulty: Literal["easy", "medium", "hard"] = "medium"
 
@@ -25,16 +25,14 @@ class StartInterviewResponse(BaseModel):
 
 
 class SubmitAnswerRequest(BaseModel):
-    thread_id: str
-    answer: str
+    thread_id: str = Field(..., max_length=64)
+    answer: str = Field(..., max_length=5000)
 
 
 class SubmitAnswerResponse(BaseModel):
     is_complete: bool
     question_number: int | None = None
     question: str | None = None
-    last_score: int | None = None
-    last_feedback: str | None = None
     audio_base64: str | None = None
     visemes: list[VisemeEvent] = []
 
@@ -57,7 +55,7 @@ class InterviewSummary(BaseModel):
 
 
 class ExtractJobUrlRequest(BaseModel):
-    url: str
+    url: str = Field(..., max_length=2000)
 
 
 class ExtractJobUrlResponse(BaseModel):

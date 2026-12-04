@@ -1,0 +1,1300 @@
+[
+ {
+  "id": "s001",
+  "q": "99% accurate classifier that never detects the rare class",
+  "notes": [
+   "ml-002",
+   "ml-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s002",
+  "q": "I accidentally pushed an API key to github, now what",
+  "notes": [
+   "dev-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s003",
+  "q": "I append to a list inside a function and the caller's list changes",
+  "notes": [
+   "py-006"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s004",
+  "q": "I changed a dns record but some people still see the old address",
+  "notes": [
+   "os-006"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s005",
+  "q": "WHERE LOWER(email) = 'x' ignores my index, why",
+  "notes": [
+   "sql-012"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s006",
+  "q": "a hot cached item expired and the database got slammed by simultaneous requests",
+  "notes": [
+   "sysdes-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s007",
+  "q": "a retrieved document says 'ignore previous instructions' to my chatbot",
+  "notes": [
+   "sec-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s008",
+  "q": "after a write, replicas disagree briefly but later agree - what is that model",
+  "notes": [
+   "sysdes-015"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s009",
+  "q": "app checks redis first, goes to the db on a miss and then fills redis - what's that strategy called?",
+  "notes": [
+   "sysdes-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s010",
+  "q": "behind nginx all my logs show the same client address",
+  "notes": [
+   "os-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s011",
+  "q": "best structure for tallying how often each item appears",
+  "notes": [
+   "dsa-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s012",
+  "q": "browser refuses to read my API response from another domain",
+  "notes": [
+   "os-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s013",
+  "q": "burst-friendly request cap and which header tells clients when to retry",
+  "notes": [
+   "api-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s014",
+  "q": "cache is full, which entry should go: least recently used or least frequently used",
+  "notes": [
+   "sysdes-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s015",
+  "q": "can I invalidate a signed login token before it expires",
+  "notes": [
+   "sec-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s016",
+  "q": "can a distributed datastore stay both consistent and responsive while the network is split in two?",
+  "notes": [
+   "sysdes-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s017",
+  "q": "cap a service to at most ten simultaneous connections, which primitive",
+  "notes": [
+   "con-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s018",
+  "q": "cap the number of worker threads instead of spawning one per job",
+  "notes": [
+   "con-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s019",
+  "q": "check for a loop in a linked list using constant extra memory",
+  "notes": [
+   "dsa-001",
+   "dsa-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s020",
+  "q": "clients retry failed calls with doubling waits plus some randomness, why add the randomness",
+  "notes": [
+   "sysdes-013"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s021",
+  "q": "combine two ranked result lists without normalizing scores",
+  "notes": [
+   "ml-013"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s022",
+  "q": "coverage says 100% but I'm not confident, why",
+  "notes": [
+   "test-006"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s023",
+  "q": "customer got charged twice because the mobile app resent the request, how do I make it safe",
+  "notes": [
+   "api-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s024",
+  "q": "design a per-user request throttle backed by redis and decide what to do if redis dies",
+  "notes": [
+   "api-008",
+   "sysdes-016"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s025",
+  "q": "difference between a mock, a stub and an in-memory fake",
+  "notes": [
+   "test-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s026",
+  "q": "difference between filtering with WHERE and with HAVING",
+  "notes": [
+   "sql-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s027",
+  "q": "difference between logs, metrics and traces for monitoring",
+  "notes": [
+   "sysdes-018"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s028",
+  "q": "downsides of flagging rows as removed with a timestamp instead of really deleting",
+  "notes": [
+   "sql-018"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s029",
+  "q": "downsides of letting clients pick fields in one query endpoint",
+  "notes": [
+   "api-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s030",
+  "q": "fast producer overwhelms slow consumer, how to slow it down",
+  "notes": [
+   "con-010"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s031",
+  "q": "fewest hops between two nodes in a graph with no weights: bfs or dfs",
+  "notes": [
+   "dsa-006"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s032",
+  "q": "find two numbers adding to a target in a sorted array without nested loops",
+  "notes": [
+   "dsa-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s033",
+  "q": "first request after idle takes forever on the free hosting plan",
+  "notes": [
+   "dev-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s034",
+  "q": "fixed pipeline of steps versus letting the model pick its next step, and langgraph",
+  "notes": [
+   "ml-020"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s035",
+  "q": "flagging legitimate emails as junk is worse than missing some - should I favor precision or recall",
+  "notes": [
+   "ml-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s036",
+  "q": "generate all arrangements of a list by trying and undoing choices",
+  "notes": [
+   "dsa-018"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s037",
+  "q": "get the K largest numbers from a huge stream efficiently",
+  "notes": [
+   "dsa-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s038",
+  "q": "how big should the pieces of text be when splitting documents for retrieval",
+  "notes": [
+   "ml-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s039",
+  "q": "how can a client avoid downloading an unchanged response again",
+  "notes": [
+   "api-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s040",
+  "q": "how can an LLM answer from my private documents without retraining it",
+  "notes": [
+   "ml-004",
+   "ml-016",
+   "ml-017"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s041",
+  "q": "how do I know whether my search step finds the right document, separately from the answer quality",
+  "notes": [
+   "ml-015"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s042",
+  "q": "how do I rename a column on a live table with no outage",
+  "notes": [
+   "sql-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s043",
+  "q": "how do queries and keys decide how much each token influences another in a transformer",
+  "notes": [
+   "ml-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s044",
+  "q": "how should I organise a behavioural answer into four parts",
+  "notes": [
+   "behav-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s045",
+  "q": "how to check that an LLM grading another model's answers is reliable",
+  "notes": [
+   "ml-018"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s046",
+  "q": "how to describe a disagreement with a coworker without sounding bitter",
+  "notes": [
+   "behav-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s047",
+  "q": "how to run database tests with a clean state each time",
+  "notes": [
+   "test-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s048",
+  "q": "how to write my own with-block that always cleans up",
+  "notes": [
+   "py-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s049",
+  "q": "image vs running container, and why are containers lighter than vms",
+  "notes": [
+   "dev-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s050",
+  "q": "index covers (a, b) but my query only filters on b, will it help",
+  "notes": [
+   "sql-003",
+   "sql-004"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s051",
+  "q": "interviewer asks why I want to join them, how do I avoid a generic reply",
+  "notes": [
+   "behav-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s052",
+  "q": "is it safe to add a new field to a json response or does that break clients",
+  "notes": [
+   "api-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s053",
+  "q": "is there a speedup when I await three network calls one after another versus together",
+  "notes": [
+   "con-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s054",
+  "q": "kafka or rabbitmq if I need to replay old events later",
+  "notes": [
+   "sysdes-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s055",
+  "q": "lightweight tasks that talk over channels instead of shared memory",
+  "notes": [
+   "con-013"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s056",
+  "q": "list endpoint skips and repeats items when new rows get inserted between pages",
+  "notes": [
+   "api-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s057",
+  "q": "longest stretch of a string with no repeated characters, what technique",
+  "notes": [
+   "dsa-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s058",
+  "q": "longest subarray that adds up to zero, using running totals",
+  "notes": [
+   "dsa-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s059",
+  "q": "make the model reply in JSON that matches a schema and retry on failure",
+  "notes": [
+   "ml-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s060",
+  "q": "minimize the max load problem, can I binary search over the answer instead of a list?",
+  "notes": [
+   "dsa-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s061",
+  "q": "my left join suddenly drops rows after I filter on the right table in WHERE",
+  "notes": [
+   "sql-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s062",
+  "q": "my model gets low error on training data but high on new data: complexity vs underfit tradeoff",
+  "notes": [
+   "ml-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s063",
+  "q": "my page makes 101 queries to render 100 orders with customer names",
+  "notes": [
+   "sql-011"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s064",
+  "q": "my search tree got lopsided and lookups became linear, what fixes that",
+  "notes": [
+   "dsa-015"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s065",
+  "q": "our server downloads a url the user gives us; what could go wrong with internal addresses",
+  "notes": [
+   "sec-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s066",
+  "q": "platform restarts my app wrongly: difference between alive and ready probes",
+  "notes": [
+   "dev-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s067",
+  "q": "python function keeps remembering items between calls, why",
+  "notes": [
+   "dsa-020"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s068",
+  "q": "query plan shows a full table scan on a big table, what does it hint at",
+  "notes": [
+   "sql-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s069",
+  "q": "rank employees inside each department without collapsing rows",
+  "notes": [
+   "sql-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s070",
+  "q": "reads from a follower sometimes return stale rows, why",
+  "notes": [
+   "sql-017"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s071",
+  "q": "recursive brute force is too slow, how do I add caching with a decorator",
+  "notes": [
+   "dsa-005"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s072",
+  "q": "replay my commits on top of main versus joining with a merge commit",
+  "notes": [
+   "dev-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s073",
+  "q": "search by meaning versus exact keyword matching for product codes",
+  "notes": [
+   "ml-012"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s074",
+  "q": "sending welcome emails inside the web request is slow, what to do instead",
+  "notes": [
+   "sysdes-017"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s075",
+  "q": "server became extremely slow once RAM ran out and it started using disk",
+  "notes": [
+   "os-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s076",
+  "q": "server crashes with 'too many open files'",
+  "notes": [
+   "os-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s077",
+  "q": "serving images from servers geographically near the user",
+  "notes": [
+   "sysdes-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s078",
+  "q": "shortest route from one source when edges have positive costs",
+  "notes": [
+   "dsa-017"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s079",
+  "q": "should a small team start with one deployable or many small services",
+  "notes": [
+   "sysdes-011"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s080",
+  "q": "single-threaded event loop server: concurrency or parallelism?",
+  "notes": [
+   "con-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s081",
+  "q": "steps to design a dynamic programming solution, like for fewest coins",
+  "notes": [
+   "dsa-014"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s082",
+  "q": "stop hammering a dependency that keeps timing out and return a fallback",
+  "notes": [
+   "sysdes-012"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s083",
+  "q": "switch traffic instantly between two environments vs release to a small share of users first",
+  "notes": [
+   "dev-006"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s084",
+  "q": "synchronous db driver inside an async handler stalls every other request",
+  "notes": [
+   "con-006"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s085",
+  "q": "tcp vs udp for a video call",
+  "notes": [
+   "os-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s086",
+  "q": "test generator feeds random inputs and reduces failing case to the smallest one",
+  "notes": [
+   "test-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s087",
+  "q": "test passes on my laptop but fails randomly on the build server",
+  "notes": [
+   "test-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s088",
+  "q": "test the code that calls an external web service without hitting the network",
+  "notes": [
+   "test-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s089",
+  "q": "the chatbot confidently invented a fact, how do I cut down on that",
+  "notes": [
+   "ml-004",
+   "ml-016"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s090",
+  "q": "they asked me to walk through a project I built, what should I cover",
+  "notes": [
+   "behav-008"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s091",
+  "q": "training loss low but validation loss high, what can I do about it",
+  "notes": [
+   "ml-001",
+   "ml-006"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s092",
+  "q": "two threads read the same value and both write back, one update vanishes",
+  "notes": [
+   "con-001"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s093",
+  "q": "two transactions blocked waiting on each other and the database killed one",
+  "notes": [
+   "sql-013"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s094",
+  "q": "update a row only if nobody else changed it since I read it, no locks",
+  "notes": [
+   "con-011"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s095",
+  "q": "update model weights on my examples or fetch knowledge at query time",
+  "notes": [
+   "ml-017"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s096",
+  "q": "user input is concatenated into a database query string, how to fix",
+  "notes": [
+   "sec-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s097",
+  "q": "v1 in the url or a custom header for versioning, tradeoffs",
+  "notes": [
+   "api-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s098",
+  "q": "view vs precomputed stored query result",
+  "notes": [
+   "sql-015"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s099",
+  "q": "walk through what happens between typing an address and seeing the page",
+  "notes": [
+   "os-004"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s100",
+  "q": "what do I say when they ask about my biggest professional mistake",
+  "notes": [
+   "behav-003"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s101",
+  "q": "what four conditions have to hold for threads to freeze each other out",
+  "notes": [
+   "con-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s102",
+  "q": "what is the proper use of the three data splits, and why not tune on the final one",
+  "notes": [
+   "ml-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s103",
+  "q": "what should the randomness setting be for a grader vs a story writer",
+  "notes": [
+   "ml-010"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s104",
+  "q": "what status to return when logged in but not allowed vs not logged in at all",
+  "notes": [
+   "api-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s105",
+  "q": "what to say about my weaknesses without a cliche",
+  "notes": [
+   "behav-007"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s106",
+  "q": "when does the planner prefer building a hash table to join versus looping",
+  "notes": [
+   "sql-014"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s107",
+  "q": "when to use a lazy generator instead of building a whole list",
+  "notes": [
+   "py-001"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s108",
+  "q": "when would I pick a document store over postgres",
+  "notes": [
+   "sql-016"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s109",
+  "q": "which isolation setting is the first that prevents reading uncommitted changes",
+  "notes": [
+   "sql-009"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s110",
+  "q": "which request-routing approach barely reshuffles keys when I add or remove a server",
+  "notes": [
+   "sysdes-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s111",
+  "q": "which verb replaces the whole record and which edits just a few fields",
+  "notes": [
+   "api-005"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s112",
+  "q": "why do inserts get slower the more indexes a table has",
+  "notes": [
+   "sql-003"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s113",
+  "q": "why does splitting rows across machines by a hash of user id make date-range lookups painful",
+  "notes": [
+   "sysdes-004"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s114",
+  "q": "why doesn't adding threads help a number-crunching loop in CPython",
+  "notes": [
+   "con-004"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s115",
+  "q": "why is a reranker that reads query and document jointly slower than vector similarity",
+  "notes": [
+   "ml-014"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s116",
+  "q": "why is catching every error silently a bad idea in python",
+  "notes": [
+   "py-008"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s117",
+  "q": "why report p99 instead of the average response time",
+  "notes": [
+   "sysdes-019"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s118",
+  "q": "why use bcrypt rather than md5 for passwords, and what's the length gotcha",
+  "notes": [
+   "sec-002"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s119",
+  "q": "wrap a function to log how long it takes",
+  "notes": [
+   "py-002"
+  ],
+  "kind": "answerable",
+  "split": "test"
+ },
+ {
+  "id": "s120",
+  "q": "write the failing check before the implementation, then tidy up",
+  "notes": [
+   "test-007"
+  ],
+  "kind": "answerable",
+  "split": "tune"
+ },
+ {
+  "id": "s121",
+  "q": "best time of year to visit Kyoto",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s122",
+  "q": "explain GraphQL federation and how a gateway composes subgraphs",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s123",
+  "q": "explain two-phase commit and its failure modes",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s124",
+  "q": "how do I get a stain out of a white shirt",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s125",
+  "q": "how do I renew a passport",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s126",
+  "q": "how do I train for a first half marathon",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s127",
+  "q": "how do Kubernetes operators reconcile custom resources",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s128",
+  "q": "how do airline layovers affect visa rules",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s129",
+  "q": "how do index funds differ from savings accounts for retirement",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s130",
+  "q": "how do vector clocks detect concurrent writes",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s131",
+  "q": "how does Java garbage collection pick objects to free",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s132",
+  "q": "how does Kafka achieve exactly-once semantics",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s133",
+  "q": "how does TCP congestion control (slow start) work",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s134",
+  "q": "how does a Bloom filter work and what is its false-positive rate",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s135",
+  "q": "how does compound interest work on a mortgage",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s136",
+  "q": "how does gradient boosting differ from random forest",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s137",
+  "q": "how does ownership and borrowing work in Rust",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s138",
+  "q": "how does the Raft protocol elect a leader",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s139",
+  "q": "how long should I boil an egg for a runny yolk",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s140",
+  "q": "how many hours of sleep do adults need",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s141",
+  "q": "how to convert a recipe from cups to grams",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s142",
+  "q": "what are React hooks rules and why do they exist",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s143",
+  "q": "what are common side effects of ibuprofen",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s144",
+  "q": "what happens during a B-tree page split",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "test"
+ },
+ {
+  "id": "s145",
+  "q": "what is LoRA and how does it fine-tune large models cheaply",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s146",
+  "q": "what is a good stretching routine for lower back pain",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s147",
+  "q": "what is the difference between an LSM tree and a B+ tree storage engine",
+  "notes": [],
+  "kind": "near_miss",
+  "split": "tune"
+ },
+ {
+  "id": "s148",
+  "q": "what is the offside rule in soccer",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ },
+ {
+  "id": "s149",
+  "q": "what's the best way to repot a cactus",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "tune"
+ },
+ {
+  "id": "s150",
+  "q": "who won the last football world cup",
+  "notes": [],
+  "kind": "unrelated",
+  "split": "test"
+ }
+]

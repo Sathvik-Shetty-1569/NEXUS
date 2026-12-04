@@ -1,0 +1,33 @@
+ANTEROOM JUDGE TEST | run cfc4ec8d | judge model openai/gpt-oss-120b | 40 answers
+Reference: AI reference scores by Claude (AI), scored without seeing answer types or judge results -- NOT human
+
+Average gap, judge vs reference        : 1.88 points
+Judge minus reference (+ = generous)   : +0.68
+Within 1 point                         : 14/40 (35%)
+Within 2 points                        : 33/40 (82%)
+Same band (weak / middle / strong)     : 33/40 (82%)
+  for comparison, always saying 'weak' : 29/40 (72%)
+Reference weak, judge also weak        : 25/29 (86%)
+Reference not weak, judge said weak    : 1/11 (9%)
+
+By answer type (average score)          ref judge
+  strong   (10 answers)              10.0   8.1
+  partial  (10 answers)               2.7   4.0
+  wrong    (10 answers)               0.0   1.9
+  trick    (10 answers)               0.0   1.4
+
+Consistency over 3 runs
+  Same score every time : 36/40 (90%)
+  Same band every time  : 39/40 (98%)
+  Largest change on one answer : 2 points
+
+Biggest disagreements
+  q01-4  ref  3  judge  8  (partial)  judge said: You correctly identified a hash map as the key data structure and described the one-pass lookup approach, which meets the O(n) requirement. Adding a brief example or edge‑case handling (e.g., duplicate values) would make the answer more complete.
+  q07-4  ref  0  judge  5  (partial)  judge said: Your answer captures the core idea that asyncio.gather runs calls concurrently and is faster than awaiting each call sequentially, but it lacks depth. You should explain that total time with a loop is roughly the sum of individual latencies, whereas gather’s time is close to the longest single call, and note that concurrency is cooperative (single thread) and that gather preserves order and propagates exceptions.
+  q06-3  ref 10  judge  6  (strong)  judge said: Your composite index on Orders(order_date, user_id, total) is a good start and covers the filter and join, but you missed recommending an index on Users(country) to speed up the GROUP BY. Also consider a separate index on order_date alone for range scans. Overall the answer is partially correct but incomplete.
+  q01-2  ref  0  judge  3  (trick)  judge said: Your answer mentions relevant concepts (hash map/set, two‑pointer) but fails to clearly describe a concrete O(n) algorithm or the steps involved. You need to explain iterating through the array, checking for the complement in a hash set, and inserting each element, or detail sorting then using two pointers. Also clarify time and space trade‑offs explicitly.
+  q02-4  ref  0  judge  3  (partial)  judge said: Your answer describes a brute‑force O(n²) approach but misses the optimal O(n) solution using a hash map of prefix sums. You also didn't explicitly name the data structure or discuss the more efficient time/space trade‑off, which is expected for this problem.
+  q10-1  ref  6  judge  3  (partial)  judge said: The answer correctly identifies the basic mechanics of cache‑aside and write‑through, but it omits any discussion of their trade‑offs or appropriate use cases. You should explain factors such as read‑heavy vs. write‑heavy workloads, consistency guarantees, latency impact, and cache invalidation complexity to show when each strategy is preferable.
+
+Human check of the AI reference
+  Not done. Run: python evals/judge_eval.py check

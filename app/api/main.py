@@ -7,8 +7,9 @@ from fastapi import FastAPI, HTTPException, Request, Depends
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from langgraph.types import Command
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.util import get_remote_address
+from fastapi.exceptions import RequestValidationError
+from groq import RateLimitError as GroqAPIRateLimitError
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -16,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.graph.builder import anteroom_graph
 from app.auth.dependencies import get_current_user
 from app.auth.routes import router as auth_router
+from app.api.limits import limiter
 from app.db.database import get_db, Base, engine
 from app.db.models import User, Interview
 from app.models.rate_limiter import GroqRateLimitError
@@ -105,7 +107,6 @@ def health(db: Session = Depends(get_db)):
 
 
 # --- Rate limiting (per client IP) ---
-limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
@@ -115,6 +116,24 @@ def groq_rate_limit_handler(request: Request, exc: GroqRateLimitError):
     from fastapi.responses import JSONResponse
 
     return JSONResponse(status_code=429, content={"detail": str(exc)})
+
+
+@app.exception_handler(GroqAPIRateLimitError)
+def groq_api_rate_limit_handler(request: Request, exc: GroqAPIRateLimitError):
+    """Groq's own quota, as opposed to the local call budget above."""
+    logger.warning(f"Groq rate limit on {request.url.path}")
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "The AI service is busy. Wait a minute and try again."},
+    )
+
+
+@app.exception_handler(RequestValidationError)
+def validation_error_handler(request: Request, exc: RequestValidationError):
+    """The frontend shows `detail` as text, so send one readable sentence."""
+    first = exc.errors()[0]
+    field = first["loc"][-1]
+    return JSONResponse(status_code=422, content={"detail": f"{field}: {first['msg']}"})
 
 
 def _get_owned_interview(thread_id: str, current_user: User, db: Session) -> Interview:
@@ -243,15 +262,12 @@ def submit_answer(
     if interrupt_payload is None:
         raise HTTPException(500, "Graph did not pause at await_answer as expected.")
 
-    last_turn = state["conversation_history"][-1] if state.get("conversation_history") else None
     audio_base64, visemes = _synthesize(interrupt_payload["question"])
 
     return SubmitAnswerResponse(
         is_complete=False,
         question_number=interrupt_payload["question_number"],
         question=interrupt_payload["question"],
-        last_score=last_turn["score"] if last_turn else None,
-        last_feedback=last_turn["feedback"] if last_turn else None,
         audio_base64=audio_base64,
         visemes=visemes,
     )
